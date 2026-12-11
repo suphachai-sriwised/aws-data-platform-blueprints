@@ -41,15 +41,16 @@
       gap: 10px;
       flex-shrink: 0;
     }
-    .bot-id { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .bot-id { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; overflow: hidden; }
+    .bot-id > div:last-child { min-width: 0; overflow: hidden; }
     .avatar {
-      width: 36px; height: 36px; border-radius: 50%;
+      width: 34px; height: 34px; border-radius: 50%;
       background: linear-gradient(135deg, #38bdf8, #818cf8);
       display: flex; align-items: center; justify-content: center;
-      font-size: 18px; flex-shrink: 0;
+      font-size: 17px; flex-shrink: 0;
     }
-    .bot-id h1 { margin: 0; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .bot-id p { margin: 0; font-size: 11px; color: var(--green); }
+    .bot-id h1 { margin: 0; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bot-id p { margin: 0; font-size: 11px; color: var(--green); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .hdr-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .lang-switch {
@@ -237,7 +238,7 @@
     let lang = 'th';
     let portalPublished = false;
     let geminiKey = localStorage.getItem('bp_gemini_key') || '';
-    const GEMINI_MODEL = 'gemini-2.5-flash-lite';
+    const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.0-flash-lite', 'gemini-1.5-flash'];
 
     function openAiModal() {
       const th = lang === 'th';
@@ -275,19 +276,30 @@
 Also pick the SINGLE best matching tool key from: ["iceberg","iceberg_bad","mcp","mcp_mkt","thai","forecast","hack","line","finops","dbt","dbt_bad","otp","otp_422","portal","portal_pub","none"].
 Return STRICT JSON only: {"tool":"<key>","reply":"<short friendly answer>"}`;
       try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(geminiKey)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: `${sysPrompt}\n\nUser: ${userText}` }] }],
-            generationConfig: { temperature: 0.2, responseMimeType: 'application/json' }
-          })
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
+        let data = null;
+        let usedModel = '';
+        let lastErr = '';
+        for (const model of GEMINI_MODELS) {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(geminiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: `${sysPrompt}\n\nUser: ${userText}` }] }],
+              generationConfig: { temperature: 0.2, responseMimeType: 'application/json' }
+            })
+          });
+          if (res.ok) {
+            data = await res.json();
+            usedModel = model;
+            break;
+          }
+          lastErr = `${model}: HTTP ${res.status}`;
+          if (res.status !== 404) break;
+        }
+        if (!data) throw new Error(lastErr || 'No available model');
         const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
         const parsed = JSON.parse(rawText);
-        if (parsed.reply) addMsg('bot', `<span class="pill-tag pill-ok">✨ Gemini Flash-Lite Agent</span><br>${parsed.reply}`);
+        if (parsed.reply) addMsg('bot', `<span class="pill-tag pill-ok">✨ ${usedModel}</span><br>${parsed.reply}`);
         if (parsed.tool && parsed.tool !== 'none') replyTo(parsed.tool, true);
       } catch (err) {
         addMsg('bot', `<span class="pill-tag pill-warn">⚠️ AI Fallback (${err.message})</span>`);
@@ -518,6 +530,13 @@ Return STRICT JSON only: {"tool":"<key>","reply":"<short friendly answer>"}`;
         return;
       }
 
+      if (q.includes('ดีครับ') || q.includes('สวัสดี') || q.includes('หวัดดี') || q === 'hi' || q === 'hello') {
+        addMsg('bot', th
+          ? 'สวัสดีครับ! 👋 อยากลองเล่น Use Case ไหน แตะปุ่มลัดด้านล่าง หรือพิมพ์ถามได้เลยครับ เช่น "iceberg", "mcp", "ซ่อมไทย", "ยอดขาย"'
+          : 'Hello! 👋 Tap any quick chip below or ask about any of the 9 AWS Data & AI Use Cases!');
+        return;
+      }
+
       addMsg('bot', UI[lang].fallback);
     }
 
@@ -525,7 +544,7 @@ Return STRICT JSON only: {"tool":"<key>","reply":"<short friendly answer>"}`;
       const u = UI[lang];
       document.getElementById('hdr-title').textContent = u.title;
       document.getElementById('hdr-status').textContent = geminiKey
-        ? (lang === 'th' ? '● AI Agent เปิดอยู่ (Gemini 2.5 Flash-Lite)' : '● AI Agent Active (Gemini 2.5 Flash-Lite)')
+        ? (lang === 'th' ? '● AI Agent พร้อมใช้งาน' : '● AI Agent Ready')
         : u.status;
       const aiBtn = document.getElementById('btn-ai');
       aiBtn.classList.toggle('ai-on', Boolean(geminiKey));
