@@ -155,6 +155,23 @@
     .diff-cell.bad { border: 1px solid var(--red); color: #fca5a5; font-family: monospace; }
     .diff-cell.ok { border: 1px solid var(--green); color: #86efac; font-weight: 700; }
 
+    /* Loading typing dots & token meta */
+    .typing { display: inline-flex; align-items: center; gap: 4px; padding: 4px 2px; }
+    .dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+    .tok-meta {
+      margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 10.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px;
+    }
+
     /* Bottom Dock: Quick Chips + Input */
     .dock {
       background: var(--surface);
@@ -238,7 +255,38 @@
     let lang = 'th';
     let portalPublished = false;
     let geminiKey = localStorage.getItem('bp_gemini_key') || '';
+    let chatHistory = [];
+    let sessionTokens = 0;
     const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.0-flash-lite', 'gemini-1.5-flash'];
+
+    const KNOWLEDGE_BASE = `
+You are an expert AWS Data & AI Solutions Architect assistant embedded in the "aws-data-platform-blueprints" open-source portfolio (9 clean-room blueprints using synthetic acme_retail data).
+Always answer naturally, accurately, and concisely in the user's language (Thai if user writes Thai or UI is TH; English if English). Keep answers friendly, clear, and scannable (2-4 short sentences or bullet points).
+
+Knowledge of the 9 Blueprints you can explain AND simulate:
+1. [tool: "iceberg" / "iceberg_bad"] Metadata-Driven Apache Iceberg Lakehouse (AWS CDK, S3, Glue 4.0 PySpark, Athena, Lake Formation TBAC, MWAA Serverless / Step Functions):
+   - YAML dataset contracts validated fail-closed; change-only Iceberg MERGE (updates only changed rows, preserving _ingested_at); Truncated-Batch Guard (blocks DELETE if incoming rows drop below 80% of existing rows); automated schema-drift alerting.
+2. [tool: "mcp" / "mcp_mkt"] Governed Analytics & Identity-Aware MCP Server (Redshift Serverless, dbt, Lake Formation, Glue DQDL, Python JSON-RPC 2.0 MCP stdio server):
+   - Compiles Redshift RLS (with PDPA/marketing consent flags) and Dynamic Data Masking DDL; declarative DQDL quality rules; MCP server exposes search_business_glossary & query_certified_metric with fail-closed persona RBAC (e.g., finance_analyst allowed for net_revenue_30d, marketing_analyst denied 403).
+3. [tool: "thai"] Parquet & Text Encoding Repair Kit (Python CLI):
+   - Zero-loss scanner & repairer for UTF-16LE-as-Latin1 and CP874 mojibake Thai text corruption from legacy ODBC/JDBC extracts, with dry-run scan and SHA-256 rollback ledger (no DB re-extraction needed).
+4. [tool: "forecast" / "hack"] GenAI Text-to-SQL & Time-Series Forecasting Bot (Amazon Bedrock / Claude + SageMaker pattern):
+   - Bilingual TH/EN financial reporting & linear-trend revenue forecasting with a strict Read-Only SQL Guardrail blocking DDL/DML (DROP, DELETE, UPDATE, stacked queries).
+5. [tool: "line"] ChatOps BI Bot (Amazon QuickSight / Athena + LINE Flex / Slack Cards):
+   - Real-time regional sales KPI aggregation (/sales all, north, south) rendered as mobile-friendly chat cards with target attainment bars.
+6. [tool: "finops"] AWS FinOps Cost Reporter & Anomaly Detector:
+   - Tag-based cost-center spend rollup, routes untagged spend to "unallocated", detects MoM cost spikes >= 20%.
+7. [tool: "dbt" / "dbt_bad"] Self-Service dbt Dataset Factory (DataOps + GitHub Actions DuckDB PR CI):
+   - Scaffolds dbt .sql + schema.yml (unique/not_null tests) from declarative requests, enforces stg_/int_/mart_ naming conventions, verifies on local DuckDB before manual-dispatch production deploy.
+8. [tool: "otp" / "otp_422"] Resilient API Gateway & Multi-Country OTP Router:
+   - OAuth2 scope guard (403), strict E.164 phone validation (422), country-aware SMS sender ID resolution (+66/+65/+1) with automatic carrier-rejection fallback retry.
+9. [tool: "portal" / "portal_pub"] Data Portal & CMS API:
+   - Role-based access (viewer/editor/admin), draft -> published -> archived lifecycle state machine, paginated catalog search, immutable audit log.
+
+Rules:
+- Return STRICT JSON ONLY: {"reply":"<helpful conversational answer; simple HTML <b>/<code>/<br> allowed>","tool":"<one tool key from list or 'none'>"}
+- Trigger a tool card ONLY when the user wants to test, demo, or asks specifically about one of the 9 use cases. For greetings or general overview questions, set "tool": "none".
+- Never invent proprietary client names or sensitive data.`.trim();
 
     function openAiModal() {
       const th = lang === 'th';
@@ -270,11 +318,23 @@
       renderChrome();
     }
 
+    function addLoadingMsg() {
+      const th = lang === 'th';
+      const wrap = document.createElement('div');
+      wrap.className = 'msg bot';
+      wrap.innerHTML = `<div class="bubble"><span class="typing"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:6px; font-size:12px; color:var(--muted);">${th ? 'กำลังคิด...' : 'Thinking...'}</span></span></div>`;
+      chatEl.appendChild(wrap);
+      chatEl.scrollTop = chatEl.scrollHeight;
+      return wrap;
+    }
+
     async function callCheapAiAgent(userText) {
       const th = lang === 'th';
-      const sysPrompt = `You are a concise AWS Data & AI Portfolio Assistant (${th ? 'reply in Thai' : 'reply in English'}, max 2 short sentences).
-Also pick the SINGLE best matching tool key from: ["iceberg","iceberg_bad","mcp","mcp_mkt","thai","forecast","hack","line","finops","dbt","dbt_bad","otp","otp_422","portal","portal_pub","none"].
-Return STRICT JSON only: {"tool":"<key>","reply":"<short friendly answer>"}`;
+      const loader = addLoadingMsg();
+      const contents = [
+        ...chatHistory.slice(-10),
+        { role: 'user', parts: [{ text: userText }] }
+      ];
       try {
         let data = null;
         let usedModel = '';
@@ -284,8 +344,9 @@ Return STRICT JSON only: {"tool":"<key>","reply":"<short friendly answer>"}`;
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              contents: [{ role: 'user', parts: [{ text: `${sysPrompt}\n\nUser: ${userText}` }] }],
-              generationConfig: { temperature: 0.2, responseMimeType: 'application/json' }
+              systemInstruction: { parts: [{ text: KNOWLEDGE_BASE }] },
+              contents,
+              generationConfig: { temperature: 0.3, responseMimeType: 'application/json' }
             })
           });
           if (res.ok) {
@@ -296,12 +357,28 @@ Return STRICT JSON only: {"tool":"<key>","reply":"<short friendly answer>"}`;
           lastErr = `${model}: HTTP ${res.status}`;
           if (res.status !== 404) break;
         }
+        loader.remove();
         if (!data) throw new Error(lastErr || 'No available model');
+
+        const usage = data.usageMetadata || {};
+        const inTok = usage.promptTokenCount || 0;
+        const outTok = usage.candidatesTokenCount || 0;
+        const totTok = usage.totalTokenCount || (inTok + outTok);
+        sessionTokens += totTok;
+        renderChrome();
+
         const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-        const parsed = JSON.parse(rawText);
-        if (parsed.reply) addMsg('bot', `<span class="pill-tag pill-ok">✨ ${usedModel}</span><br>${parsed.reply}`);
+        let parsed = {};
+        try { parsed = JSON.parse(rawText); } catch { parsed = { reply: rawText, tool: 'none' }; }
+
+        chatHistory.push({ role: 'user', parts: [{ text: userText }] });
+        chatHistory.push({ role: 'model', parts: [{ text: rawText }] });
+
+        const tokHtml = `<div class="tok-meta"><span>✨ ${usedModel}</span><span>🪙 ${inTok.toLocaleString()} in · ${outTok.toLocaleString()} out (${totTok.toLocaleString()} tok)</span></div>`;
+        if (parsed.reply) addMsg('bot', `${parsed.reply}${tokHtml}`);
         if (parsed.tool && parsed.tool !== 'none') replyTo(parsed.tool, true);
       } catch (err) {
+        loader.remove();
         addMsg('bot', `<span class="pill-tag pill-warn">⚠️ AI Fallback (${err.message})</span>`);
         replyTo(userText, true);
       }
@@ -362,7 +439,11 @@ Return STRICT JSON only: {"tool":"<key>","reply":"<short friendly answer>"}`;
 
     function sendQuick(cmd, label) {
       addMsg('user', label || cmd);
-      setTimeout(() => replyTo(cmd), 120);
+      const loader = addLoadingMsg();
+      setTimeout(() => {
+        loader.remove();
+        replyTo(cmd);
+      }, 280);
     }
 
     function handleSubmit(e) {
@@ -373,7 +454,13 @@ Return STRICT JSON only: {"tool":"<key>","reply":"<short friendly answer>"}`;
       inp.value = '';
       addMsg('user', text.replace(/</g, '&lt;'));
       if (geminiKey) callCheapAiAgent(text);
-      else setTimeout(() => replyTo(text), 120);
+      else {
+        const loader = addLoadingMsg();
+        setTimeout(() => {
+          loader.remove();
+          replyTo(text);
+        }, 280);
+      }
     }
 
     function replyTo(raw, skipAi) {
@@ -544,7 +631,7 @@ Return STRICT JSON only: {"tool":"<key>","reply":"<short friendly answer>"}`;
       const u = UI[lang];
       document.getElementById('hdr-title').textContent = u.title;
       document.getElementById('hdr-status').textContent = geminiKey
-        ? (lang === 'th' ? '● AI Agent พร้อมใช้งาน' : '● AI Agent Ready')
+        ? (lang === 'th' ? `● AI พร้อม · 🪙 ${sessionTokens.toLocaleString()} tok` : `● AI Ready · 🪙 ${sessionTokens.toLocaleString()} tok`)
         : u.status;
       const aiBtn = document.getElementById('btn-ai');
       aiBtn.classList.toggle('ai-on', Boolean(geminiKey));
@@ -567,6 +654,8 @@ Return STRICT JSON only: {"tool":"<key>","reply":"<short friendly answer>"}`;
 
     function resetChat() {
       portalPublished = false;
+      chatHistory = [];
+      sessionTokens = 0;
       chatEl.innerHTML = '';
       renderChrome();
       addMsg('bot', UI[lang].welcome);
