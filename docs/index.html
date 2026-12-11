@@ -173,6 +173,12 @@
       margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(148, 163, 184, 0.2);
       font-size: 10.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px;
     }
+    .code-block {
+      background: #020617; border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px; margin: 8px 0; font-size: 11.5px; overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: pre; color: #e2e8f0; line-height: 1.45;
+    }
 
     /* Bottom Dock: Quick Chips + Input */
     .dock {
@@ -319,10 +325,25 @@
     }
 
     function sanitizeReplyHtml(str) {
-      // Escape everything first, then selectively allow only <b>, <code>, <br>
-      return escapeHtml(str)
-        .replace(/&lt;(\/?)(b|code)&gt;/gi, '<$1$2>')
-        .replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+      // Normalize &nbsp; to spaces first, then escape ALL HTML to block XSS completely
+      const normalized = String(str).replace(/&nbsp;/gi, ' ');
+      const blocks = [];
+      // Extract fenced code blocks safely before inline formatting
+      let text = normalized.replace(/```[a-zA-Z0-9_-]*\n?([\s\S]*?)```/g, (_, code) => {
+        const idx = blocks.length;
+        blocks.push(`<pre class="code-block">${escapeHtml(code.trim())}</pre>`);
+        return `@@CODEBLOCK_${idx}@@`;
+      });
+      text = escapeHtml(text)
+        .replace(/&lt;(\/?)(b|strong|code|pre)&gt;/gi, '<$1$2>')
+        .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
+        .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>')
+        .replace(/`([^`\n]+)`/g, '<code>$1</code>')
+        .replace(/\n/g, '<br>');
+      blocks.forEach((html, idx) => {
+        text = text.replace(`@@CODEBLOCK_${idx}@@`, html);
+      });
+      return text;
     }
 
     function setBusy(busy) {
@@ -414,7 +435,7 @@ Code & Architecture Map of all 9 Blueprints:
    - src/data_portal/cms_service.py: DataPortalCmsService with create_item() (editor/admin), transition_status() (admin-only draft->published->archived state machine), list_items() (hides drafts from viewers + pagination), and immutable audit_log.
 
 Rules:
-- Return STRICT JSON ONLY: {"reply":"<helpful conversational answer; simple HTML <b>/<code>/<br> allowed>","tool":"<one tool key from list or 'none'>"}
+- Return STRICT JSON ONLY: {"reply":"<helpful conversational answer; use Markdown **bold**, inline backticks, and fenced triple-backtick code blocks — never use &nbsp; or raw HTML entities>","tool":"<one tool key from list or 'none'>"}
 - Trigger a tool card ONLY when the user wants to test, demo, or asks to run one of the 9 use cases. For pure code questions, greetings, or overview Q&A, set "tool": "none".
 - Never invent proprietary client names or sensitive data.`.trim();
 
