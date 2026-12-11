@@ -1,0 +1,38 @@
+domain: acme_retail
+layer: curated
+tables:
+  - name: orders
+    source_connection: retail_postgres
+    write_mode: merge
+    primary_key:
+      - order_id
+    sensitivity: common
+    min_row_retention_ratio: 0.80
+    columns:
+      - name: order_id
+        type: bigint
+      - name: customer_id
+        type: bigint
+      - name: order_status
+        type: string
+      - name: total_amount
+        type: decimal(18,2)
+      - name: updated_at
+        type: timestamp
+
+  - name: customers
+    source_connection: retail_postgres
+    write_mode: merge
+    primary_key:
+      - customer_id
+    sensitivity: pii
+    min_row_retention_ratio: 0.90
+    columns:
+      - name: customer_id
+        type: bigint
+      - name: full_name
+        type: string
+      - name: email_hash
+        type: string
+      - name: loyalty_tier
+        type: string

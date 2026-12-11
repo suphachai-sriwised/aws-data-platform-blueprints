@@ -1,0 +1,19 @@
+platform:
+  name: acme-lakehouse
+  region: ap-southeast-1
+  account_placeholder: "123456789012"
+  environments:
+    - dev
+    - uat
+    - pro
+  partition_columns:
+    - name: _sync_year
+      type: int
+    - name: _sync_month
+      type: int
+    - name: _sync_day
+      type: int
+  lf_tag_keys:
+    - domain
+    - layer
+    - sensitivity
