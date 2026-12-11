@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://generativelanguage.googleapis.com; img-src 'self' data:; base-uri 'none'; form-action 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; connect-src https://generativelanguage.googleapis.com; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none';" />
   <title>AWS Data &amp; AI — Use Case Chatbot</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
   <style>
     :root {
       --bg: #0b1120;
@@ -173,12 +174,30 @@
       margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(148, 163, 184, 0.2);
       font-size: 10.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px;
     }
-    .code-block {
+    .code-wrap {
       background: #020617; border: 1px solid var(--border); border-radius: 8px;
-      padding: 10px; margin: 8px 0; font-size: 11.5px; overflow-x: auto;
+      margin: 8px 0; overflow: hidden;
+    }
+    .code-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 4px 10px; background: #0f172a; border-bottom: 1px solid var(--border);
+      font-size: 10.5px; color: var(--muted); text-transform: uppercase; font-weight: 700;
+    }
+    .code-block {
+      padding: 10px; margin: 0; font-size: 11.5px; overflow-x: auto;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       white-space: pre; color: #e2e8f0; line-height: 1.45;
     }
+    .mermaid-box {
+      background: #0f172a; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; margin: 8px 0; overflow-x: auto; text-align: center;
+    }
+    .mermaid-box svg { max-width: 100%; height: auto; }
+    .bubble table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12px; }
+    .bubble th, .bubble td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+    .bubble th { background: var(--surface); color: var(--accent); }
+    .bubble ul, .bubble ol { margin: 6px 0; padding-left: 18px; }
+    .bubble blockquote { margin: 6px 0; padding: 6px 10px; border-left: 3px solid var(--accent); background: rgba(56,189,248,0.08); border-radius: 4px; }
 
     /* Bottom Dock: Quick Chips + Input */
     .dock {
@@ -328,22 +347,44 @@
       // Normalize &nbsp; to spaces first, then escape ALL HTML to block XSS completely
       const normalized = String(str).replace(/&nbsp;/gi, ' ');
       const blocks = [];
-      // Extract fenced code blocks safely before inline formatting
-      let text = normalized.replace(/```[a-zA-Z0-9_-]*\n?([\s\S]*?)```/g, (_, code) => {
+      // 1. Extract fenced Mermaid & code blocks safely before inline formatting
+      let text = normalized.replace(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g, (_, langTag, code) => {
         const idx = blocks.length;
-        blocks.push(`<pre class="code-block">${escapeHtml(code.trim())}</pre>`);
-        return `@@CODEBLOCK_${idx}@@`;
+        const cleanLang = (langTag || '').trim().toLowerCase();
+        if (cleanLang === 'mermaid') {
+          blocks.push(`<div class="mermaid-box"><div class="mermaid">${escapeHtml(code.trim())}</div></div>`);
+        } else {
+          const label = escapeHtml(cleanLang || 'code');
+          blocks.push(`<div class="code-wrap"><div class="code-head"><span>${label}</span></div><pre class="code-block">${escapeHtml(code.trim())}</pre></div>`);
+        }
+        return `@@BLOCK_${idx}@@`;
       });
+      // 2. Escape all HTML, then allow ONLY safe attribute-free structural/formatting tags
+      const SAFE_TAG_RE = /&lt;(\/?)(b|strong|i|em|u|code|pre|p|ul|ol|li|h3|h4|table|thead|tbody|tr|th|td|blockquote)&gt;/gi;
       text = escapeHtml(text)
-        .replace(/&lt;(\/?)(b|strong|code|pre)&gt;/gi, '<$1$2>')
-        .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
+        .replace(SAFE_TAG_RE, '<$1$2>')
+        .replace(/&lt;(br|hr)\s*\/?&gt;/gi, '<$1>')
         .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>')
         .replace(/`([^`\n]+)`/g, '<code>$1</code>')
         .replace(/\n/g, '<br>');
       blocks.forEach((html, idx) => {
-        text = text.replace(`@@CODEBLOCK_${idx}@@`, html);
+        text = text.replace(`@@BLOCK_${idx}@@`, html);
       });
       return text;
+    }
+
+    function renderMermaidDiagrams() {
+      if (typeof mermaid === 'undefined') return;
+      try {
+        if (!window.__mermaidReady) {
+          mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'strict' });
+          window.__mermaidReady = true;
+        }
+        const nodes = chatEl.querySelectorAll('.mermaid:not([data-processed])');
+        if (nodes.length > 0) mermaid.run({ nodes });
+      } catch (e) {
+        // Keep raw mermaid text visible if diagram syntax had a typo
+      }
     }
 
     function setBusy(busy) {
@@ -435,7 +476,7 @@ Code & Architecture Map of all 9 Blueprints:
    - src/data_portal/cms_service.py: DataPortalCmsService with create_item() (editor/admin), transition_status() (admin-only draft->published->archived state machine), list_items() (hides drafts from viewers + pagination), and immutable audit_log.
 
 Rules:
-- Return STRICT JSON ONLY: {"reply":"<helpful conversational answer; use Markdown **bold**, inline backticks, and fenced triple-backtick code blocks — never use &nbsp; or raw HTML entities>","tool":"<one tool key from list or 'none'>"}
+- Return STRICT JSON ONLY: {"reply":"<helpful conversational answer; supports Markdown **bold**, inline backticks, fenced code blocks (sql/python/json), Mermaid flowcharts/diagrams (fenced mermaid block with flowchart TD/LR or sequenceDiagram), and safe HTML tags (ul/li/table/b/code) — never use &nbsp;>","tool":"<one tool key from list or 'none'>"}
 - Trigger a tool card ONLY when the user wants to test, demo, or asks to run one of the 9 use cases. For pure code questions, greetings, or overview Q&A, set "tool": "none".
 - Never invent proprietary client names or sensitive data.`.trim();
 
@@ -627,6 +668,7 @@ Rules:
       wrap.innerHTML = `<div class="bubble">${html}</div>`;
       chatEl.appendChild(wrap);
       trimChatNodes();
+      renderMermaidDiagrams();
       chatEl.scrollTop = chatEl.scrollHeight;
     }
 
