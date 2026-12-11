@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AWS Data Platform Blueprints — Interactive Playground</title>
+  <title>AWS Data Platform Blueprints — Use Case Simulator</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -150,8 +150,8 @@
 <body>
   <aside>
     <div class="brand">
-      <h1>AWS Data Blueprints</h1>
-      <p>Zero-Cost Interactive Playground (9 Projects)</p>
+      <h1>Use Case Simulator</h1>
+      <p>จำลอง Use Case จริงครบ 9 โปรเจกต์ (AWS Data &amp; AI)</p>
     </div>
     <button class="nav-btn active" onclick="showPanel('p1', this)">01 · Iceberg Lakehouse</button>
     <button class="nav-btn" onclick="showPanel('p2', this)">02 · Governance &amp; MCP</button>
@@ -167,8 +167,8 @@
   <main>
     <!-- 01 -->
     <section id="p1" class="panel active">
-      <h2>01 · Metadata-Driven Apache Iceberg Lakehouse</h2>
-      <p class="subtitle">Simulate Change-Only Iceberg MERGE SQL generation and the Truncated-Batch safety guard.</p>
+      <h2>01 · Iceberg Lakehouse — จำลอง Use Case</h2>
+      <p class="subtitle">จำลอง Use Case: ป้องกันข้อมูลหายจาก Truncated Batch Guard และสร้าง Change-Only Iceberg MERGE SQL อัตโนมัติ</p>
       <div class="card">
         <h3>Truncated-Batch Guard + Change-Only MERGE</h3>
         <div class="row">
@@ -188,8 +188,8 @@
 
     <!-- 02 -->
     <section id="p2" class="panel">
-      <h2>02 · Governed Analytics &amp; Identity-Aware MCP Server</h2>
-      <p class="subtitle">Test fail-closed Persona RBAC on certified MCP metrics and generate Redshift RLS / Masking DDL.</p>
+      <h2>02 · Governance &amp; MCP — จำลอง Use Case</h2>
+      <p class="subtitle">จำลอง Use Case: บังคับสิทธิ์ Persona RBAC แบบ Fail-Closed เวลา AI เรียกดู Metric ผ่าน MCP Server</p>
       <div class="card">
         <h3>MCP Tool Simulator (query_certified_metric)</h3>
         <div class="row">
@@ -215,8 +215,8 @@
 
     <!-- 03 -->
     <section id="p3" class="panel">
-      <h2>03 · Parquet &amp; Text Encoding Repair Kit</h2>
-      <p class="subtitle">Losslessly recover Thai text corrupted as UTF-16LE-in-Latin1 mojibake with audit summary.</p>
+      <h2>03 · Encoding Repair Kit — จำลอง Use Case</h2>
+      <p class="subtitle">จำลอง Use Case: กู้คืนภาษาไทยที่เพี้ยนเป็น UTF-16LE Mojibake จากระบบ Legacy แบบ Zero-Loss</p>
       <div class="card">
         <h3>Mojibake Scanner &amp; Repair</h3>
         <div class="row">
@@ -230,8 +230,8 @@
 
     <!-- 04 -->
     <section id="p4" class="panel">
-      <h2>04 · GenAI Text-to-SQL &amp; Forecasting Bot</h2>
-      <p class="subtitle">Test the Read-Only SQL Guardrail against prompt-injected DDL/DML and run a bilingual linear forecast.</p>
+      <h2>04 · GenAI SQL &amp; Forecast — จำลอง Use Case</h2>
+      <p class="subtitle">จำลอง Use Case: บล็อก SQL Injection จาก LLM ด้วย Read-Only Guardrail และพยากรณ์รายได้สองภาษา (TH/EN)</p>
       <div class="card">
         <h3>Read-Only SQL Guardrail</h3>
         <textarea id="p4-sql">SELECT region, SUM(net_amount) FROM daily_revenue GROUP BY 1;</textarea>
@@ -254,8 +254,8 @@
 
     <!-- 05 -->
     <section id="p5" class="panel">
-      <h2>05 · ChatOps BI Bot (QuickSight / Athena KPI Connector)</h2>
-      <p class="subtitle">Filter live regional sales KPIs and preview a ChatOps summary card.</p>
+      <h2>05 · ChatOps BI Bot — จำลอง Use Case</h2>
+      <p class="subtitle">จำลอง Use Case: เรียกดูสรุปยอดขายรายภูมิภาคผ่านแชทบอท (LINE / Slack) จากชุดข้อมูล QuickSight/Athena</p>
       <div class="card">
         <h3>Interactive Sales KPI Card</h3>
         <div class="row">
@@ -270,8 +270,8 @@
 
     <!-- 06 -->
     <section id="p6" class="panel">
-      <h2>06 · AWS FinOps Cost Reporter &amp; Anomaly Detector</h2>
-      <p class="subtitle">Adjust current-month spend to see real-time MoM cost spike anomaly detection (&ge; 20%).</p>
+      <h2>06 · AWS FinOps Reporter — จำลอง Use Case</h2>
+      <p class="subtitle">จำลอง Use Case: แยกค่าใช้จ่ายคลาวด์ตาม Cost Center และแจ้งเตือนอัตโนมัติเมื่อยอดพุ่งเกิน 20%</p>
       <div class="card">
         <h3>Cost Center Spend Simulator (Baseline: Data Platform $1,000 | Web App $500)</h3>
         <div class="row">
@@ -286,8 +286,8 @@
 
     <!-- 07 -->
     <section id="p7" class="panel">
-      <h2>07 · Self-Service dbt Dataset Factory</h2>
-      <p class="subtitle">Scaffold a naming-compliant dbt model (.sql) and schema.yml tests on the fly.</p>
+      <h2>07 · Self-Service dbt Factory — จำลอง Use Case</h2>
+      <p class="subtitle">จำลอง Use Case: สร้างไฟล์ dbt Model (.sql) + schema.yml อัตโนมัติพร้อมตรวจ Naming Convention ก่อนเปิด PR</p>
       <div class="card">
         <h3>Dataset Request Form</h3>
         <div class="row">
@@ -304,8 +304,8 @@
 
     <!-- 08 -->
     <section id="p8" class="panel">
-      <h2>08 · Resilient API Gateway &amp; Multi-Country OTP Router</h2>
-      <p class="subtitle">Test country-aware sender IDs, HTTP 422 validation, OAuth2 scopes, and carrier rejection fallback.</p>
+      <h2>08 · Resilient API &amp; OTP Router — จำลอง Use Case</h2>
+      <p class="subtitle">จำลอง Use Case: ส่ง OTP ข้ามประเทศพร้อมตรวจ Scope (403), เบอร์โทร (422) และ Fallback เมื่อ Carrier ปฏิเสธ Sender ID</p>
       <div class="card">
         <h3>OTP Dispatch Simulator</h3>
         <div class="row">
@@ -320,8 +320,8 @@
 
     <!-- 09 -->
     <section id="p9" class="panel">
-      <h2>09 · Data Portal &amp; CMS API (RBAC + Publish Lifecycle)</h2>
-      <p class="subtitle">Switch roles to create drafts, enforce admin-only publishing, and inspect the audit trail.</p>
+      <h2>09 · Data Portal &amp; CMS — จำลอง Use Case</h2>
+      <p class="subtitle">จำลอง Use Case: แยกสิทธิ์ Viewer / Editor / Admin ในระบบจัดการข้อมูล Draft → Published พร้อม Audit Log</p>
       <div class="card">
         <h3>Interactive Portal Controls</h3>
         <div class="row">
