@@ -3,11 +3,18 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 import re
 from typing import Sequence
 
+_MAX_SQL_LENGTH = 10_000
+_MAX_FORECAST_HORIZON = 365
+
 _FORBIDDEN_SQL_RE = re.compile(
-    r"\b(DROP|DELETE|UPDATE|INSERT|ALTER|TRUNCATE|CREATE|GRANT|REVOKE|COPY|EXEC|MERGE)\b",
+    r"\b("
+    r"DROP|DELETE|UPDATE|INSERT|ALTER|TRUNCATE|CREATE|GRANT|REVOKE|COPY|EXEC|EXECUTE|MERGE|"
+    r"INTO|PRAGMA|CALL|ATTACH|DETACH|INSTALL|LOAD|SET|RESET|UNLOAD|EXPORT|IMPORT|REPLACE|VACUUM|DO|LOCK"
+    r")\b",
     re.IGNORECASE,
 )
 
@@ -18,6 +25,15 @@ class UnsafeSqlError(ValueError):
 
 def validate_read_only_sql(sql: str) -> str:
     """Validate that a generated SQL query is a single read-only SELECT/WITH statement."""
+    if not isinstance(sql, str):
+        raise UnsafeSqlError("SQL query must be a string.")
+    if "\x00" in sql:
+        raise UnsafeSqlError("NUL bytes are forbidden in SQL.")
+    if len(sql) > _MAX_SQL_LENGTH:
+        raise UnsafeSqlError(f"SQL query exceeds maximum allowed length of {_MAX_SQL_LENGTH} characters.")
+    if "--" in sql or "/*" in sql or "*/" in sql:
+        raise UnsafeSqlError("SQL comments are forbidden.")
+
     cleaned = sql.strip().rstrip(";").strip()
     if not cleaned:
         raise UnsafeSqlError("Empty SQL query.")
@@ -41,8 +57,11 @@ def forecast_linear_trend(history: Sequence[float], horizon: int) -> list[Foreca
     n = len(history)
     if n < 2:
         raise ValueError("At least 2 historical data points are required.")
-    if horizon < 1:
-        raise ValueError("horizon must be >= 1.")
+    if isinstance(horizon, bool) or not isinstance(horizon, int) or not (1 <= horizon <= _MAX_FORECAST_HORIZON):
+        raise ValueError(f"horizon must be an integer between 1 and {_MAX_FORECAST_HORIZON}.")
+    for idx, val in enumerate(history):
+        if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):
+            raise ValueError(f"history[{idx}] must be a finite number, got {val!r}.")
 
     xs = list(range(n))
     mean_x = sum(xs) / n

@@ -91,16 +91,19 @@ class GovernedMcpAnalyticsService:
         return matches
 
     def query_certified_metric(self, metric_id: str, caller_persona: str) -> dict[str, Any]:
+        if not isinstance(caller_persona, str) or not caller_persona.strip():
+            raise ValueError("caller_persona must be a non-empty string")
+        persona = caller_persona.strip()
         metric = self._metrics.get(metric_id)
         if metric is None:
             raise KeyError(f"Unknown certified metric: '{metric_id}'")
-        if caller_persona not in metric.allowed_personas:
+        if persona not in metric.allowed_personas:
             raise AccessDeniedError(
-                f"Persona '{caller_persona}' is not authorized to query metric '{metric_id}'."
+                f"Persona '{persona}' is not authorized to query metric '{metric_id}'."
             )
         return {
             "metric_id": metric.metric_id,
             "display_name": metric.display_name,
             "sql": metric.sql_template,
-            "result": metric.sample_value,
+            "result": dict(metric.sample_value),
         }

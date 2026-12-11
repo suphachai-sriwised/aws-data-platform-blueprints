@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 from typing import Any, Iterable
 
 
@@ -12,6 +13,14 @@ class SalesRecord:
     revenue: float
     target: float
     orders: int
+
+    def __post_init__(self) -> None:
+        if isinstance(self.revenue, bool) or not isinstance(self.revenue, (int, float)) or not math.isfinite(self.revenue):
+            raise ValueError(f"revenue must be a finite number, got {self.revenue!r}")
+        if isinstance(self.target, bool) or not isinstance(self.target, (int, float)) or not math.isfinite(self.target):
+            raise ValueError(f"target must be a finite number, got {self.target!r}")
+        if isinstance(self.orders, bool) or not isinstance(self.orders, int) or self.orders < 0:
+            raise ValueError(f"orders must be a non-negative integer, got {self.orders!r}")
 
 
 def aggregate_sales_by_region(

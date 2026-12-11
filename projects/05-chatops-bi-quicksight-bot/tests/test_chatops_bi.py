@@ -29,6 +29,16 @@ class TestChatOpsBiBot(unittest.TestCase):
         filtered = aggregate_sales_by_region(sample, region_filter="south")
         self.assertEqual(list(filtered.keys()), ["South"])
 
+    def test_rejects_non_finite_numbers_and_negative_orders(self) -> None:
+        with self.assertRaises(ValueError):
+            SalesRecord(region="North", revenue=float("nan"), target=100.0, orders=5)
+        with self.assertRaises(ValueError):
+            SalesRecord(region="North", revenue=100.0, target=float("inf"), orders=5)
+        with self.assertRaises(ValueError):
+            SalesRecord(region="North", revenue=100.0, target=100.0, orders=-1)
+        with self.assertRaises(ValueError):
+            SalesRecord(region="North", revenue=100.0, target=100.0, orders=True)
+
 
 if __name__ == "__main__":
     unittest.main()

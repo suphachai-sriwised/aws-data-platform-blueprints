@@ -1,5 +1,8 @@
 """Unit tests for the Self-Service dbt Dataset Factory blueprint."""
 
+import importlib.util
+from pathlib import Path
+import tempfile
 import unittest
 
 from dataset_factory.scaffolder import DatasetRequest, scaffold_dbt_artifacts
@@ -35,6 +38,76 @@ class TestDatasetFactory(unittest.TestCase):
                     description="Invalid prefix test.",
                 )
             )
+
+    def test_blocks_jinja_sql_and_yaml_injection_and_bad_columns(self) -> None:
+        with self.assertRaises(ValueError):
+            scaffold_dbt_artifacts(
+                DatasetRequest(
+                    layer="marts",
+                    model_name="mart_orders",
+                    source_ref="int_orders') }} ; DROP TABLE x; --",
+                    primary_key="order_id",
+                    select_columns=("order_id",),
+                    description="Jinja injection in source_ref.",
+                )
+            )
+        with self.assertRaises(ValueError):
+            scaffold_dbt_artifacts(
+                DatasetRequest(
+                    layer="marts",
+                    model_name="mart_orders",
+                    source_ref="int_orders",
+                    primary_key="order_id",
+                    select_columns=("order_id", "amount; DROP TABLE x"),
+                    description="SQL injection in select_columns.",
+                )
+            )
+        with self.assertRaises(ValueError):
+            scaffold_dbt_artifacts(
+                DatasetRequest(
+                    layer="marts",
+                    model_name="mart_orders",
+                    source_ref="int_orders",
+                    primary_key="order_id",
+                    select_columns=("order_id", "order_id"),
+                    description="Duplicate column.",
+                )
+            )
+
+        # YAML description containing quotes/newlines must be safely JSON-escaped
+        files = scaffold_dbt_artifacts(
+            DatasetRequest(
+                layer="marts",
+                model_name="mart_orders",
+                source_ref="int_orders",
+                primary_key="order_id",
+                select_columns=("order_id",),
+                description='desc"\n  - name: injected_model',
+            )
+        )
+        yml = files["models/marts/_mart_orders__schema.yml"]
+        self.assertIn(r'description: "desc\"\n  - name: injected_model"', yml)
+
+    def test_cli_writer_blocks_path_traversal_and_symlinks(self) -> None:
+        script_path = Path(__file__).resolve().parents[1] / "scripts" / "create_dataset.py"
+        spec = importlib.util.spec_from_file_location("create_dataset", script_path)
+        assert spec is not None and spec.loader is not None
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out"
+            out.mkdir()
+            with self.assertRaises(ValueError):
+                mod.write_scaffold_files(out, {"../escape.sql": "SELECT 1"})
+
+            target = Path(tmp) / "real.sql"
+            target.write_text("orig", encoding="utf-8")
+            link = out / "models" / "marts" / "mart_x.sql"
+            link.parent.mkdir(parents=True, exist_ok=True)
+            link.symlink_to(target)
+            with self.assertRaises(ValueError):
+                mod.write_scaffold_files(out, {"models/marts/mart_x.sql": "SELECT 1"})
 
 
 if __name__ == "__main__":

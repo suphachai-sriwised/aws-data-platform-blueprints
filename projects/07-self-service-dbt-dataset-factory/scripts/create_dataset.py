@@ -14,6 +14,31 @@ from pathlib import Path
 from dataset_factory.scaffolder import DatasetRequest, scaffold_dbt_artifacts
 
 
+def write_scaffold_files(out_dir: Path, files: dict[str, str]) -> list[Path]:
+    """Safely write scaffolded files under out_dir, blocking path traversal and symlinks."""
+    if out_dir.is_symlink():
+        raise ValueError(f"Output directory must not be a symlink: {out_dir}")
+    out_resolved = out_dir.resolve()
+    written: list[Path] = []
+    for rel_path, content in files.items():
+        dest = out_dir / rel_path
+        if dest.is_symlink():
+            raise ValueError(f"Refusing to write to symlink: {dest}")
+        # Check intermediate parents between out_dir and dest for symlinks
+        for parent in dest.parents:
+            if parent == out_dir:
+                break
+            if parent.is_symlink():
+                raise ValueError(f"Refusing to traverse symlink parent: {parent}")
+        dest_resolved = dest.resolve()
+        if not dest_resolved.is_relative_to(out_resolved):
+            raise ValueError(f"Destination path escapes output directory: {dest_resolved}")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(content, encoding="utf-8")
+        written.append(dest)
+    return written
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Scaffold a validated dbt model and schema.yml.")
     parser.add_argument("--layer", required=True, choices=["staging", "intermediate", "marts"])
@@ -35,10 +60,7 @@ def main() -> None:
             description=args.desc,
         )
     )
-    for rel_path, content in files.items():
-        dest = args.out / rel_path
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(content, encoding="utf-8")
+    for dest in write_scaffold_files(args.out, files):
         print(f"Created {dest}")
 
 

@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://generativelanguage.googleapis.com; img-src 'self' data:; base-uri 'none'; form-action 'none';" />
   <title>AWS Data &amp; AI — Use Case Chatbot</title>
   <style>
     :root {
@@ -229,10 +231,10 @@
     <div class="modal">
       <h3 id="m-title">✨ AI Agent (Gemini Flash — Free Tier)</h3>
       <p id="m-desc" style="color:var(--muted); margin:0 0 6px;"></p>
-      <input id="api-key-input" type="password" placeholder="AIzaSy... (Gemini API Key)" />
+      <input id="api-key-input" type="password" autocomplete="off" spellcheck="false" maxlength="256" placeholder="AIzaSy... (Gemini API Key)" />
       <div style="font-size:11px; color:var(--muted);" id="m-note"></div>
       <div style="margin-top:6px; font-size:11.5px;">
-        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:underline;">🔑 Get Free Gemini API Key (Google AI Studio — Free Tier $0)</a>
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline;">🔑 Get Free Gemini API Key (Google AI Studio — Free Tier $0)</a>
       </div>
       <div class="modal-actions">
         <button class="clear-btn" onclick="clearApiKey()" id="m-off"></button>
@@ -248,7 +250,7 @@
     <div class="dock-inner">
       <div id="chips" class="chips"></div>
       <form class="input-row" onsubmit="handleSubmit(event)">
-        <input id="chat-input" type="text" autocomplete="off" />
+        <input id="chat-input" type="text" autocomplete="off" maxlength="1000" />
         <button id="send-btn" type="submit"></button>
       </form>
     </div>
@@ -258,7 +260,10 @@
     let lang = 'th';
     let portalPublished = false;
     let lastTopic = '';
-    let geminiKey = localStorage.getItem('bp_gemini_key') || '';
+    let geminiKey = sessionStorage.getItem('bp_gemini_key') || '';
+    const MAX_CHAT_HISTORY = 20;
+    const MAX_CHAT_NODES = 100;
+    const MAX_INPUT_LEN = 1000;
     let chatHistory = [];
     let sessionTokens = 0;
     let sessionId = 0;
@@ -333,7 +338,7 @@
     };
 
     const KNOWLEDGE_BASE = `
-You are an expert AWS Data & AI Solutions Architect assistant embedded in the open-source repo "github.com/suphachai-sriwised/aws-data-platform-blueprints" (9 clean-room blueprints using synthetic acme_retail data, MIT license, 29/29 offline unittest passing via "make test", GitHub Actions CI in .github/workflows/ci.yml).
+You are an expert AWS Data & AI Solutions Architect assistant embedded in the open-source repo "github.com/suphachai-sriwised/aws-data-platform-blueprints" (9 clean-room blueprints using synthetic acme_retail data, MIT license, 46/46 offline unittest passing via "make test", GitHub Actions CI in .github/workflows/ci.yml).
 Answer naturally, accurately, and concisely in the user's language (Thai if user writes Thai or UI is TH; English if English). You CAN quote exact file paths, function names, classes, SQL/CDK patterns, and CLI commands when asked about the code!
 
 Code & Architecture Map of all 9 Blueprints:
@@ -386,8 +391,8 @@ Rules:
         ? 'ใส่ Gemini API Key ของคุณเพื่อเปิดโหมด AI Agent (ใช้รุ่น gemini-2.5-flash-lite ราคาถูกมากและมี Free Tier) ถามภาษาธรรมชาติแล้วบอทจะเลือก Use Case รันให้เอง!'
         : 'Paste your Gemini API Key to enable a cheap AI Agent (gemini-2.5-flash-lite, free tier available) that routes natural questions to all 9 Use Cases.';
       document.getElementById('m-note').textContent = th
-        ? '🔒 Key เก็บไว้แค่ในเบราว์เซอร์ของคุณ (localStorage) ไม่ส่งเข้าเซิร์ฟเวอร์อื่น'
-        : '🔒 Stored only in your browser localStorage — never uploaded or saved in git.';
+        ? '🔒 Key เก็บไว้แค่ในแท็บเบราว์เซอร์นี้ (sessionStorage) หายอัตโนมัติเมื่อปิดแท็บ ไม่ส่งเข้าเซิร์ฟเวอร์อื่น'
+        : '🔒 Stored only in this browser tab (sessionStorage) — cleared when the tab closes, never uploaded or saved in git.';
       document.getElementById('m-off').textContent = th ? 'ปิดโหมด AI' : 'Disable AI';
       document.getElementById('m-cancel').textContent = th ? 'ยกเลิก' : 'Cancel';
       document.getElementById('m-save').textContent = th ? 'บันทึก & เปิด AI' : 'Save & Enable';
@@ -396,18 +401,31 @@ Rules:
     }
     function closeAiModal() { document.getElementById('ai-modal').classList.remove('open'); }
     function saveApiKey() {
-      geminiKey = document.getElementById('api-key-input').value.trim();
-      if (geminiKey) localStorage.setItem('bp_gemini_key', geminiKey);
-      else localStorage.removeItem('bp_gemini_key');
+      geminiKey = document.getElementById('api-key-input').value.trim().slice(0, 256);
+      if (geminiKey) sessionStorage.setItem('bp_gemini_key', geminiKey);
+      else sessionStorage.removeItem('bp_gemini_key');
       closeAiModal();
       renderChrome();
     }
     function clearApiKey() {
       geminiKey = '';
-      localStorage.removeItem('bp_gemini_key');
+      sessionStorage.removeItem('bp_gemini_key');
       document.getElementById('api-key-input').value = '';
       closeAiModal();
       renderChrome();
+    }
+
+    function pushChatHistory(entry) {
+      chatHistory.push(entry);
+      if (chatHistory.length > MAX_CHAT_HISTORY) {
+        chatHistory = chatHistory.slice(-MAX_CHAT_HISTORY);
+      }
+    }
+
+    function trimChatNodes() {
+      while (chatEl.children.length > MAX_CHAT_NODES) {
+        chatEl.removeChild(chatEl.firstChild);
+      }
     }
 
     function addLoadingMsg() {
@@ -416,6 +434,7 @@ Rules:
       wrap.className = 'msg bot';
       wrap.innerHTML = `<div class="bubble"><span class="typing"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:6px; font-size:12px; color:var(--muted);">${th ? 'กำลังคิด...' : 'Thinking...'}</span></span></div>`;
       chatEl.appendChild(wrap);
+      trimChatNodes();
       chatEl.scrollTop = chatEl.scrollHeight;
       return wrap;
     }
@@ -436,9 +455,12 @@ Rules:
         let usedModel = '';
         let lastErr = '';
         for (const model of GEMINI_MODELS) {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(geminiKey)}`, {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': geminiKey
+            },
             signal: activeController ? activeController.signal : undefined,
             body: JSON.stringify({
               systemInstruction: { parts: [{ text: KNOWLEDGE_BASE }] },
@@ -471,8 +493,8 @@ Rules:
         let parsed = {};
         try { parsed = JSON.parse(cleanedJson); } catch { parsed = { reply: cleanedJson, tool: 'none' }; }
 
-        chatHistory.push({ role: 'user', parts: [{ text: userText }] });
-        chatHistory.push({ role: 'model', parts: [{ text: cleanedJson }] });
+        pushChatHistory({ role: 'user', parts: [{ text: userText }] });
+        pushChatHistory({ role: 'model', parts: [{ text: cleanedJson }] });
 
         const tokHtml = `<div class="tok-meta"><span>✨ ${escapeHtml(usedModel)}</span><span>🪙 ${inTok.toLocaleString()} in · ${outTok.toLocaleString()} out (${totTok.toLocaleString()} tok)</span></div>`;
         if (parsed.reply) addMsg('bot', `${sanitizeReplyHtml(parsed.reply)}${tokHtml}`);
@@ -545,6 +567,19 @@ Rules:
       wrap.className = `msg ${sender}`;
       wrap.innerHTML = `<div class="bubble">${html}</div>`;
       chatEl.appendChild(wrap);
+      trimChatNodes();
+      chatEl.scrollTop = chatEl.scrollHeight;
+    }
+
+    function addTextMsg(sender, text) {
+      const wrap = document.createElement('div');
+      wrap.className = `msg ${sender}`;
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.textContent = String(text);
+      wrap.appendChild(bubble);
+      chatEl.appendChild(wrap);
+      trimChatNodes();
       chatEl.scrollTop = chatEl.scrollHeight;
     }
 
@@ -552,14 +587,14 @@ Rules:
       if (isBusy) return;
       const mySession = sessionId;
       setBusy(true);
-      addMsg('user', escapeHtml(label || cmd));
-      chatHistory.push({ role: 'user', parts: [{ text: label || cmd }] });
+      addTextMsg('user', label || cmd);
+      pushChatHistory({ role: 'user', parts: [{ text: label || cmd }] });
       const loader = addLoadingMsg();
       setTimeout(() => {
         if (mySession !== sessionId) return;
         loader.remove();
         replyTo(cmd);
-        chatHistory.push({ role: 'model', parts: [{ text: JSON.stringify({ tool: cmd, reply: `Ran ${cmd} simulator card.` }) }] });
+        pushChatHistory({ role: 'model', parts: [{ text: JSON.stringify({ tool: cmd, reply: `Ran ${cmd} simulator card.` }) }] });
         setBusy(false);
       }, 220);
     }
@@ -568,10 +603,10 @@ Rules:
       e.preventDefault();
       if (isBusy) return;
       const inp = document.getElementById('chat-input');
-      const text = inp.value.trim();
+      const text = inp.value.trim().slice(0, MAX_INPUT_LEN);
       if (!text) return;
       inp.value = '';
-      addMsg('user', escapeHtml(text));
+      addTextMsg('user', text);
       if (geminiKey) {
         callCheapAiAgent(text);
       } else {
@@ -688,8 +723,8 @@ Rules:
         addMsg('bot', `
           <span class="pill-tag pill-ok">${th ? '🔤 03 · ซ่อมภาษาไทย UTF-16LE (Zero-Loss)' : '🔤 03 · UTF-16LE Encoding Repair (Zero-Loss)'}</span>
           <div class="diff-box">
-            <div class="diff-cell bad">${th ? 'ก่อนซ่อม:' : 'Before:'}<br>${broken}</div>
-            <div class="diff-cell ok">${th ? 'หลังซ่อม:' : 'After:'}<br>${word}</div>
+            <div class="diff-cell bad">${th ? 'ก่อนซ่อม:' : 'Before:'}<br>${escapeHtml(broken)}</div>
+            <div class="diff-cell ok">${th ? 'หลังซ่อม:' : 'After:'}<br>${escapeHtml(word)}</div>
           </div>
           ${th ? 'กู้คืน 100% พร้อมบันทึก SHA-256 Rollback Ledger โดยไม่ต้องดึง DB ใหม่' : '100% lossless recovery with SHA-256 rollback ledger — no DB re-extraction needed.'}
           <div class="inline-actions">

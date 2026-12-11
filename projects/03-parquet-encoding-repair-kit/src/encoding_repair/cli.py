@@ -9,8 +9,29 @@ from pathlib import Path
 
 from encoding_repair.repair import repair_text_value, sha256_file
 
+_CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
 
-def scan_csv(path: Path) -> dict[str, int]:
+
+def sanitize_csv_cell(value: str) -> str:
+    """Neutralize spreadsheet formula injection by prefixing risky leading characters."""
+    if value and value[0] in _CSV_FORMULA_PREFIXES:
+        return "'" + value
+    return value
+
+
+def _validate_path(path: Path, label: str, base_dir: Path | None = None) -> Path:
+    if path.is_symlink():
+        raise ValueError(f"Symlink path is not allowed for {label}: {path}")
+    resolved = path.resolve()
+    if base_dir is not None:
+        base_resolved = base_dir.resolve()
+        if not resolved.is_relative_to(base_resolved):
+            raise ValueError(f"{label} path escapes base_dir ({base_resolved}): {resolved}")
+    return resolved
+
+
+def scan_csv(path: Path, base_dir: Path | None = None) -> dict[str, int]:
+    _validate_path(path, "input_path", base_dir=base_dir)
     counts = {"rows": 0, "utf16le": 0, "cp874": 0}
     with path.open("r", encoding="utf-8", newline="") as fh:
         reader = csv.reader(fh)
@@ -23,7 +44,25 @@ def scan_csv(path: Path) -> dict[str, int]:
     return counts
 
 
-def repair_csv(input_path: Path, output_path: Path, ledger_path: Path | None = None) -> dict[str, object]:
+def repair_csv(
+    input_path: Path,
+    output_path: Path,
+    ledger_path: Path | None = None,
+    *,
+    neutralize_formulas: bool = True,
+    base_dir: Path | None = None,
+) -> dict[str, object]:
+    in_resolved = _validate_path(input_path, "input_path", base_dir=base_dir)
+    out_resolved = _validate_path(output_path, "output_path", base_dir=base_dir)
+    if out_resolved == in_resolved:
+        raise ValueError("output_path must not overwrite input_path")
+    if ledger_path is not None:
+        ledger_resolved = _validate_path(ledger_path, "ledger_path", base_dir=base_dir)
+        if ledger_resolved == in_resolved:
+            raise ValueError("ledger_path must not overwrite input_path")
+        if ledger_resolved == out_resolved:
+            raise ValueError("ledger_path must not overwrite output_path")
+
     before_hash = sha256_file(input_path)
     repaired_counts = {"utf16le": 0, "cp874": 0}
     rows_out: list[list[str]] = []
@@ -35,7 +74,8 @@ def repair_csv(input_path: Path, output_path: Path, ledger_path: Path | None = N
                 res = repair_text_value(cell)
                 if res.repaired:
                     repaired_counts[res.strategy] += 1
-                clean_row.append(res.value)
+                val = sanitize_csv_cell(res.value) if neutralize_formulas else res.value
+                clean_row.append(val)
             rows_out.append(clean_row)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)

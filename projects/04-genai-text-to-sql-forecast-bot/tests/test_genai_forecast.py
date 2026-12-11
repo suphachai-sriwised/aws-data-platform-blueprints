@@ -34,6 +34,32 @@ class TestGenAIForecastBot(unittest.TestCase):
         self.assertIn("+15.0%", en)
         self.assertIn("คาดการณ์งวดถัดไป", th)
 
+    def test_blocks_comments_nul_oversized_and_expanded_keywords(self) -> None:
+        with self.assertRaises(UnsafeSqlError):
+            validate_read_only_sql(None)  # type: ignore[arg-type]
+        for bad in (
+            "SELECT * FROM orders -- comment",
+            "SELECT /* block */ * FROM orders",
+            "SELECT * INTO temp_tbl FROM orders",
+            "SELECT 1; PRAGMA database_list",
+            "WITH x AS (SELECT 1) SELECT * FROM x WHERE a = '\x00'",
+            "SELECT " + ("a" * 10_005),
+            "SELECT * FROM orders UNION ALL CALL evil()",
+            "SELECT * FROM orders WHERE ATTACH = 1",
+        ):
+            with self.assertRaises(UnsafeSqlError):
+                validate_read_only_sql(bad)
+
+    def test_forecast_rejects_non_finite_history_and_unbounded_horizon(self) -> None:
+        with self.assertRaises(ValueError):
+            forecast_linear_trend([100.0, float("nan")], horizon=2)
+        with self.assertRaises(ValueError):
+            forecast_linear_trend([100.0, float("inf")], horizon=2)
+        with self.assertRaises(ValueError):
+            forecast_linear_trend([100.0, 120.0], horizon=0)
+        with self.assertRaises(ValueError):
+            forecast_linear_trend([100.0, 120.0], horizon=366)
+
 
 if __name__ == "__main__":
     unittest.main()

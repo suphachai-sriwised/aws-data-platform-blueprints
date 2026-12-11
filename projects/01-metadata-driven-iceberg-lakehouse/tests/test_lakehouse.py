@@ -88,6 +88,63 @@ class TestLakehouseBlueprint(unittest.TestCase):
         self.assertEqual(bindings[0].database_name, "dev_acme_retail_curated")
         self.assertEqual(bindings[0].tags["sensitivity"], "pii")
 
+    def test_merge_sql_rejects_identifier_injection_and_missing_pks(self) -> None:
+        with self.assertRaises(ValueError):
+            build_change_only_merge_sql(
+                target_table="curated.orders; DROP TABLE users;--",
+                staging_view="stg_orders",
+                primary_keys=["order_id"],
+                all_columns=["order_id", "amount"],
+            )
+        with self.assertRaises(ValueError):
+            build_change_only_merge_sql(
+                target_table="curated.orders",
+                staging_view="stg_orders; DELETE FROM orders",
+                primary_keys=["order_id"],
+                all_columns=["order_id", "amount"],
+            )
+        with self.assertRaises(ValueError):
+            build_change_only_merge_sql(
+                target_table="curated.orders",
+                staging_view="stg_orders",
+                primary_keys=["order_id OR 1=1"],
+                all_columns=["order_id OR 1=1", "amount"],
+            )
+        with self.assertRaises(ValueError):
+            build_change_only_merge_sql(
+                target_table="curated.orders",
+                staging_view="stg_orders",
+                primary_keys=["order_id"],
+                all_columns=["order_id", "amount; --"],
+            )
+        with self.assertRaises(ValueError):
+            build_change_only_merge_sql(
+                target_table="curated.orders",
+                staging_view="stg_orders",
+                primary_keys=["order_id"],
+                all_columns=["order_id", "amount"],
+                audit_columns=("_ingested_at; DROP TABLE x",),
+            )
+        with self.assertRaises(ValueError):
+            build_change_only_merge_sql(
+                target_table="curated.orders",
+                staging_view="stg_orders",
+                primary_keys=["missing_pk"],
+                all_columns=["order_id", "amount"],
+            )
+
+    def test_batch_health_check_rejects_invalid_bounds(self) -> None:
+        with self.assertRaises(ValueError):
+            BatchHealthCheck(existing_rows=-1, incoming_rows=10, min_retention_ratio=0.8)
+        with self.assertRaises(ValueError):
+            BatchHealthCheck(existing_rows=10, incoming_rows=-5, min_retention_ratio=0.8)
+        with self.assertRaises(ValueError):
+            BatchHealthCheck(existing_rows=10, incoming_rows=10, min_retention_ratio=1.5)
+        with self.assertRaises(ValueError):
+            BatchHealthCheck(existing_rows=10, incoming_rows=10, min_retention_ratio=float("nan"))
+        with self.assertRaises(ValueError):
+            BatchHealthCheck(existing_rows=10, incoming_rows=10, min_retention_ratio=float("inf"))
+
 
 if __name__ == "__main__":
     unittest.main()
