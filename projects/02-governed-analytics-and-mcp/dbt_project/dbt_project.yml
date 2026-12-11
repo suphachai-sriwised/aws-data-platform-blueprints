@@ -1,0 +1,16 @@
+name: acme_retail_analytics
+version: "1.0.0"
+config-version: 2
+
+profile: acme_retail
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+models:
+  acme_retail_analytics:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

@@ -1,0 +1,31 @@
+# Copy-pasteable GitHub Actions workflow: Manual-dispatch production dbt deploy
+name: dbt Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_env:
+        description: "Target environment"
+        required: true
+        type: choice
+        options:
+          - dev
+          - uat
+          - pro
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target_env }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dbt-redshift
+        run: pip install dbt-core dbt-redshift
+      - name: Run & Test dbt against target warehouse
+        working-directory: dbt_project
+        run: |
+          dbt run --target "${{ inputs.target_env }}"
+          dbt test --target "${{ inputs.target_env }}"

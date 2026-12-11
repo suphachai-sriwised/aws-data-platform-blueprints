@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: mart_daily_revenue
+    description: "Certified daily revenue summary by region for executive and finance dashboards."
+    columns:
+      - name: order_date
+        tests:
+          - not_null
+      - name: region_code
+        tests:
+          - not_null
+      - name: net_amount
+        tests:
+          - not_null

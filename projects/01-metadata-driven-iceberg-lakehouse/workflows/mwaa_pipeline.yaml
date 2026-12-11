@@ -1,0 +1,24 @@
+# Copy-pasteable MWAA Serverless / Airflow YAML workflow template
+dag_id: acme_retail_daily_lakehouse
+schedule: "0 2 * * *"
+max_active_runs: 1
+tasks:
+  - task_id: ingest_raw_orders
+    operator: GlueJobOperator
+    job_name: "${ENV}-acme_retail-raw-orders"
+  - task_id: merge_curated_orders
+    operator: GlueJobOperator
+    job_name: "${ENV}-acme_retail-curated-orders"
+    depends_on:
+      - ingest_raw_orders
+  - task_id: merge_curated_customers
+    operator: GlueJobOperator
+    job_name: "${ENV}-acme_retail-curated-customers"
+    depends_on:
+      - ingest_raw_orders
+  - task_id: notify_completion
+    operator: SnsPublishOperator
+    topic_arn: "${PIPELINE_ALERTS_SNS_TOPIC_ARN}"
+    depends_on:
+      - merge_curated_orders
+      - merge_curated_customers

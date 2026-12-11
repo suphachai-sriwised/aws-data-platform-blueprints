@@ -1,0 +1,24 @@
+# Copy-pasteable GitHub Actions workflow: PR dbt verification on local DuckDB
+name: dbt PR Check (DuckDB)
+
+on:
+  pull_request:
+    paths:
+      - "dbt_project/**"
+
+jobs:
+  dbt-pr-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dbt-duckdb
+        run: pip install dbt-core dbt-duckdb
+      - name: Seed, Run, and Test models locally on DuckDB
+        working-directory: dbt_project
+        run: |
+          dbt seed --target duckdb_ci
+          dbt run --target duckdb_ci
+          dbt test --target duckdb_ci
