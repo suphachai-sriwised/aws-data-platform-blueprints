@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS Data Platform Blueprints — Interactive Playground</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --purple: #a78bfa;
+      --green: #34d399;
+      --red: #f87171;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+    aside {
+      width: 280px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .brand {
+      padding: 6px 10px 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .brand h1 { font-size: 15px; margin: 0 0 4px; color: var(--accent); letter-spacing: 0.3px; }
+    .brand p { font-size: 11px; margin: 0; color: var(--muted); }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 9px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12.5px;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--card); color: var(--text); }
+    .nav-btn.active {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: var(--accent);
+      color: var(--text);
+      font-weight: 600;
+    }
+    main {
+      flex: 1;
+      padding: 28px 32px;
+      max-width: 980px;
+      overflow-y: auto;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    h2 { margin: 0 0 6px; font-size: 22px; }
+    .subtitle { margin: 0 0 20px; color: var(--muted); font-size: 13.5px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h3 { margin: 0 0 12px; font-size: 14px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
+    label { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    textarea { width: 100%; min-height: 70px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    button.action {
+      background: var(--accent);
+      color: #0b1120;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    button.action:hover { opacity: 0.9; }
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    pre {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+      overflow-x: auto;
+      margin: 8px 0 0;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .ok { background: rgba(52, 211, 153, 0.15); color: var(--green); }
+    .err { background: rgba(248, 113, 113, 0.15); color: var(--red); }
+    .warn { background: rgba(251, 191, 36, 0.15); color: var(--amber); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 10px; }
+    .kpi-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .bar-bg { background: #334155; height: 8px; border-radius: 4px; margin-top: 6px; overflow: hidden; }
+    .bar-fill { background: var(--green); height: 100%; }
+    @media (max-width: 820px) {
+      body { flex-direction: column; }
+      aside { width: 100%; border-right: none; border-bottom: 1px solid var(--border); flex-direction: row; overflow-x: auto; padding: 10px; }
+      .brand { display: none; }
+      .nav-btn { white-space: nowrap; width: auto; }
+      main { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      <h1>AWS Data Blueprints</h1>
+      <p>Zero-Cost Interactive Playground (9 Projects)</p>
+    </div>
+    <button class="nav-btn active" onclick="showPanel('p1', this)">01 · Iceberg Lakehouse</button>
+    <button class="nav-btn" onclick="showPanel('p2', this)">02 · Governance &amp; MCP</button>
+    <button class="nav-btn" onclick="showPanel('p3', this)">03 · Encoding Repair Kit</button>
+    <button class="nav-btn" onclick="showPanel('p4', this)">04 · GenAI SQL &amp; Forecast</button>
+    <button class="nav-btn" onclick="showPanel('p5', this)">05 · ChatOps BI Bot</button>
+    <button class="nav-btn" onclick="showPanel('p6', this)">06 · AWS FinOps Reporter</button>
+    <button class="nav-btn" onclick="showPanel('p7', this)">07 · Self-Service dbt Factory</button>
+    <button class="nav-btn" onclick="showPanel('p8', this)">08 · Resilient API &amp; OTP</button>
+    <button class="nav-btn" onclick="showPanel('p9', this)">09 · Data Portal &amp; CMS</button>
+  </aside>
+
+  <main>
+    <!-- 01 -->
+    <section id="p1" class="panel active">
+      <h2>01 · Metadata-Driven Apache Iceberg Lakehouse</h2>
+      <p class="subtitle">Simulate Change-Only Iceberg MERGE SQL generation and the Truncated-Batch safety guard.</p>
+      <div class="card">
+        <h3>Truncated-Batch Guard + Change-Only MERGE</h3>
+        <div class="row">
+          <label>Table Name <input id="p1-table" value="dev_acme_retail_curated.orders" /></label>
+          <label>Primary Key <input id="p1-pk" value="order_id" /></label>
+          <label>Existing Rows <input id="p1-exist" type="number" value="100000" /></label>
+          <label>Incoming Rows <input id="p1-inc" type="number" value="95000" /></label>
+        </div>
+        <div class="row">
+          <button class="action" onclick="runP1()">Run Guard &amp; Build MERGE SQL</button>
+          <button class="secondary" onclick="document.getElementById('p1-inc').value=12000; runP1();">Simulate Truncated Batch (12k)</button>
+        </div>
+        <div id="p1-status"></div>
+        <pre id="p1-out"></pre>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section id="p2" class="panel">
+      <h2>02 · Governed Analytics &amp; Identity-Aware MCP Server</h2>
+      <p class="subtitle">Test fail-closed Persona RBAC on certified MCP metrics and generate Redshift RLS / Masking DDL.</p>
+      <div class="card">
+        <h3>MCP Tool Simulator (query_certified_metric)</h3>
+        <div class="row">
+          <label>Caller Persona
+            <select id="p2-persona">
+              <option value="finance_analyst">finance_analyst (Authorized for Revenue)</option>
+              <option value="marketing_analyst">marketing_analyst (Blocked on Revenue)</option>
+              <option value="executive">executive (Full Certified Access)</option>
+            </select>
+          </label>
+          <label>Certified Metric
+            <select id="p2-metric">
+              <option value="net_revenue_30d">net_revenue_30d</option>
+              <option value="active_customers_90d">active_customers_90d</option>
+            </select>
+          </label>
+          <button class="action" onclick="runP2()">Call MCP Tool</button>
+        </div>
+        <div id="p2-status"></div>
+        <pre id="p2-out"></pre>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section id="p3" class="panel">
+      <h2>03 · Parquet &amp; Text Encoding Repair Kit</h2>
+      <p class="subtitle">Losslessly recover Thai text corrupted as UTF-16LE-in-Latin1 mojibake with audit summary.</p>
+      <div class="card">
+        <h3>Mojibake Scanner &amp; Repair</h3>
+        <div class="row">
+          <button class="action" onclick="runP3('กรุงเทพมหานคร')">Test: กรุงเทพมหานคร</button>
+          <button class="action" onclick="runP3('เชียงใหม่')">Test: เชียงใหม่</button>
+          <button class="action" onclick="runP3('นนทบุรี')">Test: นนทบุรี</button>
+        </div>
+        <pre id="p3-out">Click a sample above to simulate UTF-16LE corruption and lossless repair...</pre>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section id="p4" class="panel">
+      <h2>04 · GenAI Text-to-SQL &amp; Forecasting Bot</h2>
+      <p class="subtitle">Test the Read-Only SQL Guardrail against prompt-injected DDL/DML and run a bilingual linear forecast.</p>
+      <div class="card">
+        <h3>Read-Only SQL Guardrail</h3>
+        <textarea id="p4-sql">SELECT region, SUM(net_amount) FROM daily_revenue GROUP BY 1;</textarea>
+        <div class="row" style="margin-top:8px;">
+          <button class="action" onclick="runP4Sql()">Validate SQL</button>
+          <button class="secondary" onclick="document.getElementById('p4-sql').value='SELECT * FROM orders; DROP TABLE orders;'; runP4Sql();">Try Injection (DROP TABLE)</button>
+        </div>
+        <div id="p4-sql-out"></div>
+      </div>
+      <div class="card">
+        <h3>Bilingual Time-Series Forecast</h3>
+        <div class="row">
+          <label>Monthly Revenue (comma-separated) <input id="p4-hist" value="100000,120000,140000,160000" style="width:260px;" /></label>
+          <label>Language <select id="p4-lang"><option value="th">Thai (TH)</option><option value="en">English (EN)</option></select></label>
+          <button class="action" onclick="runP4Forecast()">Forecast Next Period</button>
+        </div>
+        <pre id="p4-f-out"></pre>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section id="p5" class="panel">
+      <h2>05 · ChatOps BI Bot (QuickSight / Athena KPI Connector)</h2>
+      <p class="subtitle">Filter live regional sales KPIs and preview a ChatOps summary card.</p>
+      <div class="card">
+        <h3>Interactive Sales KPI Card</h3>
+        <div class="row">
+          <button class="action" onclick="runP5('all')">/sales all</button>
+          <button class="secondary" onclick="runP5('North')">/sales north</button>
+          <button class="secondary" onclick="runP5('South')">/sales south</button>
+          <button class="secondary" onclick="runP5('East')">/sales east</button>
+        </div>
+        <div id="p5-cards" class="kpi-grid"></div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section id="p6" class="panel">
+      <h2>06 · AWS FinOps Cost Reporter &amp; Anomaly Detector</h2>
+      <p class="subtitle">Adjust current-month spend to see real-time MoM cost spike anomaly detection (&ge; 20%).</p>
+      <div class="card">
+        <h3>Cost Center Spend Simulator (Baseline: Data Platform $1,000 | Web App $500)</h3>
+        <div class="row">
+          <label>Data Platform Current ($)<input id="p6-dp" type="number" value="1350" /></label>
+          <label>Web App Current ($)<input id="p6-web" type="number" value="540" /></label>
+          <label>Untagged Spend ($)<input id="p6-un" type="number" value="45" /></label>
+          <button class="action" onclick="runP6()">Analyze Spend</button>
+        </div>
+        <pre id="p6-out"></pre>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section id="p7" class="panel">
+      <h2>07 · Self-Service dbt Dataset Factory</h2>
+      <p class="subtitle">Scaffold a naming-compliant dbt model (.sql) and schema.yml tests on the fly.</p>
+      <div class="card">
+        <h3>Dataset Request Form</h3>
+        <div class="row">
+          <label>Layer <select id="p7-layer"><option value="marts">marts (mart_)</option><option value="intermediate">intermediate (int_)</option><option value="staging">staging (stg_)</option></select></label>
+          <label>Model Name <input id="p7-name" value="mart_campaign_roi" /></label>
+          <label>Source ref() <input id="p7-src" value="int_campaign_attribution" /></label>
+          <label>Primary Key <input id="p7-pk" value="campaign_id" /></label>
+        </div>
+        <button class="action" onclick="runP7()">Scaffold dbt Artifacts</button>
+        <div id="p7-status" style="margin-top:8px;"></div>
+        <pre id="p7-out"></pre>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section id="p8" class="panel">
+      <h2>08 · Resilient API Gateway &amp; Multi-Country OTP Router</h2>
+      <p class="subtitle">Test country-aware sender IDs, HTTP 422 validation, OAuth2 scopes, and carrier rejection fallback.</p>
+      <div class="card">
+        <h3>OTP Dispatch Simulator</h3>
+        <div class="row">
+          <label>Phone (E.164) <input id="p8-phone" value="+66812345678" /></label>
+          <label>OAuth2 Scope <select id="p8-scope"><option value="otp:send">otp:send (Valid)</option><option value="profile:read">profile:read (Forbidden)</option></select></label>
+          <label>Carrier Rejects Alpha Sender? <select id="p8-rej"><option value="no">No</option><option value="yes">Yes (Trigger Fallback)</option></select></label>
+          <button class="action" onclick="runP8()">Dispatch OTP</button>
+        </div>
+        <pre id="p8-out"></pre>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section id="p9" class="panel">
+      <h2>09 · Data Portal &amp; CMS API (RBAC + Publish Lifecycle)</h2>
+      <p class="subtitle">Switch roles to create drafts, enforce admin-only publishing, and inspect the audit trail.</p>
+      <div class="card">
+        <h3>Interactive Portal Controls</h3>
+        <div class="row">
+          <label>Current Role
+            <select id="p9-role" onchange="renderP9()">
+              <option value="editor">editor (Can create drafts)</option>
+              <option value="admin">admin (Can publish/archive)</option>
+              <option value="viewer">viewer (Sees published only)</option>
+            </select>
+          </label>
+          <label>New Dataset Title <input id="p9-title" value="Q4 Retail Cohort" /></label>
+          <button class="action" onclick="p9Create()">Create Draft</button>
+          <button class="secondary" onclick="p9PublishLatest()">Publish Latest Draft</button>
+        </div>
+        <div id="p9-msg"></div>
+        <pre id="p9-out"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showPanel(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // 01
+    function runP1() {
+      const table = document.getElementById('p1-table').value;
+      const pk = document.getElementById('p1-pk').value;
+      const exist = Number(document.getElementById('p1-exist').value);
+      const inc = Number(document.getElementById('p1-inc').value);
+      const ratio = exist > 0 ? inc / exist : 1;
+      const status = document.getElementById('p1-status');
+      const out = document.getElementById('p1-out');
+      if (ratio < 0.8) {
+        status.innerHTML = `<span class="badge err">BLOCKED BY TRUNCATED-BATCH GUARD (${(ratio*100).toFixed(1)}% &lt; 80.0%)</span>`;
+        out.textContent = `TruncatedBatchError: Aborted MERGE on ${table} to protect against accidental deletes.`;
+        return;
+      }
+      status.innerHTML = `<span class="badge ok">SAFE TO MERGE (${(ratio*100).toFixed(1)}% retention)</span>`;
+      out.textContent = `MERGE INTO ${table} AS t\nUSING incoming_batch AS s\nON t.${pk} = s.${pk}\nWHEN MATCHED AND (t.order_status IS DISTINCT FROM s.order_status OR t.total_amount IS DISTINCT FROM s.total_amount) THEN UPDATE SET\n    t.order_status = s.order_status,\n    t.total_amount = s.total_amount,\n    t._ingested_at = s._ingested_at\nWHEN NOT MATCHED THEN INSERT (${pk}, order_status, total_amount, _ingested_at)\nVALUES (s.${pk}, s.order_status, s.total_amount, s._ingested_at)\nWHEN NOT MATCHED BY SOURCE THEN DELETE;`;
+    }
+
+    // 02
+    const metrics = {
+      net_revenue_30d: { allowed: ['executive', 'finance_analyst'], val: { currency: 'USD', value: 1245800.50 } },
+      active_customers_90d: { allowed: ['executive', 'finance_analyst', 'marketing_analyst'], val: { count: 18420 } }
+    };
+    function runP2() {
+      const persona = document.getElementById('p2-persona').value;
+      const mid = document.getElementById('p2-metric').value;
+      const m = metrics[mid];
+      const status = document.getElementById('p2-status');
+      const out = document.getElementById('p2-out');
+      if (!m.allowed.includes(persona)) {
+        status.innerHTML = `<span class="badge err">403 ACCESS DENIED (Fail-Closed RBAC)</span>`;
+        out.textContent = JSON.stringify({ error: `Persona '${persona}' is not authorized to query '${mid}'.` }, null, 2);
+      } else {
+        status.innerHTML = `<span class="badge ok">200 AUTHORIZED</span>`;
+        out.textContent = JSON.stringify({ metric_id: mid, caller_persona: persona, result: m.val }, null, 2);
+      }
+    }
+
+    // 03
+    function runP3(thaiText) {
+      const bytes = [];
+      for (let i = 0; i < thaiText.length; i++) {
+        const code = thaiText.charCodeAt(i);
+        bytes.push(code & 0xff, (code >> 8) & 0xff);
+      }
+      const mojibakePreview = bytes.map(b => b < 32 ? `\\x${b.toString(16).padStart(2,'0')}` : String.fromCharCode(b)).join('');
+      let recovered = '';
+      for (let i = 0; i < bytes.length; i += 2) {
+        recovered += String.fromCharCode(bytes[i] | (bytes[i+1] << 8));
+      }
+      document.getElementById('p3-out').textContent = JSON.stringify({
+        corrupted_utf16le_as_latin1: mojibakePreview,
+        detected_strategy: "utf16le",
+        repaired_value: recovered,
+        lossless_roundtrip: recovered === thaiText
+      }, null, 2);
+    }
+
+    // 04
+    function runP4Sql() {
+      const sql = document.getElementById('p4-sql').value.trim().replace(/;$/, '');
+      const bad = /\b(DROP|DELETE|UPDATE|INSERT|ALTER|TRUNCATE|CREATE|GRANT|REVOKE|MERGE)\b/i;
+      const el = document.getElementById('p4-sql-out');
+      if (!sql || sql.includes(';') || !/^(SELECT|WITH)\b/i.test(sql) || bad.test(sql)) {
+        el.innerHTML = `<span class="badge err">BLOCKED: Unsafe or stacked SQL detected!</span>`;
+      } else {
+        el.innerHTML = `<span class="badge ok">PASSED: Safe read-only SELECT/WITH query</span>`;
+      }
+    }
+    function runP4Forecast() {
+      const vals = document.getElementById('p4-hist').value.split(',').map(Number).filter(n => !isNaN(n));
+      const lang = document.getElementById('p4-lang').value;
+      if (vals.length < 2) return;
+      const n = vals.length;
+      const mx = (n - 1) / 2;
+      const my = vals.reduce((a,b) => a+b, 0) / n;
+      let num = 0, den = 0;
+      vals.forEach((y, x) => { num += (x - mx)*(y - my); den += (x - mx)**2; });
+      const slope = den ? num / den : 0;
+      const next = Math.round((my - slope * mx + slope * n) * 100) / 100;
+      const latest = vals[n - 1];
+      const pct = ((next - latest) / latest * 100).toFixed(1);
+      document.getElementById('p4-f-out').textContent = lang === 'th'
+        ? `สรุปรายได้รายเดือน: ล่าสุด ${latest.toLocaleString()} | คาดการณ์งวดถัดไป ${next.toLocaleString()} (+${pct}%)`
+        : `Monthly Revenue Summary: Latest ${latest.toLocaleString()} | Next-Period Forecast ${next.toLocaleString()} (+${pct}%)`;
+    }
+
+    // 05
+    const salesData = [
+      { region: 'North', revenue: 60000, target: 50000, orders: 150 },
+      { region: 'South', revenue: 30000, target: 40000, orders: 85 },
+      { region: 'East',  revenue: 48000, target: 45000, orders: 112 }
+    ];
+    function runP5(filter) {
+      const rows = filter === 'all' ? salesData : salesData.filter(r => r.region === filter);
+      document.getElementById('p5-cards').innerHTML = rows.map(r => {
+        const pct = Math.min(Math.round(r.revenue / r.target * 100), 100);
+        const actual = (r.revenue / r.target * 100).toFixed(1);
+        return `<div class="kpi-box">
+          <div style="font-weight:700; color:var(--accent);">${r.region} Region</div>
+          <div style="font-size:18px; font-weight:700; margin:4px 0;">$${r.revenue.toLocaleString()}</div>
+          <div style="font-size:11px; color:var(--muted);">Orders: ${r.orders} · Attainment: ${actual}%</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join('');
+    }
+
+    // 06
+    function runP6() {
+      const dp = Number(document.getElementById('p6-dp').value);
+      const web = Number(document.getElementById('p6-web').value);
+      const un = Number(document.getElementById('p6-un').value);
+      const anomalies = [];
+      if ((dp - 1000)/1000*100 >= 20) anomalies.push({ cost_center: 'data-platform', change_pct: +((dp-1000)/10).toFixed(1) });
+      if ((web - 500)/500*100 >= 20) anomalies.push({ cost_center: 'web-app', change_pct: +((web-500)/5).toFixed(1) });
+      document.getElementById('p6-out').textContent = JSON.stringify({
+        rollup_usd: { 'data-platform': dp, 'web-app': web, unallocated: un },
+        anomalies_over_20pct: anomalies
+      }, null, 2);
+    }
+
+    // 07
+    function runP7() {
+      const layer = document.getElementById('p7-layer').value;
+      const name = document.getElementById('p7-name').value.trim();
+      const src = document.getElementById('p7-src').value.trim();
+      const pk = document.getElementById('p7-pk').value.trim();
+      const prefix = { staging: 'stg_', intermediate: 'int_', marts: 'mart_' }[layer];
+      const st = document.getElementById('p7-status');
+      const out = document.getElementById('p7-out');
+      if (!name.startsWith(prefix)) {
+        st.innerHTML = `<span class="badge err">INVALID: Model must start with '${prefix}'</span>`;
+        out.textContent = '';
+        return;
+      }
+      st.innerHTML = `<span class="badge ok">SCAFFOLDED: models/${layer}/${name}.sql + schema.yml</span>`;
+      out.textContent = `-- models/${layer}/${name}.sql\n{{ config(materialized='table') }}\nSELECT ${pk}, spend_usd, attributed_revenue_usd\nFROM {{ ref('${src}') }};\n\n# models/${layer}/_${name}__schema.yml\nversion: 2\nmodels:\n  - name: ${name}\n    columns:\n      - name: ${pk}\n        tests: [not_null, unique]`;
+    }
+
+    // 08
+    function runP8() {
+      const phone = document.getElementById('p8-phone').value.trim();
+      const scope = document.getElementById('p8-scope').value;
+      const rej = document.getElementById('p8-rej').value === 'yes';
+      let res;
+      if (scope !== 'otp:send') res = { status: 403, error: "Forbidden: missing scope 'otp:send'" };
+      else if (!phone.startsWith('+') || phone.length < 8) res = { status: 422, error: "Unprocessable Entity: invalid E.164 phone_number" };
+      else {
+        const sender = phone.startsWith('+66') ? 'ACMEAPP' : phone.startsWith('+65') ? 'ACMESG' : phone.startsWith('+1') ? null : 'ACMEAPP';
+        if (rej && sender) res = { status: 200, used_sender_id: null, retried_without_sender: true, note: `Carrier rejected '${sender}', succeeded on fallback.` };
+        else res = { status: 200, used_sender_id: sender, retried_without_sender: false };
+      }
+      document.getElementById('p8-out').textContent = JSON.stringify(res, null, 2);
+    }
+
+    // 09
+    const portalItems = [{ id: 'ds-01', title: 'Retail Sales Catalog', status: 'published' }];
+    const portalAudit = [{ action: 'seed:published', id: 'ds-01', role: 'admin' }];
+    function p9Create() {
+      const role = document.getElementById('p9-role').value;
+      const title = document.getElementById('p9-title').value.trim() || 'Untitled';
+      const msg = document.getElementById('p9-msg');
+      if (role === 'viewer') { msg.innerHTML = `<span class="badge err">403: viewer cannot create items</span>`; return; }
+      const id = `ds-0${portalItems.length + 1}`;
+      portalItems.push({ id, title, status: 'draft' });
+      portalAudit.push({ action: 'create', id, role });
+      msg.innerHTML = `<span class="badge ok">Created draft ${id}</span>`;
+      renderP9();
+    }
+    function p9PublishLatest() {
+      const role = document.getElementById('p9-role').value;
+      const msg = document.getElementById('p9-msg');
+      if (role !== 'admin') { msg.innerHTML = `<span class="badge err">403: Only admin can publish</span>`; return; }
+      const draft = portalItems.find(i => i.status === 'draft');
+      if (!draft) { msg.innerHTML = `<span class="badge warn">No draft waiting to publish</span>`; return; }
+      draft.status = 'published';
+      portalAudit.push({ action: 'status:published', id: draft.id, role });
+      msg.innerHTML = `<span class="badge ok">Published ${draft.id}</span>`;
+      renderP9();
+    }
+    function renderP9() {
+      const role = document.getElementById('p9-role').value;
+      const visible = portalItems.filter(i => role !== 'viewer' || i.status === 'published');
+      document.getElementById('p9-out').textContent = JSON.stringify({ role, visible_items: visible, audit_log: portalAudit }, null, 2);
+    }
+
+    // Initial renders
+    runP1(); runP2(); runP4Sql(); runP4Forecast(); runP5('all'); runP6(); runP7(); runP8(); renderP9();
+  </script>
+</body>
+</html>

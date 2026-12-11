@@ -3,6 +3,8 @@
 A collection of **9 clean-room, production-inspired open-source blueprints** covering modern **AWS Data Engineering**, **Lakehouse Governance**, **GenAI / MCP Analytics**, **FinOps**, **Self-Service DataOps**, **Resilient Cloud APIs**, and **Data Portals**.
 
 > **Clean-Room Guarantee:** Every blueprint uses 100% synthetic retail/e-commerce sample data (`acme_retail`) and placeholder infrastructure configuration (`123456789012`, `ap-southeast-1`). Zero proprietary schemas, credentials, or production data.
+>
+> **Interactive Zero-Cost Playground:** Open [`docs/index.html`](./docs/index.html) locally or enable **GitHub Pages** (`Settings -> Pages -> Branch: main /docs`) to try all 9 blueprints interactively in the browser at **\$0 cost**.
 
 ---
 
