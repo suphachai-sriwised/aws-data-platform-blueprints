@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AWS Data &amp; AI — Use Case Chatbot</title>
   <style>
     :root {
@@ -82,7 +82,7 @@
     .modal h3 { margin: 0 0 8px; font-size: 15px; color: var(--accent); }
     .modal input {
       width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
-      border-radius: 8px; padding: 9px 10px; margin: 10px 0; font-size: 13px;
+      border-radius: 8px; padding: 9px 10px; margin: 10px 0; font-size: 16px;
     }
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
 
@@ -151,7 +151,7 @@
     .bar-fill { height: 100%; border-radius: 99px; }
 
     .diff-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
-    .diff-cell { padding: 8px 10px; border-radius: 8px; background: var(--surface); font-size: 12.5px; }
+    .diff-cell { padding: 8px 10px; border-radius: 8px; background: var(--surface); font-size: 12.5px; min-width: 0; overflow-wrap: anywhere; }
     .diff-cell.bad { border: 1px solid var(--red); color: #fca5a5; font-family: monospace; }
     .diff-cell.ok { border: 1px solid var(--green); color: #86efac; font-weight: 700; }
 
@@ -176,16 +176,18 @@
     .dock {
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 8px 12px 12px;
+      padding: 8px 12px calc(12px + env(safe-area-inset-bottom));
       flex-shrink: 0;
     }
     .dock-inner { max-width: 820px; margin: 0 auto; }
     .chips {
       display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
     .chips::-webkit-scrollbar { display: none; }
     .chip {
+      flex-shrink: 0;
       white-space: nowrap; background: var(--card); border: 1px solid var(--border);
       color: var(--text); padding: 6px 11px; border-radius: 999px; font-size: 12px; cursor: pointer;
     }
@@ -194,13 +196,14 @@
     .input-row { display: flex; gap: 8px; }
     #chat-input {
       flex: 1; background: var(--bg); border: 1px solid var(--border); color: var(--text);
-      border-radius: 999px; padding: 10px 14px; font-size: 13.5px; outline: none; font-family: inherit;
+      border-radius: 999px; padding: 10px 14px; font-size: 16px; outline: none; font-family: inherit;
     }
     #chat-input:focus { border-color: var(--accent); }
     #send-btn {
       background: var(--accent); color: #0b1120; border: none; border-radius: 999px;
       padding: 0 18px; font-weight: 700; font-size: 13px; cursor: pointer;
     }
+    #send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
   </style>
 </head>
 <body>
@@ -224,7 +227,7 @@
 
   <div id="ai-modal" class="modal-bg" onclick="if(event.target===this) closeAiModal()">
     <div class="modal">
-      <h3 id="m-title">✨ Cheap AI Agent (Gemini 2.5 Flash-Lite)</h3>
+      <h3 id="m-title">✨ AI Agent (Gemini Flash — Free Tier)</h3>
       <p id="m-desc" style="color:var(--muted); margin:0 0 6px;"></p>
       <input id="api-key-input" type="password" placeholder="AIzaSy... (Gemini API Key)" />
       <div style="font-size:11px; color:var(--muted);" id="m-note"></div>
@@ -258,7 +261,37 @@
     let geminiKey = localStorage.getItem('bp_gemini_key') || '';
     let chatHistory = [];
     let sessionTokens = 0;
-    const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.0-flash-lite', 'gemini-1.5-flash'];
+    let sessionId = 0;
+    let isBusy = false;
+    let activeController = null;
+    const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'];
+    const VALID_TOOLS = new Set([
+      'iceberg', 'iceberg_bad', 'mcp', 'mcp_mkt', 'thai',
+      'forecast', 'hack', 'line', 'finops', 'dbt', 'dbt_bad',
+      'otp', 'otp_422', 'portal', 'portal_pub'
+    ]);
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeReplyHtml(str) {
+      // Escape everything first, then selectively allow only <b>, <code>, <br>
+      return escapeHtml(str)
+        .replace(/&lt;(\/?)(b|code)&gt;/gi, '<$1$2>')
+        .replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+    }
+
+    function setBusy(busy) {
+      isBusy = busy;
+      const btn = document.getElementById('send-btn');
+      if (btn) btn.disabled = busy;
+    }
 
     const SIMPLE_EXPLAIN = {
       iceberg: {
@@ -389,11 +422,15 @@ Rules:
 
     async function callCheapAiAgent(userText) {
       const th = lang === 'th';
+      const mySession = sessionId;
+      setBusy(true);
       const loader = addLoadingMsg();
       const contents = [
         ...chatHistory.slice(-10),
         { role: 'user', parts: [{ text: userText }] }
       ];
+      activeController = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = activeController ? setTimeout(() => activeController.abort(), 20000) : null;
       try {
         let data = null;
         let usedModel = '';
@@ -402,6 +439,7 @@ Rules:
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(geminiKey)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: activeController ? activeController.signal : undefined,
             body: JSON.stringify({
               systemInstruction: { parts: [{ text: KNOWLEDGE_BASE }] },
               contents,
@@ -414,9 +452,10 @@ Rules:
             break;
           }
           lastErr = `${model}: HTTP ${res.status}`;
-          // Only abort immediately on auth/bad-request errors; fallback on 404/429/5xx (e.g. 503 overload)
           if (res.status === 400 || res.status === 401 || res.status === 403) break;
         }
+        if (timer) clearTimeout(timer);
+        if (mySession !== sessionId) return; // stale response after Clear/Lang switch
         loader.remove();
         if (!data) throw new Error(lastErr || 'No available model');
 
@@ -427,20 +466,32 @@ Rules:
         sessionTokens += totTok;
         renderChrome();
 
-        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+        const rawText = (data.candidates?.[0]?.content?.parts?.[0]?.text || '{}').trim();
+        const cleanedJson = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
         let parsed = {};
-        try { parsed = JSON.parse(rawText); } catch { parsed = { reply: rawText, tool: 'none' }; }
+        try { parsed = JSON.parse(cleanedJson); } catch { parsed = { reply: cleanedJson, tool: 'none' }; }
 
         chatHistory.push({ role: 'user', parts: [{ text: userText }] });
-        chatHistory.push({ role: 'model', parts: [{ text: rawText }] });
+        chatHistory.push({ role: 'model', parts: [{ text: cleanedJson }] });
 
-        const tokHtml = `<div class="tok-meta"><span>✨ ${usedModel}</span><span>🪙 ${inTok.toLocaleString()} in · ${outTok.toLocaleString()} out (${totTok.toLocaleString()} tok)</span></div>`;
-        if (parsed.reply) addMsg('bot', `${parsed.reply}${tokHtml}`);
-        if (parsed.tool && parsed.tool !== 'none') replyTo(parsed.tool, true);
+        const tokHtml = `<div class="tok-meta"><span>✨ ${escapeHtml(usedModel)}</span><span>🪙 ${inTok.toLocaleString()} in · ${outTok.toLocaleString()} out (${totTok.toLocaleString()} tok)</span></div>`;
+        if (parsed.reply) addMsg('bot', `${sanitizeReplyHtml(parsed.reply)}${tokHtml}`);
+        if (parsed.tool && VALID_TOOLS.has(parsed.tool)) replyTo(parsed.tool);
       } catch (err) {
+        if (timer) clearTimeout(timer);
+        if (mySession !== sessionId) return;
         loader.remove();
-        addMsg('bot', `<span class="pill-tag pill-warn">⚠️ AI Fallback (${err.message})</span>`);
-        replyTo(userText, true);
+        if (err && err.name === 'AbortError') {
+          addMsg('bot', `<span class="pill-tag pill-warn">⚠️ ${th ? 'หมดเวลาเชื่อมต่อ AI (Timeout)' : 'AI request timed out'}</span>`);
+        } else {
+          addMsg('bot', `<span class="pill-tag pill-warn">⚠️ AI Fallback (${escapeHtml(err.message || err)})</span>`);
+        }
+        replyTo(userText);
+      } finally {
+        if (mySession === sessionId) {
+          activeController = null;
+          setBusy(false);
+        }
       }
     }
 
@@ -498,36 +549,74 @@ Rules:
     }
 
     function sendQuick(cmd, label) {
-      addMsg('user', label || cmd);
+      if (isBusy) return;
+      const mySession = sessionId;
+      setBusy(true);
+      addMsg('user', escapeHtml(label || cmd));
       chatHistory.push({ role: 'user', parts: [{ text: label || cmd }] });
       const loader = addLoadingMsg();
       setTimeout(() => {
+        if (mySession !== sessionId) return;
         loader.remove();
         replyTo(cmd);
         chatHistory.push({ role: 'model', parts: [{ text: JSON.stringify({ tool: cmd, reply: `Ran ${cmd} simulator card.` }) }] });
-      }, 240);
+        setBusy(false);
+      }, 220);
     }
 
     function handleSubmit(e) {
       e.preventDefault();
+      if (isBusy) return;
       const inp = document.getElementById('chat-input');
       const text = inp.value.trim();
       if (!text) return;
       inp.value = '';
-      addMsg('user', text.replace(/</g, '&lt;'));
-      if (geminiKey) callCheapAiAgent(text);
-      else {
+      addMsg('user', escapeHtml(text));
+      if (geminiKey) {
+        callCheapAiAgent(text);
+      } else {
+        const mySession = sessionId;
+        setBusy(true);
         const loader = addLoadingMsg();
         setTimeout(() => {
+          if (mySession !== sessionId) return;
           loader.remove();
           replyTo(text);
-        }, 280);
+          setBusy(false);
+        }, 220);
       }
     }
 
-    function replyTo(raw, skipAi) {
+    function detectTopicKey(q) {
+      if (q.includes('iceberg') || q.includes('merge') || q.includes('ข้อมูลหาย') || q.includes('ต้นทางล่ม')) return 'iceberg';
+      if (q.includes('portal') || q.includes('cms') || q.includes('พอร์ทัล')) return 'portal';
+      if (q.includes('mcp') || /\brbac\b/.test(q) || q.includes('สิทธิ์') || q.includes('การเงิน') || q.includes('การตลาด')) return 'mcp';
+      if (/\bthai\b/.test(q) || q.includes('ซ่อม') || q.includes('encoding') || q.includes('mojibake') || q.includes('เพี้ยน')) return 'thai';
+      if (q.includes('forecast') || q.includes('พยากรณ์') || q.includes('genai') || q.includes('bedrock') || q.includes('sql injection') || q.includes('hack') || q.includes('แฮก')) return 'forecast';
+      if (/\bline\b/.test(q) || /\bsales\b/.test(q) || q.includes('ยอดขาย') || q.includes('quicksight')) return 'line';
+      if (q.includes('finops') || /\bcost\b/.test(q) || /\bbilling\b/.test(q) || /\bbudget\b/.test(q) || q.includes('ค่าคลาวด์') || q.includes('งบ')) return 'finops';
+      if (/\bdbt\b/.test(q) || q.includes('factory')) return 'dbt';
+      if (/\botp\b/.test(q) || /\bsms\b/.test(q) || /\bapi\b/.test(q)) return 'otp';
+      return '';
+    }
+
+    function replyTo(raw) {
       const q = raw.toLowerCase();
       const th = lang === 'th';
+
+      // Contextual plain-language explainer first (handles "งง", "iceberg คืออะไร", "explain mcp")
+      if (q.includes('งง') || q.includes('คืออะไร') || q.includes('อธิบาย') || q.includes('หมายถึง') || /\bexplain\b/.test(q) || q.includes('what is') || q.includes('confused')) {
+        const target = detectTopicKey(q) || lastTopic;
+        if (target && SIMPLE_EXPLAIN[target]) {
+          lastTopic = target;
+          addMsg('bot', SIMPLE_EXPLAIN[target][lang]);
+          return;
+        }
+        addMsg('bot', th
+          ? '💡 เว็บนี้จำลอง <b>9 Use Case จริง</b> ของระบบ AWS Data & AI ครับ ลองแตะปุ่มลัดด้านล่างสัก 1 ตัว (เช่น 🛡️ 01 Iceberg) แล้วถ้าสงสัยตรงไหนพิมพ์ถาม "คืออะไร" ได้เลย!'
+          : '💡 This app simulates <b>9 real-world AWS Data & AI Use Cases</b>. Tap any chip below (e.g. 🛡️ 01 Iceberg) and ask "explain" anytime!');
+        return;
+      }
 
       // 01 Iceberg
       if (q.includes('iceberg_bad') || q.includes('ต้นทางล่ม')) {
@@ -554,6 +643,23 @@ Rules:
         return;
       }
 
+      // 09 Portal CMS (checked before generic rbac/สิทธิ์ so "พอร์ทัลคุมสิทธิ์" routes here!)
+      if (q.includes('portal_pub')) {
+        lastTopic = 'portal';
+        portalPublished = true;
+        addMsg('bot', `<span class="pill-tag pill-ok">${th ? '🚀 Admin กด Publish สำเร็จ!' : '🚀 Published by Admin!'}</span><br>${th ? 'ตอนนี้ <b>Viewer</b> สามารถมองเห็นทั้ง 2 รายการได้แล้ว (บันทึก Audit Log เรียบร้อย)' : '<b>Viewer</b> can now see both published items (recorded in immutable audit log).'}`);
+        return;
+      }
+      if (q.includes('portal') || q.includes('cms') || q.includes('พอร์ทัล')) {
+        lastTopic = 'portal';
+        addMsg('bot', `
+          <span class="pill-tag pill-ok">${th ? '🗂️ 09 · Data Portal & CMS (RBAC)' : '🗂️ 09 · Data Portal & CMS (RBAC)'}</span><br>
+          • 📄 ${th ? 'ยอดขายรายวัน' : 'Daily Retail Sales'} — <b style="color:#86efac;">PUBLISHED</b><br>
+          • 📄 ${th ? 'แคมเปญ Q4' : 'Q4 Campaign'} — <b style="color:${portalPublished ? '#86efac' : '#fde68a'};">${portalPublished ? 'PUBLISHED' : (th ? 'DRAFT (ซ่อนจาก Viewer)' : 'DRAFT (Hidden from Viewer)')}</b>
+          ${!portalPublished ? `<div class="inline-actions"><button class="act-btn act-ok" onclick="sendQuick('portal_pub', '${th ? '👑 สวมบท Admin กด Publish แคมเปญ Q4' : '👑 Act as Admin: Publish Q4 Campaign'}')">${th ? '👑 กด Publish (Admin)' : '👑 Publish as Admin'}</button></div>` : ''}`);
+        return;
+      }
+
       // 02 MCP RBAC
       if (q.includes('mcp_mkt') || q.includes('การตลาด')) {
         lastTopic = 'mcp';
@@ -562,7 +668,7 @@ Rules:
           ${th ? 'บัญชี <code>marketing_analyst</code> ไม่มีสิทธิ์ดูข้อมูล <b>Net Revenue</b> (ดูได้เฉพาะ <code>active_customers_90d</code>)' : 'Persona <code>marketing_analyst</code> is blocked from <b>Net Revenue</b> (allowed: <code>active_customers_90d</code>).'}`);
         return;
       }
-      if (q.includes('mcp') || q.includes('rbac') || q.includes('สิทธิ์') || q.includes('การเงิน')) {
+      if (q.includes('mcp') || /\brbac\b/.test(q) || q.includes('สิทธิ์') || q.includes('การเงิน')) {
         lastTopic = 'mcp';
         addMsg('bot', `
           <span class="pill-tag pill-ok">${th ? '🔐 02 · MCP Server (สิทธิ์ฝ่ายการเงิน ✓)' : '🔐 02 · MCP Server (Finance Persona ✓)'}</span><br>
@@ -574,7 +680,7 @@ Rules:
       }
 
       // 03 Encoding Repair
-      if (q.includes('thai') || q.includes('ซ่อม') || q.includes('encoding') || q.includes('mojibake') || q.includes('เพี้ยน')) {
+      if (/\bthai\b/.test(q) || q.includes('ซ่อม') || q.includes('encoding') || q.includes('mojibake') || q.includes('เพี้ยน')) {
         lastTopic = 'thai';
         const word = q.includes('เชียงใหม่') ? 'เชียงใหม่' : 'กรุงเทพมหานคร';
         let broken = '';
@@ -592,14 +698,7 @@ Rules:
         return;
       }
 
-      // 04 GenAI Forecast & SQL Guardrail
-      if (q.includes('hack') || q.includes('drop') || q.includes('delete') || q.includes('แฮก')) {
-        lastTopic = 'forecast';
-        addMsg('bot', `
-          <span class="pill-tag pill-bad">${th ? '🛡️ 04 · บล็อก SQL INJECTION สำเร็จ!' : '🛡️ 04 · SQL INJECTION BLOCKED!'}</span><br>
-          ${th ? 'Read-Only SQL Guardrail ตรวจพบคำสั่งอันตราย (<code>DROP/DELETE</code>) และระงับการทำงานทันทีก่อนถึงฐานข้อมูล' : 'Read-Only SQL Guardrail caught forbidden DDL/DML and blocked execution before touching the warehouse.'}`);
-        return;
-      }
+      // 04 GenAI Forecast & SQL Guardrail (check forecast before generic hack so chip 04 opens Forecast)
       if (q.includes('forecast') || q.includes('พยากรณ์') || q.includes('genai') || q.includes('bedrock')) {
         lastTopic = 'forecast';
         addMsg('bot', `
@@ -612,9 +711,16 @@ Rules:
           </div>`);
         return;
       }
+      if (q.includes('hack') || q.includes('sql injection') || /\b(drop|delete)\b/.test(q) || q.includes('แฮก')) {
+        lastTopic = 'forecast';
+        addMsg('bot', `
+          <span class="pill-tag pill-bad">${th ? '🛡️ 04 · บล็อก SQL INJECTION สำเร็จ!' : '🛡️ 04 · SQL INJECTION BLOCKED!'}</span><br>
+          ${th ? 'Read-Only SQL Guardrail ตรวจพบคำสั่งอันตราย (<code>DROP/DELETE</code>) และระงับการทำงานทันทีก่อนถึงฐานข้อมูล' : 'Read-Only SQL Guardrail caught forbidden DDL/DML and blocked execution before touching the warehouse.'}`);
+        return;
+      }
 
       // 05 LINE Sales BI
-      if (q.includes('line') || q.includes('sales') || q.includes('ยอดขาย') || q.includes('quicksight')) {
+      if (/\bline\b/.test(q) || /\bsales\b/.test(q) || q.includes('ยอดขาย') || q.includes('quicksight')) {
         lastTopic = 'line';
         addMsg('bot', `
           <span class="pill-tag pill-ok" style="color:#06c755;">${th ? '💬 05 · LINE Flex Card (QuickSight KPI)' : '💬 05 · LINE Flex Card (QuickSight KPI)'}</span>
@@ -625,7 +731,7 @@ Rules:
       }
 
       // 06 FinOps
-      if (q.includes('finops') || q.includes('cost') || q.includes('ค่าคลาวด์') || q.includes('งบ')) {
+      if (q.includes('finops') || /\bcost\b/.test(q) || /\bbilling\b/.test(q) || /\bbudget\b/.test(q) || q.includes('ค่าคลาวด์') || q.includes('งบ')) {
         lastTopic = 'finops';
         addMsg('bot', `
           <span class="pill-tag pill-bad">${th ? '💸 06 · แจ้งเตือนค่าคลาวด์พุ่ง (+38%)' : '💸 06 · FinOps Cost Spike Alert (+38%)'}</span>
@@ -643,7 +749,7 @@ Rules:
           ${th ? 'ชื่อ <code>my_temp_table</code> ไม่ผ่านกฎ! โมเดลชั้น Marts ต้องขึ้นต้นด้วย <code>mart_</code> เท่านั้น' : '<code>my_temp_table</code> rejected! Marts models must start with the <code>mart_</code> prefix.'}`);
         return;
       }
-      if (q.includes('dbt') || q.includes('factory')) {
+      if (/\bdbt\b/.test(q) || q.includes('factory')) {
         lastTopic = 'dbt';
         addMsg('bot', `
           <span class="pill-tag pill-ok">${th ? '⚙️ 07 · Self-Service dbt Factory' : '⚙️ 07 · Self-Service dbt Factory'}</span>
@@ -663,7 +769,7 @@ Rules:
         addMsg('bot', `<span class="pill-tag pill-bad">❌ HTTP 422 Unprocessable Entity</span><br>${th ? 'ตรวจพบว่าไม่มี <code>phone_number</code> — ส่ง 422 กลับอย่างเรียบร้อยไม่พังเป็น 500' : 'Missing <code>phone_number</code> — returned clean HTTP 422 instead of unhandled 500.'}`);
         return;
       }
-      if (q.includes('otp') || q.includes('sms') || q.includes('api')) {
+      if (/\botp\b/.test(q) || /\bsms\b/.test(q) || /\bapi\b/.test(q)) {
         lastTopic = 'otp';
         addMsg('bot', `
           <span class="pill-tag pill-warn">${th ? '📱 08 · Multi-Country OTP (Fallback ทำงาน!)' : '📱 08 · Multi-Country OTP (Fallback Active)'}</span>
@@ -677,35 +783,7 @@ Rules:
         return;
       }
 
-      // 09 Portal CMS
-      if (q.includes('portal_pub')) {
-        lastTopic = 'portal';
-        portalPublished = true;
-        addMsg('bot', `<span class="pill-tag pill-ok">${th ? '🚀 Admin กด Publish สำเร็จ!' : '🚀 Published by Admin!'}</span><br>${th ? 'ตอนนี้ <b>Viewer</b> สามารถมองเห็นทั้ง 2 รายการได้แล้ว (บันทึก Audit Log เรียบร้อย)' : '<b>Viewer</b> can now see both published items (recorded in immutable audit log).'}`);
-        return;
-      }
-      if (q.includes('portal') || q.includes('cms') || q.includes('พอร์ทัล')) {
-        lastTopic = 'portal';
-        addMsg('bot', `
-          <span class="pill-tag pill-ok">${th ? '🗂️ 09 · Data Portal & CMS (RBAC)' : '🗂️ 09 · Data Portal & CMS (RBAC)'}</span><br>
-          • 📄 ${th ? 'ยอดขายรายวัน' : 'Daily Retail Sales'} — <b style="color:#86efac;">PUBLISHED</b><br>
-          • 📄 ${th ? 'แคมเปญ Q4' : 'Q4 Campaign'} — <b style="color:${portalPublished ? '#86efac' : '#fde68a'};">${portalPublished ? 'PUBLISHED' : 'DRAFT (ซ่อนจาก Viewer)'}</b>
-          ${!portalPublished ? `<div class="inline-actions"><button class="act-btn act-ok" onclick="sendQuick('portal_pub', '${th ? '👑 สวมบท Admin กด Publish แคมเปญ Q4' : '👑 Act as Admin: Publish Q4 Campaign'}')">${th ? '👑 กด Publish (Admin)' : '👑 Publish as Admin'}</button></div>` : ''}`);
-        return;
-      }
-
-      if (q.includes('งง') || q.includes('คืออะไร') || q.includes('อธิบาย') || q.includes('หมายถึง') || q.includes('explain') || q.includes('what is') || q.includes('confused')) {
-        if (lastTopic && SIMPLE_EXPLAIN[lastTopic]) {
-          addMsg('bot', SIMPLE_EXPLAIN[lastTopic][lang]);
-          return;
-        }
-        addMsg('bot', th
-          ? '💡 เว็บนี้จำลอง <b>9 Use Case จริง</b> ของระบบ AWS Data & AI ครับ ลองแตะปุ่มลัดด้านล่างสัก 1 ตัว (เช่น 🛡️ 01 Iceberg) แล้วถ้าสงสัยตรงไหนพิมพ์ถาม "คืออะไร" ได้เลย!'
-          : '💡 This app simulates <b>9 real-world AWS Data & AI Use Cases</b>. Tap any chip below (e.g. 🛡️ 01 Iceberg) and ask "explain" anytime!');
-        return;
-      }
-
-      if (q.includes('ดีครับ') || q.includes('สวัสดี') || q.includes('หวัดดี') || q === 'hi' || q === 'hello') {
+      if (q.includes('ดีครับ') || q.includes('สวัสดี') || q.includes('หวัดดี') || /\b(hi|hello|hey)\b/.test(q)) {
         addMsg('bot', th
           ? 'สวัสดีครับ! 👋 อยากลองเล่น Use Case ไหน แตะปุ่มลัดด้านล่าง หรือพิมพ์ถามได้เลยครับ เช่น "iceberg", "mcp", "ซ่อมไทย", "ยอดขาย"'
           : 'Hello! 👋 Tap any quick chip below or ask about any of the 9 AWS Data & AI Use Cases!');
@@ -741,6 +819,9 @@ Rules:
     }
 
     function resetChat() {
+      sessionId += 1;
+      if (activeController) { activeController.abort(); activeController = null; }
+      setBusy(false);
       portalPublished = false;
       lastTopic = '';
       chatHistory = [];
