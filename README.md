@@ -1,55 +1,64 @@
-# AWS Data Platform Blueprints
+# AWS Data Platform & AI Engineering Blueprints
 
-Clean-room, production-inspired reference architectures and toolkits for modern **AWS Data Engineering**, **Lakehouse Governance**, and **AI/MCP Analytics**.
+A collection of **8 clean-room, production-inspired open-source blueprints** covering modern **AWS Data Engineering**, **Lakehouse Governance**, **GenAI / MCP Analytics**, **FinOps**, **Self-Service DataOps**, and **Resilient Cloud APIs**.
 
-> All blueprints use synthetic retail/e-commerce sample datasets (`acme_retail`) and placeholder infrastructure configuration (`123456789012`, `ap-southeast-1`). Zero proprietary schemas, credentials, or production data.
+> **Clean-Room Guarantee:** Every blueprint uses 100% synthetic retail/e-commerce sample data (`acme_retail`) and placeholder infrastructure configuration (`123456789012`, `ap-southeast-1`). Zero proprietary schemas, credentials, or production data.
 
-## Architecture Overview
+---
+
+## Table of Contents (Blueprints Index)
+
+| # | Blueprint | Category | Stack & Key Patterns |
+| :-: | :--- | :--- | :--- |
+| **01** | **[Metadata-Driven Iceberg Lakehouse](./projects/01-metadata-driven-iceberg-lakehouse/)** | Data Lakehouse | AWS CDK, Apache Iceberg, Glue, Lake Formation TBAC, Change-Only `MERGE`, Truncated-Batch Guard, Schema-Drift Alert |
+| **02** | **[Governed Analytics & AI/MCP Platform](./projects/02-governed-analytics-and-mcp/)** | Governance & AI | Redshift Serverless, dbt, RLS & Dynamic Data Masking Compiler, Glue DQDL, Identity-Aware MCP Server |
+| **03** | **[Parquet & Text Encoding Repair Kit](./projects/03-parquet-encoding-repair-kit/)** | Data Quality CLI | Python CLI for Zero-Loss UTF-16LE / CP874 Mojibake Scan & Repair with SHA-256 Rollback Ledger |
+| **04** | **[GenAI Text-to-SQL & Forecasting Bot](./projects/04-genai-text-to-sql-forecast-bot/)** | GenAI & ML | Amazon Bedrock / SageMaker Pattern, Read-Only SQL Guardrail, Linear-Trend Forecasting, Bilingual (TH/EN) Reports |
+| **05** | **[ChatOps BI Bot (QuickSight / Athena)](./projects/05-chatops-bi-quicksight-bot/)** | Conversational BI | Real-Time Regional Sales KPI Aggregator, QuickSight/Athena Adapter, LINE Flex / Slack Card Renderer |
+| **06** | **[AWS FinOps Cost Reporter](./projects/06-aws-finops-cost-reporter/)** | Cloud FinOps | Cost-Center & Tag Spend Rollup, Unallocated Spend Flagging, Period-over-Period Cost Spike Detector |
+| **07** | **[Self-Service dbt Dataset Factory](./projects/07-self-service-dbt-dataset-factory/)** | DataOps & CI/CD | Declarative dbt Model + `schema.yml` Scaffolder, Layer Prefix Validation, PR-First Local DuckDB CI Pattern |
+| **08** | **[Resilient API Gateway & OTP Router](./projects/08-resilient-api-gateway-otp-router/)** | Backend & API | Multi-Country SMS Sender-ID Resolution, Carrier Rejection Fallback Retry, OAuth2 Scope Guard, HTTP 422 Validation |
+
+---
+
+## End-to-End Architecture Map
 
 ```mermaid
-flowchart LR
-    subgraph B1["01 · Metadata-Driven Iceberg Lakehouse"]
-        YAML["YAML Contracts"] --> VAL["Pydantic Validator"]
-        VAL --> CDK["AWS CDK Stacks"]
-        CDK --> GLUE["Glue + Apache Iceberg<br/>Change-Only MERGE"]
-        GLUE --> DRIFT["Schema-Drift Alerter"]
+flowchart TB
+    subgraph ING["Ingest & Lakehouse"]
+        B1["01 · Iceberg Lakehouse<br/>YAML Contracts · MERGE · Schema Drift"]
+        B3["03 · Encoding Repair Kit<br/>UTF-16LE / CP874 Zero-Loss CLI"]
     end
 
-    subgraph B2["02 · Governed Analytics & MCP"]
-        DBT["dbt + Redshift Serverless"] --> GOV["RLS / Dynamic Masking<br/>+ DQDL Quality Rules"]
-        GOV --> MCP["Python MCP Server<br/>Governed Metrics & Glossary"]
+    subgraph GOV["Transform, Govern & DataOps"]
+        B2["02 · Governed Analytics & MCP<br/>Redshift RLS/DDM · DQDL · MCP Server"]
+        B7["07 · Self-Service dbt Factory<br/>Model Scaffolder · DuckDB PR CI"]
     end
 
-    subgraph B3["03 · Parquet Encoding Repair Kit"]
-        RAW["Corrupted Parquet / Text"] --> CLI["Vectorized Scanner & Repair CLI<br/>UTF-16LE / CP874 + Rollback Ledger"]
+    subgraph SERVE["AI, ChatOps, FinOps & APIs"]
+        B4["04 · GenAI Text-to-SQL & Forecast Bot"]
+        B5["05 · ChatOps BI QuickSight Bot"]
+        B6["06 · AWS FinOps Cost Reporter"]
+        B8["08 · Resilient API Gateway & OTP Router"]
     end
 
+    B3 -. "Data Rescue" .-> B1
     B1 --> B2
-    B3 -. "Data Quality Rescue" .-> B1
+    B7 --> B2
+    B2 --> B4
+    B2 --> B5
+    B1 -. "Cost Metrics" .-> B6
+    B2 -. "Serving Layer" .-> B8
 ```
 
-## Blueprints
-
-| # | Project | Stack | Highlights |
-| :-: | :--- | :--- | :--- |
-| **01** | [`01-metadata-driven-iceberg-lakehouse`](./projects/01-metadata-driven-iceberg-lakehouse/) | AWS CDK (Python), Pydantic, Apache Iceberg, AWS Glue, Lake Formation TBAC, Step Functions | Declarative YAML dataset contracts, fail-closed schema validation, change-only Iceberg `MERGE` (CDC), truncated-batch guard, and schema-drift alerting |
-| **02** | [`02-governed-analytics-and-mcp`](./projects/02-governed-analytics-and-mcp/) | Redshift Serverless, dbt, Lake Formation, DQDL, Python MCP | Persona-based Row-Level Security (RLS) & Dynamic Data Masking (DDM) SQL compiler, declarative DQDL quality rules, and an identity-aware MCP server for certified metrics & business glossary search |
-| **03** | [`03-parquet-encoding-repair-kit`](./projects/03-parquet-encoding-repair-kit/) | Python 3.11+, CLI, JSON Audit Ledger | Zero-loss scanner & repair toolkit for UTF-16LE-as-Latin1 and CP874 mojibake corruption with dry-run mode, MD5 verification, and rollback ledger |
+---
 
 ## Quickstart (Run All Unit Tests)
 
-Every blueprint includes self-contained unit tests that run locally with **Python 3.11+** and **zero AWS credentials required**:
+Every blueprint is self-contained with offline unit tests requiring **Python 3.11+ only** (zero AWS credentials needed):
 
 ```bash
 make test
-```
-
-Or run each project individually:
-
-```bash
-python3 -m unittest discover -s projects/01-metadata-driven-iceberg-lakehouse/tests -v
-python3 -m unittest discover -s projects/02-governed-analytics-and-mcp/tests -v
-python3 -m unittest discover -s projects/03-parquet-encoding-repair-kit/tests -v
 ```
 
 ## License
