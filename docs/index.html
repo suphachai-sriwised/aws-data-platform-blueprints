@@ -66,6 +66,24 @@
       border-radius: 8px; padding: 5px 8px; font-size: 11px; cursor: pointer;
     }
     .clear-btn:hover { color: var(--text); border-color: var(--accent); }
+    .clear-btn.ai-on { border-color: var(--green); color: #86efac; background: rgba(34, 197, 94, 0.12); }
+
+    /* Modal for BYOK Cheap AI Agent */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; width: 100%; max-width: 420px; font-size: 13px;
+    }
+    .modal h3 { margin: 0 0 8px; font-size: 15px; color: var(--accent); }
+    .modal input {
+      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      border-radius: 8px; padding: 9px 10px; margin: 10px 0; font-size: 13px;
+    }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
 
     /* Chat Stream */
     #chat {
@@ -181,9 +199,27 @@
         <button id="btn-th" class="lang-btn active" onclick="setLang('th')">TH</button>
         <button id="btn-en" class="lang-btn" onclick="setLang('en')">EN</button>
       </div>
+      <button id="btn-ai" class="clear-btn" onclick="openAiModal()">✨ AI</button>
       <button id="btn-clear" class="clear-btn" onclick="resetChat()"></button>
     </div>
   </header>
+
+  <div id="ai-modal" class="modal-bg" onclick="if(event.target===this) closeAiModal()">
+    <div class="modal">
+      <h3 id="m-title">✨ Cheap AI Agent (Gemini 2.5 Flash-Lite)</h3>
+      <p id="m-desc" style="color:var(--muted); margin:0 0 6px;"></p>
+      <input id="api-key-input" type="password" placeholder="AIzaSy... (Gemini API Key)" />
+      <div style="font-size:11px; color:var(--muted);" id="m-note"></div>
+      <div style="margin-top:6px; font-size:11.5px;">
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:underline;">🔑 Get Free Gemini API Key (Google AI Studio — Free Tier $0)</a>
+      </div>
+      <div class="modal-actions">
+        <button class="clear-btn" onclick="clearApiKey()" id="m-off"></button>
+        <button class="clear-btn" onclick="closeAiModal()" id="m-cancel"></button>
+        <button id="m-save" class="act-btn act-ok" onclick="saveApiKey()"></button>
+      </div>
+    </div>
+  </div>
 
   <div id="chat"></div>
 
@@ -200,6 +236,64 @@
   <script>
     let lang = 'th';
     let portalPublished = false;
+    let geminiKey = localStorage.getItem('bp_gemini_key') || '';
+    const GEMINI_MODEL = 'gemini-2.5-flash-lite';
+
+    function openAiModal() {
+      const th = lang === 'th';
+      document.getElementById('m-desc').textContent = th
+        ? 'ใส่ Gemini API Key ของคุณเพื่อเปิดโหมด AI Agent (ใช้รุ่น gemini-2.5-flash-lite ราคาถูกมากและมี Free Tier) ถามภาษาธรรมชาติแล้วบอทจะเลือก Use Case รันให้เอง!'
+        : 'Paste your Gemini API Key to enable a cheap AI Agent (gemini-2.5-flash-lite, free tier available) that routes natural questions to all 9 Use Cases.';
+      document.getElementById('m-note').textContent = th
+        ? '🔒 Key เก็บไว้แค่ในเบราว์เซอร์ของคุณ (localStorage) ไม่ส่งเข้าเซิร์ฟเวอร์อื่น'
+        : '🔒 Stored only in your browser localStorage — never uploaded or saved in git.';
+      document.getElementById('m-off').textContent = th ? 'ปิดโหมด AI' : 'Disable AI';
+      document.getElementById('m-cancel').textContent = th ? 'ยกเลิก' : 'Cancel';
+      document.getElementById('m-save').textContent = th ? 'บันทึก & เปิด AI' : 'Save & Enable';
+      document.getElementById('api-key-input').value = geminiKey;
+      document.getElementById('ai-modal').classList.add('open');
+    }
+    function closeAiModal() { document.getElementById('ai-modal').classList.remove('open'); }
+    function saveApiKey() {
+      geminiKey = document.getElementById('api-key-input').value.trim();
+      if (geminiKey) localStorage.setItem('bp_gemini_key', geminiKey);
+      else localStorage.removeItem('bp_gemini_key');
+      closeAiModal();
+      renderChrome();
+    }
+    function clearApiKey() {
+      geminiKey = '';
+      localStorage.removeItem('bp_gemini_key');
+      document.getElementById('api-key-input').value = '';
+      closeAiModal();
+      renderChrome();
+    }
+
+    async function callCheapAiAgent(userText) {
+      const th = lang === 'th';
+      const sysPrompt = `You are a concise AWS Data & AI Portfolio Assistant (${th ? 'reply in Thai' : 'reply in English'}, max 2 short sentences).
+Also pick the SINGLE best matching tool key from: ["iceberg","iceberg_bad","mcp","mcp_mkt","thai","forecast","hack","line","finops","dbt","dbt_bad","otp","otp_422","portal","portal_pub","none"].
+Return STRICT JSON only: {"tool":"<key>","reply":"<short friendly answer>"}`;
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(geminiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: `${sysPrompt}\n\nUser: ${userText}` }] }],
+            generationConfig: { temperature: 0.2, responseMimeType: 'application/json' }
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+        const parsed = JSON.parse(rawText);
+        if (parsed.reply) addMsg('bot', `<span class="pill-tag pill-ok">✨ Gemini Flash-Lite Agent</span><br>${parsed.reply}`);
+        if (parsed.tool && parsed.tool !== 'none') replyTo(parsed.tool, true);
+      } catch (err) {
+        addMsg('bot', `<span class="pill-tag pill-warn">⚠️ AI Fallback (${err.message})</span>`);
+        replyTo(userText, true);
+      }
+    }
 
     const UI = {
       th: {
@@ -266,10 +360,11 @@
       if (!text) return;
       inp.value = '';
       addMsg('user', text.replace(/</g, '&lt;'));
-      setTimeout(() => replyTo(text), 120);
+      if (geminiKey) callCheapAiAgent(text);
+      else setTimeout(() => replyTo(text), 120);
     }
 
-    function replyTo(raw) {
+    function replyTo(raw, skipAi) {
       const q = raw.toLowerCase();
       const th = lang === 'th';
 
@@ -429,7 +524,12 @@
     function renderChrome() {
       const u = UI[lang];
       document.getElementById('hdr-title').textContent = u.title;
-      document.getElementById('hdr-status').textContent = u.status;
+      document.getElementById('hdr-status').textContent = geminiKey
+        ? (lang === 'th' ? '● AI Agent เปิดอยู่ (Gemini 2.5 Flash-Lite)' : '● AI Agent Active (Gemini 2.5 Flash-Lite)')
+        : u.status;
+      const aiBtn = document.getElementById('btn-ai');
+      aiBtn.classList.toggle('ai-on', Boolean(geminiKey));
+      aiBtn.textContent = geminiKey ? '✨ AI ON' : '✨ AI';
       document.getElementById('btn-clear').textContent = u.clear;
       document.getElementById('chat-input').placeholder = u.placeholder;
       document.getElementById('send-btn').textContent = u.send;
