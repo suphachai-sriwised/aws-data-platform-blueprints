@@ -1,6 +1,6 @@
 # AWS Data Platform & AI Engineering Blueprints
 
-A collection of **8 clean-room, production-inspired open-source blueprints** covering modern **AWS Data Engineering**, **Lakehouse Governance**, **GenAI / MCP Analytics**, **FinOps**, **Self-Service DataOps**, and **Resilient Cloud APIs**.
+A collection of **9 clean-room, production-inspired open-source blueprints** covering modern **AWS Data Engineering**, **Lakehouse Governance**, **GenAI / MCP Analytics**, **FinOps**, **Self-Service DataOps**, **Resilient Cloud APIs**, and **Data Portals**.
 
 > **Clean-Room Guarantee:** Every blueprint uses 100% synthetic retail/e-commerce sample data (`acme_retail`) and placeholder infrastructure configuration (`123456789012`, `ap-southeast-1`). Zero proprietary schemas, credentials, or production data.
 
@@ -18,6 +18,7 @@ A collection of **8 clean-room, production-inspired open-source blueprints** cov
 | **06** | **[AWS FinOps Cost Reporter](./projects/06-aws-finops-cost-reporter/)** | Cloud FinOps | Cost-Center & Tag Spend Rollup, Unallocated Spend Flagging, Period-over-Period Cost Spike Detector |
 | **07** | **[Self-Service dbt Dataset Factory](./projects/07-self-service-dbt-dataset-factory/)** | DataOps & CI/CD | Declarative dbt Model + `schema.yml` Scaffolder, Layer Prefix Validation, PR-First Local DuckDB CI Pattern |
 | **08** | **[Resilient API Gateway & OTP Router](./projects/08-resilient-api-gateway-otp-router/)** | Backend & API | Multi-Country SMS Sender-ID Resolution, Carrier Rejection Fallback Retry, OAuth2 Scope Guard, HTTP 422 Validation |
+| **09** | **[Data Portal & CMS API](./projects/09-data-portal-cms-fullstack/)** | Fullstack & Portal | RBAC Role Guards, Draft-to-Published Lifecycle State Machine, Paginated Catalog Search, Immutable Audit Log |
 
 ---
 
@@ -40,6 +41,7 @@ flowchart TB
         B5["05 · ChatOps BI QuickSight Bot"]
         B6["06 · AWS FinOps Cost Reporter"]
         B8["08 · Resilient API Gateway & OTP Router"]
+        B9["09 · Data Portal & CMS API"]
     end
 
     B3 -. "Data Rescue" .-> B1

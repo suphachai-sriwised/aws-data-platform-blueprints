@@ -1,6 +1,6 @@
-.PHONY: test test-01 test-02 test-03 test-04 test-05 test-06 test-07 test-08
+.PHONY: test test-01 test-02 test-03 test-04 test-05 test-06 test-07 test-08 test-09
 
-test: test-01 test-02 test-03 test-04 test-05 test-06 test-07 test-08
+test: test-01 test-02 test-03 test-04 test-05 test-06 test-07 test-08 test-09
 
 test-01:
 	@echo "=== 01: Metadata-Driven Iceberg Lakehouse ==="
@@ -33,3 +33,7 @@ test-07:
 test-08:
 	@echo "=== 08: Resilient API Gateway & OTP Router ==="
 	PYTHONPATH=projects/08-resilient-api-gateway-otp-router/src python3 -m unittest discover -s projects/08-resilient-api-gateway-otp-router/tests -v
+
+test-09:
+	@echo "=== 09: Data Portal & CMS API ==="
+	PYTHONPATH=projects/09-data-portal-cms-fullstack/src python3 -m unittest discover -s projects/09-data-portal-cms-fullstack/tests -v
