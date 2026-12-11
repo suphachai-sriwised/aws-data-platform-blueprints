@@ -24,35 +24,7 @@ A collection of **9 clean-room, production-inspired open-source blueprints** cov
 
 ## End-to-End Architecture Map
 
-```mermaid
-flowchart TB
-    subgraph ING["Ingest & Lakehouse"]
-        B1["01 - Iceberg Lakehouse (YAML Contracts, MERGE, Schema Drift)"]
-        B3["03 - Encoding Repair Kit (UTF-16LE / CP874 Zero-Loss CLI)"]
-    end
-
-    subgraph GOV["Transform, Govern & DataOps"]
-        B2["02 - Governed Analytics & MCP (Redshift RLS/DDM, DQDL, MCP Server)"]
-        B7["07 - Self-Service dbt Factory (Model Scaffolder, DuckDB PR CI)"]
-    end
-
-    subgraph SERVE["AI, ChatOps, FinOps & APIs"]
-        B4["04 - GenAI Text-to-SQL & Forecast Bot"]
-        B5["05 - ChatOps BI QuickSight Bot"]
-        B6["06 - AWS FinOps Cost Reporter"]
-        B8["08 - Resilient API Gateway & OTP Router"]
-        B9["09 - Data Portal & CMS API"]
-    end
-
-    B3 -.->|Data Rescue| B1
-    B1 --> B2
-    B7 --> B2
-    B2 --> B4
-    B2 --> B5
-    B1 -.->|Cost Metrics| B6
-    B2 -.->|Serving Layer| B8
-    B2 -.->|Catalog UI| B9
-```
+![End-to-End Architecture Map](./docs/architecture.svg)
 
 ---
 
