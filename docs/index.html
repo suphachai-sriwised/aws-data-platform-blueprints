@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; base-uri 'none'; form-action 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://*.workers.dev; base-uri 'none'; form-action 'none';" />
   <title>Suphachai Sriwised — Data Engineer · Full-Stack · Backend</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -346,6 +346,62 @@
       background: var(--ok-soft); padding: 4px 10px; border-radius: 999px; font-weight: 600;
     }
 
+    /* Editorial AI Assistant Widget */
+    .ask-fab {
+      position: fixed; right: 24px; bottom: 24px; z-index: 45;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 16px; border-radius: 999px;
+      border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      box-shadow: 0 10px 28px rgba(17, 19, 24, 0.2);
+      transition: transform 0.2s var(--ease), background 0.18s;
+    }
+    .ask-fab:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+    .ask-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
+    .ask-panel {
+      display: none; position: fixed; right: 24px; bottom: 78px; z-index: 55;
+      width: min(390px, calc(100vw - 28px)); height: min(520px, calc(100dvh - 110px));
+      background: var(--paper); border: 1px solid var(--ink); border-radius: 8px;
+      box-shadow: 0 22px 54px rgba(17, 19, 24, 0.22);
+      flex-direction: column; overflow: hidden;
+    }
+    .ask-panel.open { display: flex; }
+    .ask-hdr {
+      padding: 13px 16px; background: var(--surface); border-bottom: 1px solid var(--rule);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .ask-hdr-title { font-family: var(--font-display); font-size: 18px; font-weight: 500; line-height: 1.1; }
+    .ask-hdr-sub { font-family: var(--font-mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .ask-msgs {
+      flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .ask-msg {
+      max-width: 88%; padding: 9px 12px; border-radius: 6px; font-size: 13px; line-height: 1.5; word-wrap: break-word;
+    }
+    .ask-msg.bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--rule); color: var(--ink-2); }
+    .ask-msg.user { align-self: flex-end; background: var(--ink); color: var(--paper); }
+    .ask-chips {
+      display: flex; flex-wrap: wrap; gap: 5px; padding: 0 14px 10px;
+    }
+    .ask-chip {
+      border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink-2);
+      border-radius: 999px; padding: 4px 9px; font-size: 11px; cursor: pointer;
+    }
+    .ask-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .ask-form {
+      display: flex; gap: 6px; padding: 10px 12px; background: var(--surface); border-top: 1px solid var(--rule);
+    }
+    .ask-input {
+      flex: 1; border: 1px solid var(--rule-strong); background: var(--paper); color: var(--ink);
+      border-radius: 4px; padding: 8px 10px; font-size: 13.5px; outline: none; font-family: inherit;
+    }
+    .ask-input:focus { border-color: var(--accent); }
+    .ask-send {
+      border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+      border-radius: 4px; padding: 0 14px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .ask-send:disabled { opacity: 0.45; cursor: not-allowed; }
+
     /* Footer */
     footer { padding: 36px 0 48px; }
     .footer-inner {
@@ -487,7 +543,32 @@
     </article>
   </div>
 
+  <!-- Editorial AI Assistant -->
+  <button id="ask-fab" class="ask-fab" onclick="toggleAsk()" aria-expanded="false" aria-controls="ask-panel">
+    <span class="ask-dot"></span>
+    <span id="ask-fab-label">Ask AI</span>
+  </button>
+  <aside id="ask-panel" class="ask-panel" role="dialog" aria-label="Portfolio Assistant">
+    <div class="ask-hdr">
+      <div>
+        <div class="ask-hdr-title" id="ask-title">Ask about my work</div>
+        <div class="ask-hdr-sub" id="ask-sub">Scoped to 7 case studies &amp; skills</div>
+      </div>
+      <button class="close-btn" style="width:30px;height:30px;font-size:17px;" onclick="toggleAsk()" aria-label="Close">&times;</button>
+    </div>
+    <div id="ask-msgs" class="ask-msgs"></div>
+    <div id="ask-chips" class="ask-chips"></div>
+    <form class="ask-form" onsubmit="submitAsk(event)">
+      <input id="ask-input" class="ask-input" type="text" maxlength="500" autocomplete="off" />
+      <button id="ask-send" class="ask-send" type="submit">→</button>
+    </form>
+  </aside>
+
   <script>
+    // Set your deployed Cloudflare Worker URL here (https:// only, e.g. "https://portfolio-ai-proxy.<subdomain>.workers.dev")
+    // After deploying, also pin connect-src in the <meta> CSP tag above to that exact origin.
+    const AI_ENDPOINT = '';
+    let askBusy = false;
     let lang = localStorage.getItem('bp_portfolio_lang') === 'en' ? 'en' : 'th';
     let activeFilter = 'all';
 
@@ -554,7 +635,13 @@
         d_built: '03 · สิ่งที่ลงมือสร้างและแก้จริง',
         d_decisions: '04 · การตัดสินใจทางวิศวกรรม & Trade-offs',
         d_privacy: 'Private Repository',
-        d_github: 'GitHub Profile ↗'
+        d_github: 'GitHub Profile ↗',
+        ask_fab: 'ถาม AI เรื่องผลงาน',
+        ask_title: 'Ask about my work',
+        ask_sub: 'ตอบเฉพาะ 7 case studies & skills บนเว็บ',
+        ask_ph: 'พิมพ์ถามเรื่องงาน Data / Full-Stack / Backend...',
+        ask_welcome: 'สวัสดีครับ ถามได้เลยเกี่ยวกับทั้ง 7 Case Studies, สถาปัตยกรรม AWS/CDK/Hudi/dbt, หรือประสบการณ์ Full-Stack และ Backend ครับ',
+        ask_chips: ['สรุปงาน Data Engineer', 'งาน Full-Stack ที่ทำมีอะไรบ้าง', 'แก้ปัญหา ODBC/Hudi ยังไง']
       },
       en: {
         nav_arch: 'Architecture',
@@ -618,7 +705,13 @@
         d_built: '03 · What I Actually Built & Fixed',
         d_decisions: '04 · Engineering Decisions & Trade-offs',
         d_privacy: 'Private Repository',
-        d_github: 'GitHub Profile ↗'
+        d_github: 'GitHub Profile ↗',
+        ask_fab: 'Ask AI',
+        ask_title: 'Ask about my work',
+        ask_sub: 'Scoped to 7 case studies & skills',
+        ask_ph: 'Ask about Data, Full-Stack, or Backend work...',
+        ask_welcome: 'Hi — ask anything about the 7 case studies, AWS/CDK/Hudi/dbt architecture, or Full-Stack and Backend experience on this site.',
+        ask_chips: ['Summarize Data Engineering', 'Full-Stack highlights', 'How was ODBC/Hudi fixed?']
       }
     };
 
@@ -633,7 +726,7 @@
       const totalH = 148;
       const nodes = cols.map((c, i) => {
         const x = padX + i * (boxW + gap);
-        const stroke = c.accent || '#38bdf8';
+        const stroke = /^#[0-9a-fA-F]{3,8}$/.test(c.accent || '') ? c.accent : '#38bdf8';
         const arrow = i < cols.length - 1
           ? `<line x1="${x + boxW}" y1="68" x2="${x + boxW + gap - 4}" y2="68" stroke="#64748b" stroke-width="1.8" marker-end="url(#d-arr)"/>`
           : '';
@@ -1035,6 +1128,146 @@
       document.getElementById('skills-index').textContent = u.skills_index;
       document.getElementById('skills-title').textContent = u.skills_title;
       document.getElementById('skills-desc').textContent = u.skills_desc;
+      document.getElementById('ask-fab-label').textContent = u.ask_fab;
+      document.getElementById('ask-title').textContent = u.ask_title;
+      document.getElementById('ask-sub').textContent = u.ask_sub;
+      document.getElementById('ask-input').placeholder = u.ask_ph;
+      document.getElementById('ask-chips').innerHTML = u.ask_chips.map(c =>
+        `<button type="button" class="ask-chip" data-ask-chip="${esc(c)}">${esc(c)}</button>`
+      ).join('');
+      document.querySelectorAll('[data-ask-chip]').forEach(btn => {
+        btn.onclick = () => sendAskMessage(btn.getAttribute('data-ask-chip'));
+      });
+      if (!document.getElementById('ask-msgs').children.length) appendAskMsg('bot', u.ask_welcome);
+    }
+
+    function renderSafeTextInto(el, text) {
+      el.textContent = '';
+      const lines = String(text || '').split('\n');
+      const tokenRe = /(\*\*[^*\n]+\*\*|`[^`\n]+`)/g;
+      lines.forEach((line, li) => {
+        if (li > 0) el.appendChild(document.createElement('br'));
+        let lastIdx = 0;
+        let m;
+        while ((m = tokenRe.exec(line)) !== null) {
+          if (m.index > lastIdx) el.appendChild(document.createTextNode(line.slice(lastIdx, m.index)));
+          const tok = m[0];
+          if (tok.startsWith('**')) {
+            const b = document.createElement('strong');
+            b.textContent = tok.slice(2, -2);
+            el.appendChild(b);
+          } else {
+            const c = document.createElement('code');
+            c.textContent = tok.slice(1, -1);
+            el.appendChild(c);
+          }
+          lastIdx = m.index + tok.length;
+        }
+        if (lastIdx < line.length) el.appendChild(document.createTextNode(line.slice(lastIdx)));
+        tokenRe.lastIndex = 0;
+      });
+    }
+
+    function appendAskMsg(role, text) {
+      const box = document.getElementById('ask-msgs');
+      const div = document.createElement('div');
+      div.className = `ask-msg ${role}`;
+      if (role === 'user') div.textContent = text;
+      else renderSafeTextInto(div, text);
+      box.appendChild(div);
+      while (box.children.length > 30) box.removeChild(box.firstChild);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    function toggleAsk() {
+      const panel = document.getElementById('ask-panel');
+      const fab = document.getElementById('ask-fab');
+      const open = panel.classList.toggle('open');
+      fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) document.getElementById('ask-input').focus();
+    }
+
+    function localFallbackReply(q) {
+      const low = q.toLowerCase();
+      const th = lang === 'th';
+      if (/hudi|odbc|jdbc|encoding|lakehouse|glue|mwaa|cdk/.test(low)) {
+        return th
+          ? '**Case 01 · Multi-Layer AWS Data Lakehouse:** ย้าย ODBC → JDBC เพื่อแก้ encoding conversion, ใช้ `source_table_predicate` กรอง sync date, จูน Hudi ด้วย bloom index + AQE + auto-cleaner และแยก CDK 4 ชั้น (`raw → curated → refined → production`)'
+          : '**Case 01 · Multi-Layer AWS Data Lakehouse:** Migrated ODBC → JDBC to fix encoding bugs, added `source_table_predicate`, tuned Hudi with bloom index + AQE + auto-cleaner, and organized CDK across 4 layers (`raw → curated → refined → production`).';
+      }
+      if (/full.?stack|billing|finops|react|vite|amplify|django|zappa|portal|cms|excel/.test(low)) {
+        return th
+          ? 'งาน **Full-Stack** มี 2 ระบบหลัก: **Case 02** Serverless AWS FinOps & Multi-Tenant Billing (`Django/Zappa` + `React/TS/Vite/Amplify`, S3 CUR, parallel billing calc, DynamoDB sort-key opt) และ **Case 05** Multi-Domain Data Portal & Reporting CMS (20+ apps, Excel/PDF dedup).'
+          : '**Full-Stack** spans 2 systems: **Case 02** Serverless AWS FinOps & Multi-Tenant Billing (`Django/Zappa` + `React/TS/Vite/Amplify`, S3 CUR, parallel calc, DynamoDB sort-key opt) and **Case 05** Multi-Domain Data Portal & Reporting CMS (20+ apps, Excel/PDF dedup).';
+      }
+      if (/backend|api|cognito|chalice|oauth|scope|alembic|workflow/.test(low)) {
+        return th
+          ? 'งาน **Backend** หลัก: **Case 03** Multi-Client API Gateway & Identity (`CDK + Chalice`, Cognito multi `app_client`, social federation, path-level OAuth2 scopes, global logout) และ **Case 06** Workflow API (`Chalice`, `SQLAlchemy/Alembic`, `pytest`, `SonarQube`).'
+          : '**Backend** highlights: **Case 03** Multi-Client API Gateway & Identity (`CDK + Chalice`, multi `app_client` Cognito, social federation, path scopes, global logout) and **Case 06** Workflow API (`Chalice`, `SQLAlchemy/Alembic`, `pytest`, `SonarQube`).';
+      }
+      if (/dbt|lineage|openlineage|redshift|datazone|smus|data\s*eng/.test(low)) {
+        return th
+          ? 'งาน **Data Engineer** มี 3 เคส: **Case 01** Multi-Layer AWS Lakehouse (`CDK/Glue/Hudi/MWAA`), **Case 04** 4-Layer `dbt` Transformation & row-count tests, และ **Case 07** OpenLineage POC (`Glue → Redshift → dbt → API GW/SQS/Lambda → DataZone/SMUS`).'
+          : '**Data Engineering** spans 3 cases: **Case 01** Multi-Layer AWS Lakehouse (`CDK/Glue/Hudi/MWAA`), **Case 04** 4-Layer `dbt` & row-count tests, and **Case 07** OpenLineage POC (`Glue → Redshift → dbt → API GW/SQS/Lambda → DataZone/SMUS`).';
+      }
+      return th
+        ? 'ผมตอบได้เฉพาะข้อมูล 7 Case Studies และทักษะบนเว็บนี้ครับ ลองถามเรื่อง **Data Engineer**, **Full-Stack**, **Backend**, **Hudi/JDBC**, หรือ **Cognito/API Gateway** ได้เลยครับ'
+        : 'I can answer questions about the 7 case studies and skills on this site — try asking about **Data Engineering**, **Full-Stack**, **Backend**, **Hudi/JDBC**, or **Cognito/API Gateway**.';
+    }
+
+    async function sendAskMessage(raw) {
+      if (askBusy) return;
+      const text = String(raw || '').trim().slice(0, 500);
+      if (!text) return;
+      document.getElementById('ask-input').value = '';
+      appendAskMsg('user', text);
+
+      const hasValidEndpoint = typeof AI_ENDPOINT === 'string' && AI_ENDPOINT.startsWith('https://');
+      if (!hasValidEndpoint) {
+        renderSafeTextInto(appendAskMsg('bot', ''), localFallbackReply(text));
+        return;
+      }
+
+      askBusy = true;
+      document.getElementById('ask-send').disabled = true;
+      const pending = appendAskMsg('bot', lang === 'th' ? 'กำลังตอบ...' : 'Thinking...');
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 14000);
+      try {
+        const res = await fetch(AI_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: ctrl.signal,
+          body: JSON.stringify({ question: text }),
+        });
+        clearTimeout(timer);
+        if (res.status === 429) {
+          renderSafeTextInto(pending, lang === 'th'
+            ? 'มีการถามถี่เกินไปชั่วคราว กรุณารอสักครู่แล้วลองใหม่ครับ'
+            : 'Rate limit reached temporarily — please wait a moment and try again.');
+          return;
+        }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || typeof data.reply !== 'string') {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+        renderSafeTextInto(pending, data.reply);
+      } catch {
+        clearTimeout(timer);
+        const note = lang === 'th'
+          ? '*(เชื่อมต่อ AI ชั่วคราวไม่ได้ — แสดงสรุปจากข้อมูลบนเว็บแทน)*\n'
+          : '*(Live AI temporarily unavailable — showing summary from site content)*\n';
+        renderSafeTextInto(pending, note + localFallbackReply(text));
+      } finally {
+        askBusy = false;
+        document.getElementById('ask-send').disabled = false;
+      }
+    }
+
+    function submitAsk(e) {
+      e.preventDefault();
+      sendAskMessage(document.getElementById('ask-input').value);
     }
 
     function renderFilters() {
