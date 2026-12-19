@@ -20,13 +20,17 @@ const ALLOWED_ORIGINS = new Set([
 const APPROVED_MODELS = new Set([
   "gemini-2.5-flash-lite",
   "gemini-2.5-flash",
+  "gemini-3.1-flash-lite",
+  "gemini-3.5-flash-lite",
 ]);
+const SAFE_FLASH_MODEL_RE = /^gemini-(\d+(?:\.\d+)?)-flash(?:-lite)?$/i;
+let cachedDiscoveredModel = { name: "", expiresAt: 0 };
 
-const DEFAULT_MODELS = ["gemini-2.5-flash-lite"];
+const DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash"];
 
 const MAX_BODY_BYTES = 4096; // Single-turn max 500 Thai chars (~1,500 bytes UTF-8) + JSON overhead + Turnstile token
 const MAX_MSG_CHARS = 500;
-const MAX_OUTPUT_TOKENS = 420;
+const MAX_OUTPUT_TOKENS = 700;
 const UPSTREAM_TIMEOUT_MS = 12_000;
 
 const IP_WINDOW_MS = 60_000;
@@ -309,6 +313,45 @@ export function getAllowedModels(env) {
   return DEFAULT_MODELS;
 }
 
+async function discoverFlashLiteModel(apiKey, signal) {
+  const now = Date.now();
+  if (cachedDiscoveredModel.name && now < cachedDiscoveredModel.expiresAt) {
+    return cachedDiscoveredModel.name;
+  }
+  try {
+    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models", {
+      method: "GET",
+      redirect: "manual",
+      headers: { "x-goog-api-key": apiKey },
+      signal,
+    });
+    if (!res.ok) return "";
+    const json = await res.json();
+    const candidates = (json.models || [])
+      .filter((m) =>
+        Array.isArray(m.supportedGenerationMethods) &&
+        m.supportedGenerationMethods.includes("generateContent") &&
+        typeof m.name === "string"
+      )
+      .map((m) => m.name.replace(/^models\//, ""))
+      .filter((name) => SAFE_FLASH_MODEL_RE.test(name));
+    if (!candidates.length) return "";
+    // Prefer flash-lite first, then newest version number
+    candidates.sort((a, b) => {
+      const aLite = a.includes("flash-lite") ? 1 : 0;
+      const bLite = b.includes("flash-lite") ? 1 : 0;
+      if (aLite !== bLite) return bLite - aLite;
+      const aVer = parseFloat((a.match(SAFE_FLASH_MODEL_RE) || [])[1] || "0");
+      const bVer = parseFloat((b.match(SAFE_FLASH_MODEL_RE) || [])[1] || "0");
+      return bVer - aVer;
+    });
+    cachedDiscoveredModel = { name: candidates[0], expiresAt: now + 3_600_000 };
+    return candidates[0];
+  } catch {
+    return "";
+  }
+}
+
 export async function readBodyWithByteLimit(request, maxBytes) {
   const clHeader = request.headers.get("Content-Length");
   if (clHeader !== null) {
@@ -443,12 +486,17 @@ export default {
       }
     }
 
-    const models = getAllowedModels(env);
+    const baseModels = getAllowedModels(env);
     const canary = typeof env.PROMPT_CANARY === "string" ? env.PROMPT_CANARY.trim() : "";
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
 
     try {
+      const discovered = await discoverFlashLiteModel(apiKey, controller.signal);
+      const models = discovered && !baseModels.includes(discovered)
+        ? [discovered, ...baseModels]
+        : discovered ? [discovered] : baseModels;
+
       let data = null;
       let lastStatus = 502;
       let retryAfterHeader = "";
@@ -470,7 +518,6 @@ export default {
                 temperature: 0.2,
                 topP: 0.85,
                 maxOutputTokens: MAX_OUTPUT_TOKENS,
-                thinkingConfig: { thinkingBudget: 0 },
               },
               safetySettings: [
                 { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_MEDIUM_AND_ABOVE" },
@@ -486,9 +533,11 @@ export default {
           break;
         }
         if (res.status >= 300 && res.status < 400) {
+          console.error("upstream_redirect_blocked", model, res.status);
           lastStatus = 502;
           break;
         }
+        console.error("upstream_status", model, res.status);
         lastStatus = res.status;
         retryAfterHeader = res.headers.get("Retry-After") || "";
         // Never fall back to a potentially pricier model on 400/401/403/429
