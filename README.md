@@ -4,7 +4,7 @@ A collection of **9 clean-room, production-inspired open-source blueprints** cov
 
 > **Clean-Room Guarantee:** Every blueprint uses 100% synthetic retail/e-commerce sample data (`acme_retail`) and placeholder infrastructure configuration (`123456789012`, `ap-southeast-1`). Zero proprietary schemas, credentials, or production data.
 >
-> **Portfolio & Architecture Showcase:** Open [`docs/index.html`](./docs/index.html) (or [live GitHub Pages](https://suphachai-sriwised.github.io/aws-data-platform-blueprints/)) for the clean-room multi-layer AWS Data Platform architecture and interview-ready case studies.
+> **Portfolio & Architecture Showcase:** Open [`docs/index.html`](./docs/index.html) (or [live GitHub Pages](https://suphachai-sriwised.github.io/aws-data-platform-blueprints/)) for 7 anonymized production case studies across **Data Engineer**, **Full-Stack**, and **Backend Developer** tracks.
 
 ---
 
