@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://*.workers.dev; base-uri 'none'; form-action 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://portfolio-ai-proxy.laio2541.workers.dev; base-uri 'none'; form-action 'none';" />
   <title>Suphachai Sriwised — Data Engineer · Full-Stack · Backend</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -567,7 +567,7 @@
   <script>
     // Set your deployed Cloudflare Worker URL here (https:// only, e.g. "https://portfolio-ai-proxy.<subdomain>.workers.dev")
     // After deploying, also pin connect-src in the <meta> CSP tag above to that exact origin.
-    const AI_ENDPOINT = '';
+    const AI_ENDPOINT = 'https://portfolio-ai-proxy.laio2541.workers.dev';
     let askBusy = false;
     let lang = localStorage.getItem('bp_portfolio_lang') === 'en' ? 'en' : 'th';
     let activeFilter = 'all';

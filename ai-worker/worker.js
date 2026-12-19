@@ -363,7 +363,7 @@ async function verifyTurnstile(token, ip, secret) {
     const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      redirect: "error",
+      redirect: "manual",
       body: form.toString(),
     });
     if (!res.ok) return false;
@@ -398,7 +398,8 @@ export default {
       return jsonResponse({ error: "Content-Type must be application/json" }, 415, origin);
     }
 
-    if (!env || !env.GEMINI_API_KEY) {
+    const apiKey = env && typeof env.GEMINI_API_KEY === "string" ? env.GEMINI_API_KEY.trim() : "";
+    if (!apiKey) {
       return jsonResponse({ error: "Assistant is not configured" }, 503, origin);
     }
 
@@ -456,10 +457,10 @@ export default {
           `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
           {
             method: "POST",
-            redirect: "error",
+            redirect: "manual",
             headers: {
               "Content-Type": "application/json",
-              "x-goog-api-key": env.GEMINI_API_KEY,
+              "x-goog-api-key": apiKey,
             },
             signal: controller.signal,
             body: JSON.stringify({
@@ -482,6 +483,10 @@ export default {
         );
         if (res.ok) {
           data = await res.json();
+          break;
+        }
+        if (res.status >= 300 && res.status < 400) {
+          lastStatus = 502;
           break;
         }
         lastStatus = res.status;
