@@ -4,317 +4,1351 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; connect-src https://generativelanguage.googleapis.com; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none';" />
-  <title>AWS Data &amp; AI — Interactive Use Case Lab</title>
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none';" />
+  <title>Suphachai Sriwised — AWS Data Platform &amp; AI Engineering Portfolio</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --bg: #070b14;
+      --bg-elevated: #0d1424;
+      --surface: #111a2e;
+      --card: #152038;
+      --card-hover: #1a2846;
+      --border: #253453;
+      --border-strong: #36507d;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --muted: #8ea0bd;
       --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --indigo: #818cf8;
       --green: #22c55e;
-      --red: #ef4444;
+      --green-soft: rgba(34, 197, 94, 0.14);
       --amber: #f59e0b;
-      --line: #06c755;
-    }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      height: 100dvh;
-      overflow: hidden;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --max-w: 1120px;
     }
 
-    /* Top Bar */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 12px;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(900px 420px at 82% -10%, rgba(56, 189, 248, 0.12), transparent 60%),
+        radial-gradient(700px 380px at 10% 0%, rgba(129, 140, 248, 0.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Top Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 11, 20, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(37, 52, 83, 0.7);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      flex-shrink: 0;
+      gap: 12px;
     }
-    .bot-id { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; overflow: hidden; }
-    .bot-id > div:last-child { min-width: 0; overflow: hidden; }
-    .avatar {
-      width: 32px; height: 32px; border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 16px; flex-shrink: 0;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
     }
-    .bot-id h1 { margin: 0; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .bot-id p { margin: 0; font-size: 10.5px; color: var(--green); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .hdr-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .brand-dot {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--indigo));
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #070b14; font-weight: 800; font-size: 12px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .nav-links a {
+      text-decoration: none;
+      transition: color 0.15s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
     .lang-switch {
-      display: inline-flex; background: var(--bg); border: 1px solid var(--border);
-      border-radius: 999px; padding: 2px; gap: 1px;
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
     }
     .lang-btn {
       border: none; background: transparent; color: var(--muted);
-      font-size: 10.5px; font-weight: 700; padding: 3px 6px; border-radius: 999px; cursor: pointer;
+      font-size: 11px; font-weight: 700; padding: 4px 9px;
+      border-radius: 999px; cursor: pointer;
     }
-    .lang-btn.active { background: var(--accent); color: #0b1120; }
-    .clear-btn {
-      background: transparent; border: 1px solid var(--border); color: var(--muted);
-      border-radius: 8px; padding: 4px 7px; font-size: 10.5px; cursor: pointer; white-space: nowrap;
-    }
-    .clear-btn:hover { color: var(--text); border-color: var(--accent); }
-    .clear-btn.ai-on { border-color: var(--green); color: #86efac; background: rgba(34, 197, 94, 0.12); }
+    .lang-btn.active { background: var(--accent); color: #070b14; }
 
-    /* Modal */
-    .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
-      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    /* Container */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
     }
-    .modal-bg.open { display: flex; }
-    .modal {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 18px; width: 100%; max-width: 420px; font-size: 13px;
-    }
-    .modal h3 { margin: 0 0 8px; font-size: 15px; color: var(--accent); }
-    .modal input {
-      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
-      border-radius: 8px; padding: 9px 10px; margin: 10px 0; font-size: 16px;
-    }
-    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
 
-    /* Chat Stream */
-    #chat {
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent); background: var(--card-hover); }
+    .btn-primary {
+      background: var(--accent);
+      color: #06101d;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: #7dd3fc; border-color: #7dd3fc; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
+    .btn-ghost { background: transparent; }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 34px;
+      border-bottom: 1px solid rgba(37, 52, 83, 0.55);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4.4vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      max-width: 820px;
+    }
+    .hero-sub {
+      margin: 0 0 24px;
+      font-size: clamp(14.5px, 1.7vw, 17px);
+      color: var(--text-secondary);
+      max-width: 760px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      background: rgba(17, 26, 46, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .stat-val.accent { color: var(--accent); }
+    .stat-val.green { color: var(--green); }
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section { padding: 40px 0; }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .sec-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: clamp(20px, 2.5vw, 26px);
+      letter-spacing: -0.02em;
+    }
+    .sec-desc {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    /* Filter Bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill:hover { color: var(--text); border-color: var(--border-strong); }
+    .pill.active {
+      background: var(--accent);
+      color: #06101d;
+      border-color: var(--accent);
+    }
+    .search-input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 13px;
+      min-width: 240px;
+      outline: none;
+      font-family: inherit;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    /* Cards Grid */
+    .tier-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin: 26px 0 14px;
+    }
+    .tier-label::after {
+      content: "";
       flex: 1;
-      overflow-y: auto;
-      padding: 14px 12px;
+      height: 1px;
+      background: var(--border);
+    }
+    .grid-core {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-support {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      max-width: 820px;
-      width: 100%;
-      margin: 0 auto;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
-    .msg { display: flex; flex-direction: column; max-width: 96%; animation: pop 0.16s ease; }
-    @keyframes pop { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
-    .msg.user { align-self: flex-end; max-width: 84%; }
-    .msg.bot { align-self: flex-start; width: 100%; max-width: 720px; }
-
-    .bubble {
-      padding: 12px 14px;
-      border-radius: 16px;
-      font-size: 13.5px;
-      line-height: 1.5;
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      background: var(--card-hover);
     }
-    .msg.user .bubble {
-      background: var(--accent); color: #0b1120; font-weight: 600; border-bottom-right-radius: 4px;
+    .card.core {
+      border-color: rgba(56, 189, 248, 0.3);
+      background: linear-gradient(180deg, rgba(21, 32, 56, 0.98), rgba(16, 25, 44, 0.98));
     }
-    .msg.bot .bubble {
-      background: var(--card); border: 1px solid var(--border); border-bottom-left-radius: 4px;
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-
-    /* Interactive Use Case Widget Styles */
-    .uc-why {
-      background: rgba(56, 189, 248, 0.09);
-      border-left: 3px solid var(--accent);
-      padding: 8px 10px;
+    .card-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
       border-radius: 6px;
-      font-size: 12.5px;
-      margin: 8px 0 10px;
-      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-    .uc-why b { color: var(--accent); }
-    .uc-box {
-      background: var(--bg);
+    .card-cat {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+    }
+    .card.support h3 { font-size: 15.5px; }
+    .card-problem {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid rgba(54, 80, 125, 0.55);
+      color: var(--text-secondary);
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px solid rgba(37, 52, 83, 0.7);
+    }
+    .badge-ok {
+      color: #86efac;
+      background: var(--green-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    /* Architecture Section */
+    .arch-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      overflow: hidden;
+    }
+    .arch-img-wrap {
+      background: #0a101f;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px;
-      margin-top: 8px;
+      overflow-x: auto;
     }
-    .uc-label { font-size: 11.5px; color: var(--muted); display: block; margin-bottom: 4px; }
-    .uc-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
-    .uc-input, .uc-select {
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      border-radius: 8px; padding: 7px 10px; font-size: 16px; font-family: inherit; flex: 1; min-width: 140px;
+    .arch-img-wrap img {
+      display: block;
+      width: 100%;
+      min-width: 680px;
+      height: auto;
     }
-    .uc-range { width: 100%; accent-color: var(--accent); cursor: pointer; margin: 4px 0 8px; }
-
-    .pill-tag {
-      display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700; margin-bottom: 4px;
-    }
-    .pill-ok { background: rgba(34, 197, 94, 0.18); color: #86efac; }
-    .pill-bad { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
-    .pill-warn { background: rgba(245, 158, 11, 0.18); color: #fde68a; }
-    .pill-info { background: rgba(56, 189, 248, 0.18); color: #bae6fd; }
-
-    .act-btn {
-      padding: 7px 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
-    }
-    .act-btn:hover { border-color: var(--accent); }
-    .act-btn.selected { border-color: var(--accent); background: rgba(56, 189, 248, 0.18); color: #bae6fd; }
-    .act-ok { border-color: var(--green); color: #86efac; background: rgba(34, 197, 94, 0.14); }
-    .act-bad { border-color: var(--red); color: #fca5a5; background: rgba(239, 68, 68, 0.14); }
-    .act-warn { border-color: var(--amber); color: #fde68a; background: rgba(245, 158, 11, 0.14); }
-
-    .status-banner {
-      padding: 9px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 600; margin-top: 8px;
-    }
-    .status-banner.ok { background: rgba(34, 197, 94, 0.14); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
-    .status-banner.bad { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
-    .status-banner.warn { background: rgba(245, 158, 11, 0.14); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.35); }
-
-    .mini-flow { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 6px 0; font-size: 11.5px; }
-    .mini-step { padding: 5px 8px; border-radius: 7px; background: var(--surface); border: 1px solid var(--border); }
-    .mini-step.ok { border-color: var(--green); color: #86efac; }
-    .mini-step.bad { border-color: var(--red); color: #fca5a5; }
-    .mini-step.warn { border-color: var(--amber); color: #fde68a; }
-
-    .bar-row { margin: 7px 0; font-size: 12px; }
-    .bar-head { display: flex; justify-content: space-between; margin-bottom: 3px; }
-    .bar-track { height: 8px; background: var(--surface); border-radius: 99px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease; }
-
-    .diff-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
-    .diff-cell { padding: 8px 10px; border-radius: 8px; background: var(--surface); font-size: 12.5px; min-width: 0; overflow-wrap: anywhere; }
-    .diff-cell.bad { border: 1px solid var(--red); color: #fca5a5; font-family: monospace; }
-    .diff-cell.ok { border: 1px solid var(--green); color: #86efac; font-weight: 700; }
-
-    .bubble table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12px; }
-    .bubble th, .bubble td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
-    .bubble th { background: var(--surface); color: var(--accent); }
-    .bubble ul, .bubble ol { margin: 6px 0; padding-left: 18px; }
-    .bubble blockquote { margin: 6px 0; padding: 6px 10px; border-left: 3px solid var(--accent); background: rgba(56,189,248,0.08); border-radius: 4px; }
-
-    .code-wrap { background: #020617; border: 1px solid var(--border); border-radius: 8px; margin: 8px 0; overflow: hidden; }
-    .code-head {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 4px 10px; background: #0f172a; border-bottom: 1px solid var(--border);
-      font-size: 10.5px; color: var(--muted); text-transform: uppercase; font-weight: 700;
-    }
-    .code-block {
-      padding: 10px; margin: 0; font-size: 11.5px; overflow-x: auto;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      white-space: pre; color: #e2e8f0; line-height: 1.45;
-    }
-    .mermaid-box {
-      background: #0f172a; border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px; margin: 8px 0; overflow-x: auto; text-align: center;
-    }
-    .mermaid-box svg { max-width: 100%; height: auto; }
-
-    .typing { display: inline-flex; align-items: center; gap: 4px; padding: 4px 2px; }
-    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: bounce 1.2s infinite ease-in-out; }
-    .dot:nth-child(2) { animation-delay: 0.2s; }
-    .dot:nth-child(3) { animation-delay: 0.4s; }
-    @keyframes bounce { 0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; } 40% { transform: scale(1.1); opacity: 1; } }
-    .tok-meta {
-      margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(148, 163, 184, 0.2);
-      font-size: 10.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px;
+    .arch-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
     }
 
-    /* Bottom Dock */
-    .dock {
+    /* Quick Reference Table */
+    .table-wrap {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 720px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid rgba(37, 52, 83, 0.7);
+      vertical-align: top;
+    }
+    th {
       background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 8px 12px calc(12px + env(safe-area-inset-bottom));
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    tr:last-child td { border-bottom: none; }
+    .cmd-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      color: #bae6fd;
+      cursor: pointer;
+    }
+    .cmd-inline:hover { border-color: var(--accent); }
+
+    /* Modal / Case Study Drawer */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(3, 7, 18, 0.8);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 20px;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 820px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      margin: 20px auto;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .modal-hdr {
+      padding: 18px 22px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .modal-hdr h3 { margin: 6px 0 4px; font-size: 20px; line-height: 1.25; }
+    .modal-hdr p { margin: 0; font-size: 13px; color: var(--muted); }
+    .close-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
       flex-shrink: 0;
     }
-    .dock-inner { max-width: 820px; margin: 0 auto; }
-    .chips {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px;
-      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    .close-btn:hover { border-color: var(--accent); color: var(--text); }
+    .modal-body { padding: 20px 22px; display: flex; flex-direction: column; gap: 18px; }
+    .cs-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
     }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip {
-      flex-shrink: 0; white-space: nowrap; background: var(--card); border: 1px solid var(--border);
-      color: var(--text); padding: 6px 11px; border-radius: 999px; font-size: 12px; cursor: pointer;
+    .cs-block h4 {
+      margin: 0 0 8px;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
     }
-    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .cs-block p, .cs-block li { font-size: 13.5px; color: var(--text-secondary); margin: 0; }
+    .cs-block ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .flow-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+    }
+    .flow-node {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .flow-arrow { color: var(--accent); font-weight: 800; }
+    .code-box {
+      background: #040812;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .code-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      background: #0c1426;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .code-box pre {
+      margin: 0;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #e2e8f0;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .copy-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--text); }
+    .modal-footer {
+      padding: 14px 22px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: 14px;
+    }
 
-    .input-row { display: flex; gap: 8px; }
-    #chat-input {
-      flex: 1; background: var(--bg); border: 1px solid var(--border); color: var(--text);
-      border-radius: 999px; padding: 10px 14px; font-size: 16px; outline: none; font-family: inherit;
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(37, 52, 83, 0.7);
+      padding: 26px 0 40px;
+      color: var(--muted);
+      font-size: 12.5px;
     }
-    #chat-input:focus { border-color: var(--accent); }
-    #send-btn {
-      background: var(--accent); color: #0b1120; border: none; border-radius: 999px;
-      padding: 0 18px; font-weight: 700; font-size: 13px; cursor: pointer;
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
-    #send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .chk-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text); cursor: pointer; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      background: var(--surface);
+      border: 1px solid var(--green);
+      color: #86efac;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-core { grid-template-columns: 1fr; }
+      .grid-support { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .grid-support { grid-template-columns: 1fr; }
+      .search-input { min-width: 100%; width: 100%; }
+      .modal-bg { padding: 10px; }
+      .modal-hdr, .modal-body, .modal-footer { padding: 14px 16px; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="bot-id">
-      <div class="avatar">🤖</div>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot">SS</span>
+        <span>Suphachai Sriwised</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#case-studies" data-i18n="nav_cases">Case Studies</a>
+        <a href="#architecture" data-i18n="nav_arch">Architecture</a>
+        <a href="#reference" data-i18n="nav_ref">Reuse Playbook</a>
+        <a href="./lab.html" data-i18n="nav_lab">Interactive Lab ↗</a>
+      </div>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button id="btn-th" class="lang-btn active" onclick="setLang('th')">TH</button>
+          <button id="btn-en" class="lang-btn" onclick="setLang('en')">EN</button>
+        </div>
+        <a class="btn btn-sm btn-primary" href="./lab.html" data-i18n="nav_try">Try Lab</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="eyebrow" id="hero-eyebrow"></div>
+      <h1 id="hero-title"></h1>
+      <p class="hero-sub" id="hero-sub"></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#case-studies" id="cta-cases"></a>
+        <a class="btn" href="./lab.html" id="cta-lab"></a>
+        <a class="btn" href="#reference" id="cta-ref"></a>
+        <a class="btn btn-ghost" href="https://github.com/suphachai-sriwised/aws-data-platform-blueprints" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+      </div>
+      <div class="stats-grid" id="stats-grid"></div>
+    </header>
+
+    <!-- Case Studies -->
+    <section id="case-studies">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" id="cs-kicker"></div>
+          <h2 id="cs-title"></h2>
+          <p class="sec-desc" id="cs-desc"></p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-pills" id="filter-pills"></div>
+        <input id="search-box" class="search-input" type="search" oninput="renderProjects()" />
+      </div>
+
+      <div id="projects-container"></div>
+    </section>
+
+    <!-- Architecture Map -->
+    <section id="architecture">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" id="arch-kicker"></div>
+          <h2 id="arch-title"></h2>
+          <p class="sec-desc" id="arch-desc"></p>
+        </div>
+        <a class="btn btn-sm" href="./architecture.svg" target="_blank" rel="noopener noreferrer" id="arch-open"></a>
+      </div>
+      <div class="arch-card">
+        <div class="arch-img-wrap">
+          <img src="./architecture.svg" alt="End-to-End AWS Data Platform Architecture Map" />
+        </div>
+        <div class="arch-caption">
+          <span id="arch-note"></span>
+          <a class="btn btn-sm" href="./lab.html" id="arch-lab-btn"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Reference / Reuse Playbook -->
+    <section id="reference">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" id="ref-kicker"></div>
+          <h2 id="ref-title"></h2>
+          <p class="sec-desc" id="ref-desc"></p>
+        </div>
+        <button class="btn btn-sm" onclick="copyText('make test')" id="ref-copy-all"></button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th id="th-pattern"></th>
+              <th id="th-use"></th>
+              <th id="th-files"></th>
+              <th id="th-cmd"></th>
+            </tr>
+          </thead>
+          <tbody id="ref-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
       <div>
-        <h1 id="hdr-title"></h1>
-        <p id="hdr-status"></p>
+        <strong style="color:var(--text);">Suphachai Sriwised</strong> · AWS Data Platform &amp; AI Engineering Blueprints · MIT License
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:14px;">
+        <a href="https://github.com/suphachai-sriwised/aws-data-platform-blueprints" target="_blank" rel="noopener noreferrer">Source Repo</a>
+        <a href="https://github.com/suphachai-sriwised/aws-data-platform-blueprints/actions" target="_blank" rel="noopener noreferrer">CI Status</a>
+        <a href="./lab.html">Interactive Lab</a>
+        <a href="./architecture.svg" target="_blank" rel="noopener noreferrer">Architecture SVG</a>
       </div>
     </div>
-    <div class="hdr-actions">
-      <div class="lang-switch">
-        <button id="btn-th" class="lang-btn active" onclick="setLang('th')">TH</button>
-        <button id="btn-en" class="lang-btn" onclick="setLang('en')">EN</button>
-      </div>
-      <button id="btn-ai" class="clear-btn" onclick="openAiModal()">✨ AI</button>
-      <button id="btn-clear" class="clear-btn" onclick="resetChat()"></button>
-    </div>
-  </header>
+  </footer>
 
-  <div id="ai-modal" class="modal-bg" onclick="if(event.target===this) closeAiModal()">
+  <!-- Case Study Modal -->
+  <div id="cs-modal" class="modal-bg" onclick="if(event.target===this) closeModal()" role="dialog" aria-modal="true">
     <div class="modal">
-      <h3 id="m-title">✨ AI Agent (Gemini Flash — Free Tier)</h3>
-      <p id="m-desc" style="color:var(--muted); margin:0 0 6px;"></p>
-      <input id="api-key-input" type="password" autocomplete="off" spellcheck="false" maxlength="256" placeholder="AIzaSy... (Gemini API Key)" />
-      <div style="font-size:11px; color:var(--muted);" id="m-note"></div>
-      <div style="margin-top:6px; font-size:11.5px;">
-        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline;">🔑 Get Free Gemini API Key (Google AI Studio — Free Tier $0)</a>
+      <div class="modal-hdr">
+        <div>
+          <span class="card-num" id="m-num"></span>
+          <h3 id="m-title"></h3>
+          <p id="m-subtitle"></p>
+        </div>
+        <button class="close-btn" onclick="closeModal()" aria-label="Close">&times;</button>
       </div>
-      <div class="modal-actions">
-        <button class="clear-btn" onclick="clearApiKey()" id="m-off"></button>
-        <button class="clear-btn" onclick="closeAiModal()" id="m-cancel"></button>
-        <button id="m-save" class="act-btn act-ok" onclick="saveApiKey()"></button>
-      </div>
+      <div class="modal-body" id="m-body"></div>
+      <div class="modal-footer" id="m-footer"></div>
     </div>
   </div>
 
-  <div id="chat"></div>
-
-  <div class="dock">
-    <div class="dock-inner">
-      <div id="chips" class="chips"></div>
-      <form class="input-row" onsubmit="handleSubmit(event)">
-        <input id="chat-input" type="text" maxlength="1000" autocomplete="off" />
-        <button id="send-btn" type="submit"></button>
-      </form>
-    </div>
-  </div>
+  <div id="toast" class="toast"></div>
 
   <script>
-    let lang = 'th';
-    let lastTopic = '';
-    let widgetSeq = 0;
-    let geminiKey = sessionStorage.getItem('bp_gemini_key') || '';
-    let chatHistory = [];
-    let sessionTokens = 0;
-    let sessionId = 0;
-    let isBusy = false;
-    let activeController = null;
-    let discoveredFreeModels = [];
-    const FALLBACK_FREE_MODELS = ['gemini-2.5-flash-lite', 'gemini-2.5-flash'];
-    const MAX_CHAT_HISTORY = 20;
-    const MAX_CHAT_NODES = 100;
-    const VALID_TOOLS = new Set(['iceberg', 'mcp', 'thai', 'forecast', 'line', 'finops', 'dbt', 'otp', 'portal']);
+    const REPO_URL = 'https://github.com/suphachai-sriwised/aws-data-platform-blueprints';
+    const TREE_URL = `${REPO_URL}/tree/main/projects`;
+
+    let lang = localStorage.getItem('bp_portfolio_lang') === 'en' ? 'en' : 'th';
+    let activeFilter = 'all';
+
+    const I18N = {
+      th: {
+        nav_cases: 'ผลงานหลัก',
+        nav_arch: 'สถาปัตยกรรม',
+        nav_ref: 'คู่มือใช้งานซ้ำ',
+        nav_lab: 'Interactive Lab ↗',
+        nav_try: 'ทดลองเล่น Lab',
+        eyebrow: '● Portfolio · Architecture Archive · Reuse Playbook',
+        hero_title: 'AWS Data Platform & AI Engineering Blueprints',
+        hero_sub: 'รวม 9 Case Study เชิงวิศวกรรมแบบ Clean-Room (ไม่มีข้อมูลองค์กร) สำหรับใช้สัมภาษณ์งาน ทบทวนสถาปัตยกรรม และหยิบโค้ด/Pattern ไปใช้ซ้ำได้จริง ทุกโปรเจกต์แยกโครงสร้างชัดเจนพร้อม Offline Unit Tests 46 เคส',
+        cta_cases: 'ดู Case Studies',
+        cta_lab: 'เปิด Interactive Lab ↗',
+        cta_ref: 'คู่มือใช้งานซ้ำ (Cheat Sheet)',
+        stats: [
+          { val: '9', cls: 'accent', lbl: 'Clean-Room Blueprints' },
+          { val: '4', cls: '', lbl: 'Core Flagship Case Studies' },
+          { val: '46 / 46', cls: 'green', lbl: 'Unit Tests ผ่านบน CI (Python 3.12)' },
+          { val: '$0', cls: '', lbl: 'โฮสต์ฟรี & รันเทสต์แบบ Offline' }
+        ],
+        cs_kicker: 'Engineering Archive',
+        cs_title: 'Case Studies & Reusable Blueprints',
+        cs_desc: 'จัดลำดับงานเรือธงสาย Data Platform / Lakehouse / Governance / GenAI ไว้ด้านบน คลิก “อ่าน Case Study” เพื่อดูปัญหา, Architecture flow, Trade-offs และคำสั่งพร้อมนำไปใช้ซ้ำ',
+        tier_core: '⭐ Core Data Platform Case Studies (งานเรือธง 01–04)',
+        tier_support: '🧰 Platform Tooling, DataOps & Supporting Systems (05–09)',
+        search_ph: 'ค้นหา เช่น Iceberg, dbt, RBAC, Thai, FinOps...',
+        filters: [
+          { id: 'all', label: 'ทั้งหมด (9)' },
+          { id: 'core', label: 'Core Flagship (4)' },
+          { id: 'lakehouse', label: 'Lakehouse & Quality' },
+          { id: 'governance', label: 'Governance & AI' },
+          { id: 'ops', label: 'DataOps & FinOps' },
+          { id: 'api', label: 'APIs & Portal' }
+        ],
+        btn_detail: 'อ่าน Case Study',
+        btn_code: 'ดูโค้ด ↗',
+        btn_lab: 'ลองเล่น',
+        tests_suffix: 'tests passing',
+        arch_kicker: 'System Overview',
+        arch_title: 'End-to-End Architecture Map',
+        arch_desc: 'ภาพรวมการเชื่อมโยงทั้ง 9 Blueprints ตั้งแต่ Ingestion, Iceberg Lakehouse, Governance/DQDL, dbt, ไปจนถึง GenAI/MCP และ ChatOps',
+        arch_open: 'เปิดไฟล์ SVG เต็ม ↗',
+        arch_note: '100% Clean-Room Reference Architecture (synthetic domain: acme_retail, account: 123456789012)',
+        arch_lab_btn: 'เปิดโหมดจำลองแชท Interactive ↗',
+        ref_kicker: 'Quick Review & Reuse',
+        ref_title: 'Cheat Sheet สำหรับทบทวนและหยิบไปใช้ซ้ำ',
+        ref_desc: 'คลิกที่คำสั่งเพื่อคัดลอกไปรันใน terminal ได้ทันที (ใช้ Python 3.11+ อย่างเดียว ไม่ต้องใช้ AWS Credentials)',
+        ref_copy_all: 'คัดลอก: make test',
+        th_pattern: 'Blueprint / Pattern',
+        th_use: 'หยิบไปใช้เมื่อไหร่',
+        th_files: 'ไฟล์หลักที่ควรเปิดดู',
+        th_cmd: 'คำสั่งรันเทสต์ / CLI',
+        empty: 'ไม่พบโปรเจกต์ที่ตรงกับคำค้นหา ลองเปลี่ยนคำค้นหรือกด “ทั้งหมด”',
+        m_problem: '1. ปัญหาและบริบทงานจริง (Problem & Context)',
+        m_arch: '2. สถาปัตยกรรมและการไหลของข้อมูล (Architecture Flow)',
+        m_decisions: '3. การตัดสินใจทางวิศวกรรม & Trade-offs (ประเด็นสัมภาษณ์)',
+        m_reuse: '4. ไฟล์หลัก & วิธีหยิบไปใช้ซ้ำ (Reuse Playbook)',
+        m_checklist: '5. Checklist ก่อนนำไปใช้ Production',
+        copy: 'คัดลอก',
+        copied: 'คัดลอกแล้ว',
+        m_folder: 'เปิดโฟลเดอร์โปรเจกต์ ↗',
+        m_tests: 'ดูไฟล์ Test ↗',
+        m_readme: 'อ่าน README ↗',
+        m_try_lab: 'ลองเล่นใน Interactive Lab ↗'
+      },
+      en: {
+        nav_cases: 'Case Studies',
+        nav_arch: 'Architecture',
+        nav_ref: 'Reuse Playbook',
+        nav_lab: 'Interactive Lab ↗',
+        nav_try: 'Try Lab',
+        eyebrow: '● Portfolio · Architecture Archive · Reuse Playbook',
+        hero_title: 'AWS Data Platform & AI Engineering Blueprints',
+        hero_sub: '9 clean-room engineering case studies (zero proprietary data) built for technical interviews, architecture review, and direct pattern reuse — each structured with offline Python unit tests (46/46 passing).',
+        cta_cases: 'Explore Case Studies',
+        cta_lab: 'Open Interactive Lab ↗',
+        cta_ref: 'Reuse Cheat Sheet',
+        stats: [
+          { val: '9', cls: 'accent', lbl: 'Clean-Room Blueprints' },
+          { val: '4', cls: '', lbl: 'Core Flagship Case Studies' },
+          { val: '46 / 46', cls: 'green', lbl: 'Unit Tests Passing on CI (Py 3.12)' },
+          { val: '$0', cls: '', lbl: 'Static Hosting & Offline Tests' }
+        ],
+        cs_kicker: 'Engineering Archive',
+        cs_title: 'Case Studies & Reusable Blueprints',
+        cs_desc: 'Flagship Data Platform, Lakehouse, Governance, and GenAI architectures are highlighted first. Open any Case Study for problem framing, architecture flow, trade-offs, and reusable commands.',
+        tier_core: '⭐ Core Data Platform Case Studies (Flagship 01–04)',
+        tier_support: '🧰 Platform Tooling, DataOps & Supporting Systems (05–09)',
+        search_ph: 'Search e.g. Iceberg, dbt, RBAC, Thai, FinOps...',
+        filters: [
+          { id: 'all', label: 'All (9)' },
+          { id: 'core', label: 'Core Flagship (4)' },
+          { id: 'lakehouse', label: 'Lakehouse & Quality' },
+          { id: 'governance', label: 'Governance & AI' },
+          { id: 'ops', label: 'DataOps & FinOps' },
+          { id: 'api', label: 'APIs & Portal' }
+        ],
+        btn_detail: 'Read Case Study',
+        btn_code: 'Code ↗',
+        btn_lab: 'Lab',
+        tests_suffix: 'tests passing',
+        arch_kicker: 'System Overview',
+        arch_title: 'End-to-End Architecture Map',
+        arch_desc: 'How all 9 blueprints connect across ingestion, Iceberg Lakehouse, Governance/DQDL, dbt, GenAI/MCP, and ChatOps.',
+        arch_open: 'Open Full SVG ↗',
+        arch_note: '100% Clean-Room Reference Architecture (synthetic domain: acme_retail, account: 123456789012)',
+        arch_lab_btn: 'Open Interactive Chat Lab ↗',
+        ref_kicker: 'Quick Review & Reuse',
+        ref_title: 'Reuse & Interview Review Cheat Sheet',
+        ref_desc: 'Click any command to copy it straight to your clipboard (Python 3.11+ only, zero AWS credentials required).',
+        ref_copy_all: 'Copy: make test',
+        th_pattern: 'Blueprint / Pattern',
+        th_use: 'When to Reuse',
+        th_files: 'Key Source Files',
+        th_cmd: 'Test / CLI Command',
+        empty: 'No blueprints match your filter. Try clearing the search or selecting “All”.',
+        m_problem: '1. Problem & Real-World Context',
+        m_arch: '2. Architecture & Data Flow',
+        m_decisions: '3. Key Engineering Decisions & Trade-offs',
+        m_reuse: '4. Key Files & Reuse Playbook',
+        m_checklist: '5. Production Readiness Checklist',
+        copy: 'Copy',
+        copied: 'Copied',
+        m_folder: 'Open Project Folder ↗',
+        m_tests: 'View Tests ↗',
+        m_readme: 'Read README ↗',
+        m_try_lab: 'Try in Interactive Lab ↗'
+      }
+    };
+
+    const PROJECTS = [
+      {
+        num: '01',
+        slug: '01-metadata-driven-iceberg-lakehouse',
+        tier: 'core',
+        cats: ['core', 'lakehouse'],
+        tests: 8,
+        testFile: 'tests/test_lakehouse.py',
+        cmd: 'make test-01',
+        stack: ['AWS CDK', 'Apache Iceberg', 'AWS Glue', 'Lake Formation TBAC', 'MWAA'],
+        keyFiles: [
+          'metadata/domains/acme_retail/orders.yml',
+          'src/lakehouse/contracts.py',
+          'src/lakehouse/iceberg_merge.py',
+          'src/lakehouse/schema_drift.py',
+          'cdk/lakehouse_stack.py'
+        ],
+        snippet: `# Run offline contract, MERGE SQL, drift & CDK blueprint tests\nmake test-01\n# Direct module test\nPYTHONPATH=projects/01-metadata-driven-iceberg-lakehouse/src \\\n  python3 -m unittest discover -s projects/01-metadata-driven-iceberg-lakehouse/tests -v`,
+        flow: ['YAML Contract', 'Fail-Closed Validator', 'Truncated-Batch Guard', 'Change-Only Iceberg MERGE', 'Schema-Drift Alert', 'LF-Tags (TBAC)'],
+        th: {
+          cat: 'Data Lakehouse',
+          title: 'Metadata-Driven Apache Iceberg Lakehouse',
+          subtitle: 'Single-source-of-truth YAML contracts, change-only CDC MERGE, และกันข้อมูลหายยกตาราง',
+          summary: 'แก้ปัญหา pipeline แบบ hard-coded ที่แก้ schema ยาก และป้องกันเหตุไฟล์ต้นทางมาไม่ครบแล้วรัน DELETE ทับตารางจริง ด้วย YAML contract + Truncated-Batch Guard',
+          whenToUse: 'เวลาขึ้น Lakehouse หลาย domain และอยากคุม schema, partition, LF-Tag, และ CDC MERGE จากไฟล์ YAML เดียว',
+          problem: 'ในระบบองค์กรที่มีตารางต้นทางจำนวนมาก การเขียน Glue job แยกทีละตารางทำให้เกิด drift และดูแลสิทธิ์ยาก รวมถึงมีความเสี่ยงร้ายแรงเมื่อ batch ต้นทางล่มส่งมาไม่ครบ (เช่น มาแค่ 10%) แล้ว job รัน sync DELETE จนข้อมูลจริงหาย',
+          decisions: [
+            'ใช้ YAML contract เป็น single source of truth และ validate แบบ fail-closed ก่อน deploy เพื่อหยุด config ที่ผิดตั้งแต่ CI',
+            'สร้าง Change-Only Iceberg MERGE ที่เปรียบเทียบ non-key columns ก่อน update ทำให้ `_ingested_at` เป็นเวลาที่ข้อมูลเปลี่ยนจริง และลด write amplification',
+            'ใส่ Truncated-Batch Guard บล็อก destructive DELETE ทันทีหาก row count ต่ำกว่า retention threshold',
+            'แยก sensitivity tags (`common`, `indirect_pii`, `pii`, `confidential`) เพื่อนำไป map เป็น Lake Formation LF-Tags (TBAC) อัตโนมัติผ่าน CDK'
+          ],
+          checklist: [
+            'กำหนด primary key, partition (`_sync_year/_sync_month/_sync_day`) และ retention threshold ตาม SLA ของแต่ละตาราง',
+            'เชื่อมต่อ alert เมื่อพบ schema drift (เพิ่ม/หาย/เปลี่ยน type) ก่อนรัน downstream dbt',
+            'ตรวจสอบ IAM role & Lake Formation LF-Tag permissions บน environment จริงก่อนเปิด TBAC'
+          ]
+        },
+        en: {
+          cat: 'Data Lakehouse',
+          title: 'Metadata-Driven Apache Iceberg Lakehouse',
+          subtitle: 'Single-source-of-truth YAML contracts, change-only CDC MERGE, and truncated-batch guard',
+          summary: 'Eliminates hard-coded per-table ETL and prevents catastrophic deletes from partial upstream extracts using declarative YAML contracts and row-retention guards.',
+          whenToUse: 'Building multi-domain Iceberg lakehouses driven by YAML contracts with automated LF-Tag governance.',
+          problem: 'Scaling ingestion across dozens of source tables with custom Glue jobs causes schema drift, inconsistent tagging, and severe risk if a truncated upstream batch triggers a full DELETE sync.',
+          decisions: [
+            'Enforced fail-closed YAML contract validation before deployment so malformed metadata fails fast in CI.',
+            'Generated deterministic Change-Only Iceberg MERGE SQL comparing non-key columns so `_ingested_at` tracks actual changes and reduces unnecessary writes.',
+            'Added a Truncated-Batch Guard that aborts destructive deletes whenever incoming row counts drop below the configured retention floor.',
+            'Mapped `domain`, `layer`, and `sensitivity` metadata straight into Lake Formation LF-Tags (TBAC) via AWS CDK.'
+          ],
+          checklist: [
+            'Set explicit primary keys, partition keys, and per-table retention thresholds.',
+            'Wire schema-drift alerts (added, missing, type-changed) into Slack/Teams before downstream models run.',
+            'Audit IAM execution roles and LF-Tag policies in staging before enabling TBAC in production.'
+          ]
+        }
+      },
+      {
+        num: '02',
+        slug: '02-governed-analytics-and-mcp',
+        tier: 'core',
+        cats: ['core', 'governance'],
+        tests: 8,
+        testFile: 'tests/test_governance.py',
+        cmd: 'make test-02',
+        stack: ['Redshift Serverless', 'dbt', 'Glue DQDL', 'RLS & DDM', 'MCP Server'],
+        keyFiles: [
+          'src/governance/rls_ddm_compiler.py',
+          'src/governance/dqdl_compiler.py',
+          'src/governance/mcp_metrics_server.py',
+          'scripts/generate_governance_sql.py',
+          'scripts/run_mcp_stdio.py'
+        ],
+        snippet: `# Run governance SQL, DQDL & MCP RBAC tests\nmake test-02\n# Generate repeatable Redshift RLS/DDM DDL\nPYTHONPATH=projects/02-governed-analytics-and-mcp/src \\\n  python3 projects/02-governed-analytics-and-mcp/scripts/generate_governance_sql.py`,
+        flow: ['Persona Matrix', 'RLS / DDM SQL Compiler', 'Redshift Serverless', 'Glue DQDL Rules', 'Identity-Aware MCP Server', 'AI / BI Consumer'],
+        th: {
+          cat: 'Governance & AI',
+          title: 'Governed Analytics & Identity-Aware MCP Platform',
+          subtitle: 'คอมไพล์นโยบาย Redshift RLS/DDM, กฎ Glue DQDL, และ MCP server ที่คุมสิทธิ์แบบ fail-closed',
+          summary: 'ทำให้ทีม Analytics และ AI Assistant ดึง metric ที่รับรองแล้วได้อย่างปลอดภัย โดยไม่หลุดข้อมูลส่วนบุคคล (PDPA/GDPR) หรือข้ามสิทธิ์ warehouse',
+          whenToUse: 'เวลาต้องทำ Row-Level Security, Dynamic Data Masking, DQDL ruleset, หรือเปิด MCP Server ให้ AI คุยกับ metric องค์กร',
+          problem: 'การเปิดให้ AI/LLM ดึงข้อมูลตรงจาก Warehouse มักเสี่ยงข้ามสิทธิ์ RBAC ส่วนการเขียนนโยบาย RLS และ masking ด้วยมือก็ผิดพลาดง่ายและ audit ยาก',
+          decisions: [
+            'สร้าง RLS & DDM SQL Compiler จาก persona matrix เพื่อสร้าง `CREATE RLS POLICY` / `CREATE MASKING POLICY` แบบ idempotent และรองรับ consent-flag filtering (PDPA/GDPR)',
+            'คอมไพล์ rule คุณภาพข้อมูล (`IsComplete`, `IsUnique`, `ColumnValues`, `RowCount`) ออกเป็น Glue DQDL ruleset จากสเปกเดียว',
+            'วาง Identity-Aware MCP Server (`search_business_glossary`, `query_certified_metric`) แบบ fail-closed ให้ AI เห็นเฉพาะ metric ที่ตำแหน่งนั้นมีสิทธิ์'
+          ],
+          checklist: [
+            'ทบทวน persona-to-column matrix ร่วมกับทีม Security/Data Governance ก่อน deploy DDL',
+            'บังคับ authentication identity จาก gateway/session จริง ห้ามเชื่อ role ที่ LLM ส่งมาเอง',
+            'ตั้งค่า DQDL alert เมื่อ ruleset fail ก่อน publish metric เข้า semantic layer'
+          ]
+        },
+        en: {
+          cat: 'Governance & AI',
+          title: 'Governed Analytics & Identity-Aware MCP Platform',
+          subtitle: 'Redshift RLS/DDM compiler, Glue DQDL generator, and fail-closed MCP server',
+          summary: 'Enables AI assistants and BI teams to query certified metrics safely without bypassing warehouse access controls or exposing unmasked PII.',
+          whenToUse: 'Implementing repeatable Redshift RLS/DDM, compiling Glue DQDL rules, or exposing certified metrics via MCP.',
+          problem: 'Connecting LLMs directly to warehouses risks privilege bypass, while hand-maintained RLS/masking DDL drifts quickly across roles and fails PDPA/GDPR audits.',
+          decisions: [
+            'Built a declarative RLS & DDM SQL compiler emitting repeatable policies (including consent-flag filtering for PDPA/GDPR).',
+            'Compiled column quality assertions (`IsComplete`, `IsUnique`, `ColumnValues`, `RowCount`) into AWS Glue DQDL rulesets.',
+            'Exposed certified metric and glossary tools through a fail-closed, identity-aware MCP server enforcing persona RBAC.'
+          ],
+          checklist: [
+            'Review persona-to-column mappings with Security & Governance owners.',
+            'Bind caller identity from trusted auth context — never trust role parameters generated by an LLM.',
+            'Gate semantic-layer refreshes on DQDL pass status.'
+          ]
+        }
+      },
+      {
+        num: '03',
+        slug: '03-parquet-encoding-repair-kit',
+        tier: 'core',
+        cats: ['core', 'lakehouse'],
+        tests: 6,
+        testFile: 'tests/test_encoding_repair.py',
+        cmd: 'make test-03',
+        stack: ['Python 3.11+ CLI', 'UTF-16LE / CP874', 'Zero-Dependency', 'SHA-256 Ledger'],
+        keyFiles: [
+          'src/encoding_repair/repair.py',
+          'src/encoding_repair/cli.py',
+          'tests/test_encoding_repair.py'
+        ],
+        snippet: `# Dry-run scan before touching files\nPYTHONPATH=projects/03-parquet-encoding-repair-kit/src \\\n  python3 -m encoding_repair.cli scan sample.csv\n# Run unit tests\nmake test-03`,
+        flow: ['Legacy ODBC Output', 'Dry-Run Scan', 'Round-Trip Validation', 'Lossless Decode', 'SHA-256 Ledger', 'Safe Rollback'],
+        th: {
+          cat: 'Data Quality CLI',
+          title: 'Parquet & Text Encoding Repair Kit',
+          subtitle: 'กู้คืนภาษาไทยเพี้ยน UTF-16LE / CP874 จาก ODBC Legacy แบบ zero-loss พร้อม SHA-256 rollback ledger',
+          summary: 'ซ่อมข้อมูลประวัติภาษาไทยที่พังเป็นภาษาต่างดาวจากไดรเวอร์ฐานข้อมูลเก่าโดยไม่ต้อง re-extract ข้อมูลหลักสิบล้านแถวจาก Production DB',
+          whenToUse: 'เมื่อเจอข้อมูลภาษาไทย/Unicode เพี้ยน (`<low_byte>\\x0e`, mojibake) จาก export/ODBC เก่า และต้องการซ่อมอย่างตรวจสอบย้อนกลับได้',
+          problem: 'ODBC/JDBC driver บางรุ่นส่ง raw UTF-16LE bytes สำหรับอักษรไทย (`U+0E00..U+0E7F`) ออกมา ทำให้ decoder ปลายทางตีความเป็น control characters และการดึงข้อมูลประวัติใหม่จาก DB จริงช้าและเสี่ยงกระทบระบบหลัก',
+          decisions: [
+            'บังคับโหมด dry-run `scan` ก่อนแก้ไขจริง เพื่อรายงานจำนวนค่าที่ได้รับผลกระทบได้อย่างแม่นยำ',
+            'ใช้ deterministic round-trip validation — เขียนทับเฉพาะค่าที่ถอดรหัสกลับมาเป็น Unicode ที่ถูกต้องได้จริง 100%',
+            'บันทึก SHA-256 audit & rollback ledger (`ledger.json`) ทุกไฟล์ที่ถูกแก้เพื่อให้ตรวจสอบย้อนกลับได้'
+          ],
+          checklist: [
+            'สำรองไฟล์ต้นฉบับ (หรือใช้ S3 versioning) และรัน `scan` เก็บ baseline count เสมอ',
+            'ตรวจสอบ sample ค่าที่ซ่อมแล้วก่อนรัน batch ใหญ่ข้ามหลาย partition',
+            'เก็บ `ledger.json` คู่กับ job log เพื่อใช้ audit และ rollback'
+          ]
+        },
+        en: {
+          cat: 'Data Quality CLI',
+          title: 'Parquet & Text Encoding Repair Kit',
+          subtitle: 'Zero-dependency CLI for lossless UTF-16LE / CP874 mojibake repair with SHA-256 ledger',
+          summary: 'Recovers corrupted multilingual (Thai) text produced by legacy ODBC/JDBC drivers without risky full re-extractions from production databases.',
+          whenToUse: 'Fixing UTF-16LE-as-Latin1 or CP874-as-Latin1 mojibake in exported CSV/JSONL/Parquet datasets with full auditability.',
+          problem: 'Legacy database drivers can emit raw UTF-16LE bytes for Thai characters (`U+0E00..U+0E7F`), turning downstream text unreadable while re-extracting tens of millions of rows is slow and risky.',
+          decisions: [
+            'Defaulted to a dry-run `scan` workflow reporting exact affected counts before modifying any data.',
+            'Required deterministic round-trip validation so only values that cleanly decode back to valid Unicode are rewritten.',
+            'Emitted a SHA-256 audit & rollback ledger (`ledger.json`) tracking every modified artifact.'
+          ],
+          checklist: [
+            'Enable backups or S3 object versioning and capture dry-run scan counts first.',
+            'Spot-check repaired samples before launching large multi-partition runs.',
+            'Archive `ledger.json` alongside pipeline execution logs for traceability.'
+          ]
+        }
+      },
+      {
+        num: '04',
+        slug: '04-genai-text-to-sql-forecast-bot',
+        tier: 'core',
+        cats: ['core', 'governance'],
+        tests: 6,
+        testFile: 'tests/test_genai_forecast.py',
+        cmd: 'make test-04',
+        stack: ['Amazon Bedrock', 'SageMaker Pattern', 'SQL Guardrail', 'OLS Forecast', 'TH/EN'],
+        keyFiles: [
+          'src/genai_forecast/bot.py',
+          'tests/test_genai_forecast.py'
+        ],
+        snippet: `# Run SQL guardrail, OLS forecast & bilingual report tests\nmake test-04`,
+        flow: ['User Question (TH/EN)', 'LLM / Text-to-SQL', 'Read-Only SQL Guardrail', 'Linear Forecast (OLS)', 'Executive Summary'],
+        th: {
+          cat: 'GenAI & ML',
+          title: 'GenAI Text-to-SQL Guardrail & Forecast Bot',
+          subtitle: 'ไฟร์วอลล์กัน prompt-injected SQL, พยากรณ์รายได้ด้วย baseline OLS, และสรุปรายงาน 2 ภาษา',
+          summary: 'เปิดให้ผู้บริหารแชทถามยอดและพยากรณ์แนวโน้มได้อย่างปลอดภัย ด้วย guardrails บล็อก DDL/DML/comment/stacked query ก่อนถึงฐานข้อมูล',
+          whenToUse: 'เวลาสร้างผู้ช่วย AI ที่แปลงคำถามเป็น SQL (Text-to-SQL) และต้องการ defense-in-depth ก่อนรันจริงกับ warehouse',
+          problem: 'การเอา output จาก LLM ไปรันบนฐานข้อมูลตรงๆ เสี่ยงทั้ง prompt injection, คำสั่งแก้ไขข้อมูลโดยไม่ตั้งใจ, และคำสั่งซ้อน (stacked queries)',
+          decisions: [
+            'วาง Read-Only SQL Guardrail ตรวจสอบ allowlist (`SELECT`/`WITH`) และบล็อก DDL/DML, SQL comments, `INTO`, `PRAGMA`, และ stacked `;`',
+            'แยก baseline forecaster (OLS linear trend) ออกจาก LLM เพื่อไม่ให้โมเดลเดาตัวเลขเอง (สอดคล้อง payload contract แบบ SageMaker endpoint)',
+            'สร้าง formatter สรุปผลผู้บริหารได้ทั้งภาษาไทยและอังกฤษ'
+          ],
+          checklist: [
+            'ใช้ database user แบบ read-only จริงควบคู่กับ SQL guardrail เสมอ (defense-in-depth)',
+            'ตั้ง query timeout และ row limit ป้องกัน LLM สร้าง query กวาดข้อมูลเกินจำเป็น',
+            'เก็บ log prompt + SQL ที่ผ่าน/ถูกบล็อกเพื่อใช้ทำ red-team test'
+          ]
+        },
+        en: {
+          cat: 'GenAI & ML',
+          title: 'GenAI Text-to-SQL Guardrail & Forecast Bot',
+          subtitle: 'Read-only SQL firewall, OLS baseline forecasting, and bilingual executive summaries',
+          summary: 'Lets stakeholders ask natural-language revenue and forecast questions while blocking prompt-injected DDL/DML attacks before execution.',
+          whenToUse: 'Adding defense-in-depth guardrails to LLM Text-to-SQL pipelines and decoupling numeric forecasting from generation.',
+          problem: 'Executing raw LLM-generated SQL exposes warehouses to prompt injection, accidental writes, comment smuggling, and stacked queries.',
+          decisions: [
+            'Implemented a strict Read-Only SQL Guardrail blocking DDL/DML, comments, `INTO`/`PRAGMA`, and stacked statements.',
+            'Decoupled revenue projections into a deterministic OLS baseline forecaster (matching a SageMaker inference contract) so the LLM never hallucinates math.',
+            'Built a bilingual (TH/EN) executive summary formatter for chat delivery.'
+          ],
+          checklist: [
+            'Pair application-level SQL validation with truly read-only database credentials.',
+            'Enforce statement timeouts and row limits on analytical queries.',
+            'Log blocked/allowed queries for ongoing prompt-injection regression testing.'
+          ]
+        }
+      },
+      {
+        num: '05',
+        slug: '05-chatops-bi-quicksight-bot',
+        tier: 'support',
+        cats: ['ops'],
+        tests: 3,
+        testFile: 'tests/test_chatops_bi.py',
+        cmd: 'make test-05',
+        stack: ['QuickSight / Athena', 'LINE Flex', 'Slack Block Kit', 'Python'],
+        keyFiles: ['src/chatops_bi/kpi_bot.py', 'tests/test_chatops_bi.py'],
+        snippet: `make test-05`,
+        flow: ['Chat Command', 'Intent Parser', 'KPI Aggregator', 'Flex / Block Card'],
+        th: {
+          cat: 'Conversational BI',
+          title: 'ChatOps BI Bot (QuickSight / Athena)',
+          subtitle: 'แปลงคำสั่งแชทเป็น KPI drill-down และสร้างการ์ด LINE Flex / Slack',
+          summary: 'ดึงยอดขายและ % target attainment รายภูมิภาคส่งเข้าห้องแชทสำหรับทีมขายและผู้บริหารบนมือถือ',
+          whenToUse: 'ต้องการส่ง KPI summary แบบ on-demand ผ่าน LINE, Slack หรือ Teams โดยแยก presentation ออกจาก data adapter',
+          problem: 'ทีมภาคสนามและผู้บริหารไม่สะดวกเปิด laptop ล็อกอินเข้า BI dashboard เพื่อเช็กยอดขายรายวันหรือรายภาค',
+          decisions: [
+            'แยก intent/region parser ให้กลายเป็น typed query object ก่อนเรียกข้อมูล',
+            'สร้าง card renderer แบบ channel-agnostic เพื่อส่งออกได้ทั้ง LINE Flex และ Slack Block Kit'
+          ],
+          checklist: ['ผูก webhook signature verification ของ LINE/Slack ก่อนรับคำสั่ง', 'เพิ่ม caching/TTL เพื่อลดต้นทุน Athena scan ซ้ำๆ']
+        },
+        en: {
+          cat: 'Conversational BI',
+          title: 'ChatOps BI Bot (QuickSight / Athena)',
+          subtitle: 'Typed command parser, regional KPI aggregator, and LINE/Slack card renderer',
+          summary: 'Brings on-demand regional sales KPIs and target attainment directly into messaging apps.',
+          whenToUse: 'Delivering lightweight KPI summaries in LINE, Slack, or Teams with decoupled channel renderers.',
+          problem: 'Field teams and executives often need quick KPI checks on mobile without logging into full BI dashboards.',
+          decisions: [
+            'Parsed free-text commands into typed KPI query requests before querying backends.',
+            'Kept card rendering channel-agnostic for LINE Flex JSON and Slack Block Kit reuse.'
+          ],
+          checklist: ['Verify platform webhook signatures before dispatching queries.', 'Cache hot KPI rollups to control Athena query costs.']
+        }
+      },
+      {
+        num: '06',
+        slug: '06-aws-finops-cost-reporter',
+        tier: 'support',
+        cats: ['ops'],
+        tests: 3,
+        testFile: 'tests/test_finops.py',
+        cmd: 'make test-06',
+        stack: ['AWS FinOps', 'Cost-Center Tags', 'Anomaly Detection', 'Markdown Report'],
+        keyFiles: ['src/finops_reporter/reporter.py', 'tests/test_finops.py'],
+        snippet: `make test-06`,
+        flow: ['Billing Line Items', 'Tag Rollup', 'Unallocated Flag', 'MoM Spike Alert', 'Executive Report'],
+        th: {
+          cat: 'Cloud FinOps',
+          title: 'AWS FinOps Cost Reporter & Spike Detector',
+          subtitle: 'สรุปค่าคลาวด์แยกตาม cost center จับ untagged spend และแจ้งเตือน MoM spike',
+          summary: 'ป้องกันบิล AWS บานปลายด้วยการจัดกลุ่มค่าใช้จ่าย แยกยอดที่ไม่มี Tag (`unallocated`) และแจ้งเตือนทันทีที่พุ่งเกิน threshold',
+          whenToUse: 'ต้องการสรุปค่า AWS รายเดือนแบบอัตโนมัติและจับความผิดปกติของทีมต่างๆ เพื่อทำ FinOps review',
+          problem: 'ค่าใช้จ่ายคลาวด์ที่ไม่มี tag หรือ spike จาก job ที่ลืมปิดมักถูกพบตอนสิ้นเดือนหลังจากงบทะลุไปแล้ว',
+          decisions: [
+            'แยก untagged spend เข้าหมวด `unallocated` ชัดเจนเพื่อสร้างวินัยการติด tag',
+            'คำนวณ period-over-period % spike แบบ configurable เพื่อสร้างรายงาน Markdown/JSON พร้อมแชร์ทันที'
+          ],
+          checklist: ['เชื่อมข้อมูลจริงจาก Cost Explorer หรือ CUR (Athena)', 'ส่ง alert เข้าช่องทีมเจ้าของ cost center โดยอัตโนมัติ']
+        },
+        en: {
+          cat: 'Cloud FinOps',
+          title: 'AWS FinOps Cost Reporter & Spike Detector',
+          subtitle: 'Cost-center rollup, untagged spend flagging, and MoM anomaly alerts',
+          summary: 'Prevents cloud bill shock by isolating untagged spend and flagging period-over-period spikes early.',
+          whenToUse: 'Automating recurring FinOps reviews and surfacing cost-center anomalies before month-end.',
+          problem: 'Untagged resources and runaway workloads typically go unnoticed until monthly billing closes.',
+          decisions: [
+            'Routed untagged line items into an explicit `unallocated` bucket to drive tagging hygiene.',
+            'Flagged configurable MoM percentage jumps and emitted ready-to-share Markdown/JSON summaries.'
+          ],
+          checklist: ['Connect to real AWS Cost Explorer API or CUR on Athena.', 'Route spike notifications directly to the owning team channel.']
+        }
+      },
+      {
+        num: '07',
+        slug: '07-self-service-dbt-dataset-factory',
+        tier: 'support',
+        cats: ['ops'],
+        tests: 4,
+        testFile: 'tests/test_dataset_factory.py',
+        cmd: 'make test-07',
+        stack: ['dbt', 'DuckDB CI', 'GitHub Actions', 'Scaffolder CLI'],
+        keyFiles: [
+          'src/dataset_factory/scaffolder.py',
+          'scripts/create_dataset.py',
+          'github_templates/dbt-pr-check.yml',
+          'github_templates/dbt-deploy.yml'
+        ],
+        snippet: `make test-07`,
+        flow: ['Dataset Spec', 'Prefix Guard', 'SQL + schema.yml', 'DuckDB PR CI', 'Manual Prod Deploy'],
+        th: {
+          cat: 'DataOps & CI/CD',
+          title: 'Self-Service dbt Dataset Factory',
+          subtitle: 'Scaffold ไฟล์ dbt `.sql` + `schema.yml` อัตโนมัติ พร้อม PR CI บน DuckDB',
+          summary: 'ช่วยให้ทีม Analyst สร้าง dataset ใหม่ได้เร็วขึ้นภายใต้มาตรฐานเดียวกัน (`stg_`, `int_`, `mart_`) และทดสอบก่อน deploy จริง',
+          whenToUse: 'ต้องการเปิด self-service ให้ทีม analytics สร้างโมเดล dbt โดยไม่เสียมาตรฐาน naming และ data tests',
+          problem: 'การให้ทีมสร้างไฟล์ dbt เองมักเกิดชื่อไม่ตรงมาตรฐาน ลืมใส่ test `unique`/`not_null` และต้องรอ review คอขวดที่ทีม Data Engineering',
+          decisions: [
+            'บังคับ naming prefix ตาม layer (`stg_`/`int_`/`mart_`) และตรวจสอบ unsafe SQL ก่อน generate',
+            'แยก PR verification (DuckDB seed+run+test เร็วและฟรี) ออกจาก manual-dispatch production deploy'
+          ],
+          checklist: ['ปรับ GitHub Actions template ให้ตรงกับ warehouse profile และ secret manager ของทีม', 'บังคับ branch protection ให้ PR check ผ่านก่อน merge']
+        },
+        en: {
+          cat: 'DataOps & CI/CD',
+          title: 'Self-Service dbt Dataset Factory',
+          subtitle: 'Declarative dbt model + schema.yml scaffolder with PR-first DuckDB CI',
+          summary: 'Accelerates self-service analytics delivery while enforcing layer naming prefixes and primary-key tests.',
+          whenToUse: 'Standardizing how analysts request and scaffold new dbt models with automated PR validation.',
+          problem: 'Manual model creation leads to inconsistent naming, missing tests, and review bottlenecks.',
+          decisions: [
+            'Enforced `stg_`, `int_`, and `mart_` prefixes and blocked unsafe SQL during scaffolding.',
+            'Decoupled fast local DuckDB PR checks from manual-dispatch production deployments.'
+          ],
+          checklist: ['Adapt workflow templates to your target warehouse and secrets.', 'Require green PR checks via GitHub branch protection.']
+        }
+      },
+      {
+        num: '08',
+        slug: '08-resilient-api-gateway-otp-router',
+        tier: 'support',
+        cats: ['api'],
+        tests: 4,
+        testFile: 'tests/test_api_gateway.py',
+        cmd: 'make test-08',
+        stack: ['API Gateway Pattern', 'OAuth2 Scope', 'HTTP 422', 'Carrier Fallback'],
+        keyFiles: ['src/api_gateway/otp_router.py', 'tests/test_api_gateway.py'],
+        snippet: `make test-08`,
+        flow: ['Request', 'OAuth2 Guard (403)', 'E.164 Check (422)', 'Sender ID Route', 'Fallback Retry'],
+        th: {
+          cat: 'Backend & API',
+          title: 'Resilient API Gateway & OTP Router',
+          subtitle: 'ส่ง SMS/OTP ข้ามประเทศ พร้อม OAuth2 guard, validation 422 และ auto-fallback',
+          summary: 'แก้ปัญหา OTP ส่งไม่ถึงลูกค้าต่างประเทศเพราะค่ายมือถือปฏิเสธ Sender ID ด้วยการตรวจสิทธิ์ เบอร์โทร และ retry อัตโนมัติ',
+          whenToUse: 'สร้าง notification/OTP gateway ที่รองรับหลายประเทศและต้องไม่พังเงียบเมื่อ provider ปฏิเสธ sender ID',
+          problem: 'หลายประเทศมีข้อจำกัด alphanumeric sender ID ต่างกัน และ payload ที่ขาด field มักทำให้ handler พังเป็น 500 แทนที่จะคืน 422 ชัดเจน',
+          decisions: [
+            'resolve sender ID ตาม country code (`+66`, `+65`, `+1`) และ auto-retry แบบไม่มี custom sender หากถูก carrier ปฏิเสธ',
+            'แยก HTTP 403 (scope guard) และ HTTP 422 (strict E.164 validation) ชัดเจน'
+          ],
+          checklist: ['ตั้ง rate limit / throttling ต่อเบอร์และต่อ client ID กัน SMS bombing', 'เก็บ delivery metric แยกตาม country code เพื่อเฝ้า carrier rejection rate']
+        },
+        en: {
+          cat: 'Backend & API',
+          title: 'Resilient API Gateway & OTP Router',
+          subtitle: 'Country-aware sender IDs, OAuth2 scope guard, HTTP 422 validation, and auto-fallback',
+          summary: 'Prevents cross-border OTP delivery failures with strict input validation and rejected-sender fallback retries.',
+          whenToUse: 'Building multi-country SMS/OTP gateways that must stay resilient against carrier sender restrictions.',
+          problem: 'Alphanumeric sender rules vary by country, and missing payload fields often throw unhandled 500s instead of clean 422 errors.',
+          decisions: [
+            'Resolved sender IDs by destination prefix (`+66`, `+65`, `+1`) with automatic fallback retry on rejection.',
+            'Enforced explicit OAuth2 scope checks (403) and E.164 validation (422) before upstream calls.'
+          ],
+          checklist: ['Add per-number and per-client rate limits to mitigate SMS pumping.', 'Track rejection and fallback rates by country code.']
+        }
+      },
+      {
+        num: '09',
+        slug: '09-data-portal-cms-fullstack',
+        tier: 'support',
+        cats: ['api'],
+        tests: 4,
+        testFile: 'tests/test_data_portal.py',
+        cmd: 'make test-09',
+        stack: ['RBAC', 'State Machine', 'Paginated Search', 'Audit Trail'],
+        keyFiles: ['src/data_portal/cms_service.py', 'tests/test_data_portal.py'],
+        snippet: `make test-09`,
+        flow: ['Editor: Draft', 'Review Gate', 'Admin: Publish', 'Viewer Catalog', 'Immutable Audit'],
+        th: {
+          cat: 'Fullstack & Portal',
+          title: 'Data Portal & CMS API',
+          subtitle: 'RBAC (`viewer`/`editor`/`admin`), workflow draft→published, search และ audit log',
+          summary: 'ป้องกันข้อมูลหรือบทความที่ยังไม่ผ่านการตรวจหลุดไปให้คนทั่วไปเห็น พร้อมบันทึกประวัติการเปลี่ยนสถานะทุกครั้ง',
+          whenToUse: 'สร้าง internal data catalog, documentation portal หรือ CMS ที่มีขั้นตอนอนุมัติก่อนเผยแพร่',
+          problem: 'ถ้าไม่มี state machine และ RBAC ที่ชัดเจน editor อาจเผลอ publish เอกสารที่ยังไม่พร้อม หรือหาประวัติย้อนหลังไม่ได้ว่าใครเปลี่ยนอะไร',
+          decisions: [
+            'บังคับ lifecycle transition `draft -> published -> archived` ผ่าน RBAC guard',
+            'ซ่อน draft จาก viewer อัตโนมัติ รองรับ paginated search และบันทึก immutable audit log ทุกการเปลี่ยนสถานะ'
+          ],
+          checklist: ['ต่อ database transaction สำหรับอัปเดตสถานะคู่กับ audit record ให้เป็น atomic', 'ผูก identity provider (SSO/OIDC) จริงแทน mock role']
+        },
+        en: {
+          cat: 'Fullstack & Portal',
+          title: 'Data Portal & CMS API',
+          subtitle: 'RBAC guards, draft→published state machine, paginated search, and audit trail',
+          summary: 'Stops unverified drafts from leaking to viewers while recording every state transition in an immutable audit log.',
+          whenToUse: 'Building internal data portals, catalogs, or CMS backends requiring approval workflows.',
+          problem: 'Without strict RBAC and lifecycle guards, editors can accidentally expose drafts with no traceable history.',
+          decisions: [
+            'Enforced `draft -> published -> archived` transitions behind `viewer`/`editor`/`admin` RBAC guards.',
+            'Automatically hid drafts from viewers and added deterministic pagination plus audit logging.'
+          ],
+          checklist: ['Wrap state mutations and audit inserts in a single DB transaction.', 'Bind caller roles from SSO/OIDC tokens in production.']
+        }
+      }
+    ];
 
     function escapeHtml(str) {
       return String(str)
@@ -325,787 +1359,256 @@
         .replace(/'/g, '&#39;');
     }
 
-    function sanitizeReplyHtml(str) {
-      const normalized = String(str).replace(/&nbsp;/gi, ' ');
-      const blocks = [];
-      let text = normalized.replace(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g, (_, langTag, code) => {
-        const idx = blocks.length;
-        const cleanLang = (langTag || '').trim().toLowerCase();
-        if (cleanLang === 'mermaid') {
-          blocks.push(`<div class="mermaid-box"><div class="mermaid">${escapeHtml(code.trim())}</div></div>`);
-        } else {
-          const label = escapeHtml(cleanLang || 'code');
-          blocks.push(`<div class="code-wrap"><div class="code-head"><span>${label}</span></div><pre class="code-block">${escapeHtml(code.trim())}</pre></div>`);
-        }
-        return `@@BLOCK_${idx}@@`;
-      });
-      const SAFE_TAG_RE = /&lt;(\/?)(b|strong|i|em|u|code|pre|p|ul|ol|li|h3|h4|table|thead|tbody|tr|th|td|blockquote)&gt;/gi;
-      text = escapeHtml(text)
-        .replace(SAFE_TAG_RE, '<$1$2>')
-        .replace(/&lt;(br|hr)\s*\/?&gt;/gi, '<$1>')
-        .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>')
-        .replace(/`([^`\n]+)`/g, '<code>$1</code>')
-        .replace(/\n/g, '<br>');
-      blocks.forEach((html, idx) => { text = text.replace(`@@BLOCK_${idx}@@`, html); });
-      return text;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
     }
 
-    function renderMermaidDiagrams() {
-      if (typeof mermaid === 'undefined') return;
-      try {
-        if (!window.__mermaidReady) {
-          mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'strict' });
-          window.__mermaidReady = true;
-        }
-        const nodes = chatEl.querySelectorAll('.mermaid:not([data-processed])');
-        if (nodes.length > 0) mermaid.run({ nodes });
-      } catch {}
-    }
-
-    function setBusy(busy) {
-      isBusy = busy;
-      const btn = document.getElementById('send-btn');
-      if (btn) btn.disabled = busy;
-    }
-
-    const KNOWLEDGE_BASE = `
-You are an AWS Data & AI Solutions Architect assistant for the open-source repo "github.com/suphachai-sriwised/aws-data-platform-blueprints" (9 clean-room blueprints using synthetic acme_retail data, 46/46 passing unit tests).
-Reply naturally in the user's language (Thai if Thai/TH; English if EN). Be clear, practical, and explain the business WHY + technical HOW.
-
-Blueprints & Interactive Sandbox Tools (you can trigger ONE interactive mini-app card per reply):
-1. [tool: "iceberg"] 01 · Iceberg Lakehouse (AWS CDK, Glue 4.0 PySpark, Lake Formation TBAC): BatchHealthCheck Truncated-Batch Guard blocks DELETE when incoming rows drop below 80%, plus Change-Only Iceberg MERGE (IS DISTINCT FROM) & schema-drift alerting.
-2. [tool: "mcp"] 02 · Governed Analytics & MCP Server (Redshift Serverless, dbt, Lake Formation RLS/DDM, Glue DQDL, JSON-RPC 2.0 MCP stdio): Persona RBAC (Executive / Finance / Marketing) with fail-closed 403 & Dynamic Data Masking.
-3. [tool: "thai"] 03 · Parquet Encoding Repair Kit (Python CLI): Lossless UTF-16LE/CP874 Thai mojibake recovery + CSV formula neutralization + SHA-256 rollback ledger.
-4. [tool: "forecast"] 04 · GenAI SQL & Forecast Bot (Bedrock + SageMaker): Read-Only SQL Guardrail blocking DDL/DML/comments/INTO/PRAGMA + OLS linear revenue forecasting.
-5. [tool: "line"] 05 · ChatOps BI Bot (QuickSight / Athena -> LINE Flex): Regional KPI aggregation & live attainment tracking in chat.
-6. [tool: "finops"] 06 · AWS FinOps Cost Reporter: Cost-center spend rollup, untagged "unallocated" isolation, and MoM >= 20% spike anomaly alerts.
-7. [tool: "dbt"] 07 · Self-Service dbt Dataset Factory: Scaffolds dbt .sql + schema.yml (not_null/unique), enforces stg_/int_/mart_ prefixes, verifies on DuckDB in PR CI.
-8. [tool: "otp"] 08 · Resilient API Gateway & OTP Router: OAuth2 scope guard (403), strict E.164 validation (422), country sender IDs (+66/+65/+1) with carrier-rejection fallback retry.
-9. [tool: "portal"] 09 · Data Portal & CMS API: RBAC (viewer/editor/admin), draft-only creation, admin-only publish workflow, and immutable audit log.
-
-Rules:
-- Return STRICT JSON ONLY: {"reply":"<helpful answer; supports Markdown **bold**, inline backticks, fenced code blocks, Mermaid diagrams (fenced mermaid block), and safe HTML tags — never use &nbsp;>","tool":"<one of iceberg|mcp|thai|forecast|line|finops|dbt|otp|portal|none>"}
-- Trigger the matching interactive tool whenever the user asks to try/demo/understand one of the 9 use cases so they can actually interact with it! For greetings or pure follow-up Q&A, set "tool":"none".`.trim();
-
-    async function getFreeFlashModels(signal) {
-      if (discoveredFreeModels.length > 0) return discoveredFreeModels;
-      try {
-        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
-          method: 'GET', headers: { 'x-goog-api-key': geminiKey }, signal
-        });
-        if (!res.ok) return FALLBACK_FREE_MODELS;
-        const json = await res.json();
-        const names = (json.models || [])
-          .filter(m =>
-            Array.isArray(m.supportedGenerationMethods) &&
-            m.supportedGenerationMethods.includes('generateContent') &&
-            typeof m.name === 'string' && /gemini.*flash/i.test(m.name) &&
-            !/embedding|imagen|veo|tts|audio|robotics|computer-use|thinking-exp/i.test(m.name)
-          )
-          .map(m => m.name.replace(/^models\//, ''));
-        if (!names.length) return FALLBACK_FREE_MODELS;
-        names.sort((a, b) => {
-          const score = (n) => (n.includes('flash-lite') ? 0 : n.includes('preview') ? 2 : 1);
-          return score(a) - score(b);
-        });
-        discoveredFreeModels = names.slice(0, 5);
-        return discoveredFreeModels;
-      } catch { return FALLBACK_FREE_MODELS; }
-    }
-
-    function openAiModal() {
-      const th = lang === 'th';
-      document.getElementById('m-desc').textContent = th
-        ? 'ใส่ Gemini API Key ฟรีเพื่อเปิดโหมด AI Agent (ล็อกโมเดล Free-Tier Flash-Lite อัตโนมัติ) ถามคำถามเรื่องโค้ด/สถาปัตยกรรม หรือสั่งวาด Flowchart ได้เลย!'
-        : 'Paste a free Gemini API Key to enable the AI Agent (auto-locked to Free-Tier Flash-Lite) for code Q&A and live Mermaid diagrams.';
-      document.getElementById('m-note').textContent = th
-        ? '🔒 Key เก็บไว้แค่ใน sessionStorage ของแท็บนี้ และส่งผ่าน header x-goog-api-key'
-        : '🔒 Stored only in tab sessionStorage and sent via x-goog-api-key header.';
-      document.getElementById('m-off').textContent = th ? 'ปิดโหมด AI' : 'Disable AI';
-      document.getElementById('m-cancel').textContent = th ? 'ยกเลิก' : 'Cancel';
-      document.getElementById('m-save').textContent = th ? 'บันทึก & เปิด AI' : 'Save & Enable';
-      document.getElementById('api-key-input').value = geminiKey;
-      document.getElementById('ai-modal').classList.add('open');
-    }
-    function closeAiModal() { document.getElementById('ai-modal').classList.remove('open'); }
-    function saveApiKey() {
-      geminiKey = document.getElementById('api-key-input').value.trim().slice(0, 256);
-      discoveredFreeModels = [];
-      if (geminiKey) sessionStorage.setItem('bp_gemini_key', geminiKey);
-      else sessionStorage.removeItem('bp_gemini_key');
-      closeAiModal(); renderChrome();
-    }
-    function clearApiKey() {
-      geminiKey = ''; discoveredFreeModels = [];
-      sessionStorage.removeItem('bp_gemini_key');
-      document.getElementById('api-key-input').value = '';
-      closeAiModal(); renderChrome();
-    }
-
-    function pushChatHistory(entry) {
-      chatHistory.push(entry);
-      if (chatHistory.length > MAX_CHAT_HISTORY) chatHistory = chatHistory.slice(-MAX_CHAT_HISTORY);
-    }
-    function trimChatNodes() {
-      while (chatEl.children.length > MAX_CHAT_NODES) chatEl.removeChild(chatEl.firstChild);
-    }
-
-    function addLoadingMsg() {
-      const th = lang === 'th';
-      const wrap = document.createElement('div');
-      wrap.className = 'msg bot';
-      wrap.innerHTML = `<div class="bubble"><span class="typing"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:6px; font-size:12px; color:var(--muted);">${th ? 'กำลังคิด...' : 'Thinking...'}</span></span></div>`;
-      chatEl.appendChild(wrap); trimChatNodes(); chatEl.scrollTop = chatEl.scrollHeight;
-      return wrap;
-    }
-
-    async function callCheapAiAgent(userText) {
-      const th = lang === 'th';
-      const mySession = sessionId;
-      setBusy(true);
-      const loader = addLoadingMsg();
-      const contents = [...chatHistory.slice(-10), { role: 'user', parts: [{ text: userText }] }];
-      activeController = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timer = activeController ? setTimeout(() => activeController.abort(), 20000) : null;
-      try {
-        let data = null, usedModel = '', lastErr = '';
-        const modelsToTry = await getFreeFlashModels(activeController ? activeController.signal : undefined);
-        const attempts = [];
-        for (const model of modelsToTry) {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
-            signal: activeController ? activeController.signal : undefined,
-            body: JSON.stringify({
-              systemInstruction: { parts: [{ text: KNOWLEDGE_BASE }] },
-              contents,
-              generationConfig: { temperature: 0.3, responseMimeType: 'application/json' }
-            })
-          });
-          if (res.ok) { data = await res.json(); usedModel = model; break; }
-          attempts.push(`${model}:${res.status}`);
-          lastErr = attempts.join(', ');
-          if (res.status === 400 || res.status === 401 || res.status === 403) break;
-        }
-        if (timer) clearTimeout(timer);
-        if (mySession !== sessionId) return;
-        loader.remove();
-        if (!data) throw new Error(lastErr || 'No available model');
-
-        const usage = data.usageMetadata || {};
-        const inTok = usage.promptTokenCount || 0;
-        const outTok = usage.candidatesTokenCount || 0;
-        const totTok = usage.totalTokenCount || (inTok + outTok);
-        sessionTokens += totTok;
-        renderChrome();
-
-        const rawText = (data.candidates?.[0]?.content?.parts?.[0]?.text || '{}').trim();
-        const cleanedJson = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
-        let parsed = {};
-        try { parsed = JSON.parse(cleanedJson); } catch { parsed = { reply: cleanedJson, tool: 'none' }; }
-
-        pushChatHistory({ role: 'user', parts: [{ text: userText }] });
-        pushChatHistory({ role: 'model', parts: [{ text: cleanedJson }] });
-
-        const tokHtml = `<div class="tok-meta"><span>✨ ${escapeHtml(usedModel)}</span><span>🪙 ${inTok.toLocaleString()} in · ${outTok.toLocaleString()} out (${totTok.toLocaleString()} tok)</span></div>`;
-        if (parsed.reply) addMsg('bot', `${sanitizeReplyHtml(parsed.reply)}${tokHtml}`);
-        if (parsed.tool && VALID_TOOLS.has(parsed.tool)) spawnUseCaseWidget(parsed.tool);
-      } catch (err) {
-        if (timer) clearTimeout(timer);
-        if (mySession !== sessionId) return;
-        loader.remove();
-        addMsg('bot', `<span class="pill-tag pill-warn">⚠️ ${err && err.name === 'AbortError' ? (th ? 'หมดเวลาเชื่อมต่อ AI' : 'AI timeout') : `AI Fallback (${escapeHtml(err.message || err)})`}</span>`);
-        replyTo(userText);
-      } finally {
-        if (mySession === sessionId) { activeController = null; setBusy(false); }
-      }
-    }
-
-    const UI = {
-      th: {
-        title: 'AWS Data & AI Lab Bot',
-        status: '● ฟรี $0 · 9 ห้องทดลองโต้ตอบได้จริง',
-        clear: 'ล้างแชท',
-        placeholder: 'ลองพิมพ์ถาม หรือแตะปุ่ม Use Case ด้านล่างเพื่อเปิดห้องทดลอง...',
-        send: 'ส่ง',
-        welcome: `สวัสดีครับ! 👋 นี่คือ <b>ห้องทดลองจำลอง Use Case จริง</b> ทั้ง <b>9 โปรเจกต์สาย AWS Data & AI</b><br>แต่ละ Use Case ไม่ใช่แค่ข้อความนิ่งๆ — <b>แตะปุ่มด้านล่างแล้วลองเลื่อนสไลเดอร์ พิมพ์ภาษาไทย สลับสิทธิ์ หรือทดลองแฮกได้จริงทันที</b> เพื่อดูว่าระบบช่วยแก้ปัญหาหน้างานยังไงครับ 👇`,
-        chips: [
-          { cmd: 'iceberg', label: '🛡️ 01 Iceberg กันข้อมูลหาย' },
-          { cmd: 'mcp', label: '🔐 02 MCP คุมสิทธิ์ AI' },
-          { cmd: 'thai', label: '🔤 03 ซ่อมภาษาไทยสดๆ' },
-          { cmd: 'forecast', label: '🤖 04 กัน SQL Injection & พยากรณ์' },
-          { cmd: 'line', label: '💬 05 LINE ยอดขายสดๆ' },
-          { cmd: 'finops', label: '💸 06 จับงบ AWS พุ่ง' },
-          { cmd: 'dbt', label: '⚙️ 07 สร้าง dbt ตรวจกฎสดๆ' },
-          { cmd: 'otp', label: '📱 08 ส่ง OTP ข้ามประเทศ' },
-          { cmd: 'portal', label: '🗂️ 09 พอร์ทัลสร้าง/Publish' }
-        ],
-        fallback: `ลองแตะปุ่มลัดด้านล่างเพื่อเปิด <b>ห้องทดลอง Interactive</b> ของแต่ละ Use Case ได้เลยครับ (หรือกด <b>✨ AI</b> มุมขวาบนเพื่อคุยถามเรื่องโค้ด/วาด Flowchart ได้อิสระ!)`
-      },
-      en: {
-        title: 'AWS Data & AI Lab Bot',
-        status: '● $0 Free · 9 Live Interactive Labs',
-        clear: 'Clear',
-        placeholder: 'Ask a question or tap a Use Case chip below to launch a live lab...',
-        send: 'Send',
-        welcome: `Hi! 👋 Welcome to the <b>Interactive Use Case Lab</b> covering all <b>9 AWS Data & AI Blueprints</b>.<br>Tap any chip below to launch a <b>hands-on mini-sandbox right inside chat</b> — drag sliders, test SQL injection, switch RBAC roles, or repair live Thai text to see <i>why</i> each system exists! 👇`,
-        chips: [
-          { cmd: 'iceberg', label: '🛡️ 01 Iceberg Guard Lab' },
-          { cmd: 'mcp', label: '🔐 02 MCP RBAC Lab' },
-          { cmd: 'thai', label: '🔤 03 Live Encoding Repair' },
-          { cmd: 'forecast', label: '🤖 04 SQL Guard & Forecast' },
-          { cmd: 'line', label: '💬 05 Live LINE Sales BI' },
-          { cmd: 'finops', label: '💸 06 Live FinOps Monitor' },
-          { cmd: 'dbt', label: '⚙️ 07 Live dbt Scaffolder' },
-          { cmd: 'otp', label: '📱 08 Live OTP Router' },
-          { cmd: 'portal', label: '🗂️ 09 Live Data Portal' }
-        ],
-        fallback: `Tap any quick chip below to launch an <b>Interactive Lab</b> for that Use Case (or tap <b>✨ AI</b> above for free-form code Q&A and Mermaid diagrams!).`
-      }
-    };
-
-    const chatEl = document.getElementById('chat');
-
-    function addMsg(sender, html) {
-      const wrap = document.createElement('div');
-      wrap.className = `msg ${sender}`;
-      wrap.innerHTML = `<div class="bubble">${html}</div>`;
-      chatEl.appendChild(wrap);
-      trimChatNodes();
-      renderMermaidDiagrams();
-      chatEl.scrollTop = chatEl.scrollHeight;
-      return wrap;
-    }
-
-    function addTextMsg(sender, text) {
-      const wrap = document.createElement('div');
-      wrap.className = `msg ${sender}`;
-      const b = document.createElement('div');
-      b.className = 'bubble';
-      b.textContent = String(text);
-      wrap.appendChild(b);
-      chatEl.appendChild(wrap);
-      trimChatNodes();
-      chatEl.scrollTop = chatEl.scrollHeight;
-      return wrap;
-    }
-
-    // ==================== 9 LIVE INTERACTIVE MINI-APP WIDGETS ====================
-    function spawnUseCaseWidget(key) {
-      lastTopic = key;
-      const id = `w${++widgetSeq}`;
-      const th = lang === 'th';
-
-      // 01: Interactive Iceberg Truncated-Batch Guard Slider
-      if (key === 'iceberg') {
-        addMsg('bot', `
-          <span class="pill-tag pill-info">🛡️ 01 · Metadata-Driven Iceberg Lakehouse</span>
-          <div class="uc-why"><b>${th ? 'ทำไปเพื่ออะไร:' : 'Why it exists:'}</b> ${th
-            ? 'ป้องกันเหตุข้อมูลลูกค้าหายยกตารางเวลาไฟล์ต้นทางมาไม่ครบ (เช่น ระบบต้นทางล่มส่งมาแค่ 10%) ก่อนรัน <code>MERGE + DELETE</code>'
-            : 'Prevents wiping out production tables when an upstream extract arrives truncated before running Iceberg <code>MERGE + DELETE</code>.'}</div>
-          <div class="uc-box">
-            <span class="uc-label">${th ? '🎮 ลองเลื่อนปรับจำนวนแถวที่เข้ามาวันนี้ (ฐานข้อมูลเดิมมี 100,000 แถว · เกณฑ์ปลอดภัย ≥ 80%):' : '🎮 Drag incoming row count (Existing table: 100,000 rows · Safety floor: ≥ 80%):'}</span>
-            <input id="${id}-rng" class="uc-range" type="range" min="5000" max="110000" step="1000" value="96000" oninput="updIceberg('${id}')" />
-            <div class="uc-row">
-              <button class="act-btn act-ok" onclick="document.getElementById('${id}-rng').value=96000; updIceberg('${id}')">${th ? 'วันปกติ (96k)' : 'Normal (96k)'}</button>
-              <button class="act-btn act-bad" onclick="document.getElementById('${id}-rng').value=15000; updIceberg('${id}')">${th ? 'ต้นทางล่ม (15k)' : 'Outage (15k)'}</button>
-            </div>
-            <div id="${id}-out"></div>
-          </div>`);
-        updIceberg(id);
-        return;
-      }
-
-      // 02: Interactive Persona RBAC + Dynamic Data Masking Warehouse Table
-      if (key === 'mcp') {
-        addMsg('bot', `
-          <span class="pill-tag pill-info">🔐 02 · Governed Analytics &amp; MCP RBAC</span>
-          <div class="uc-why"><b>${th ? 'ทำไปเพื่ออะไร:' : 'Why it exists:'}</b> ${th
-            ? 'ให้ AI / Dashboard ดึงข้อมูลองค์กรได้อย่างปลอดภัย — บังคับสิทธิ์ตามตำแหน่ง (RBAC) และเบลอข้อมูลส่วนบุคคล (Dynamic Masking) อัตโนมัติ'
-            : 'Lets AI assistants and BI query enterprise data safely with fail-closed Persona RBAC and Dynamic Data Masking (DDM).'}</div>
-          <div class="uc-box">
-            <span class="uc-label">${th ? '🎮 กดสลับบัตรพนักงาน เพื่อดูว่าแต่ละตำแหน่งเห็นข้อมูลใน Warehouse ต่างกันยังไง:' : '🎮 Switch employee persona to see live RBAC & Dynamic Data Masking:'}</span>
-            <div class="uc-row" id="${id}-btns">
-              <button class="act-btn selected" onclick="updMcp('${id}','finance',this)">💼 ${th ? 'ฝ่ายการเงิน' : 'Finance'}</button>
-              <button class="act-btn" onclick="updMcp('${id}','marketing',this)">📣 ${th ? 'ฝ่ายการตลาด' : 'Marketing'}</button>
-              <button class="act-btn" onclick="updMcp('${id}','exec',this)">👑 ${th ? 'ผู้บริหาร' : 'Executive'}</button>
-            </div>
-            <div id="${id}-out"></div>
-          </div>`);
-        updMcp(id, 'finance');
-        return;
-      }
-
-      // 03: Live Thai UTF-16LE Corruption & Lossless Repair Playground
-      if (key === 'thai') {
-        addMsg('bot', `
-          <span class="pill-tag pill-info">🔤 03 · Parquet Encoding Repair Kit</span>
-          <div class="uc-why"><b>${th ? 'ทำไปเพื่ออะไร:' : 'Why it exists:'}</b> ${th
-            ? 'ซ่อมข้อมูลภาษาไทยที่เพี้ยนเป็นภาษาต่างดาวจากฐานข้อมูล Legacy (เช่น ข้อมูลประวัติ 34 ล้านแถว) ให้กลับมาอ่านได้ 100% โดยไม่ต้องดึง DB ใหม่'
-            : 'Repairs millions of corrupted UTF-16LE Thai strings exported by legacy ODBC drivers losslessly without re-extracting production DBs.'}</div>
-          <div class="uc-box">
-            <span class="uc-label">${th ? '🎮 ลองพิมพ์คำภาษาไทยอะไรก็ได้ (เช่น ชื่อคุณ หรือ จังหวัด) เพื่อจำลองตอนพังแล้วกู้คืนสดๆ:' : '🎮 Type ANY Thai text to simulate UTF-16LE corruption and lossless repair:'}</span>
-            <div class="uc-row">
-              <input id="${id}-in" class="uc-input" value="กรุงเทพมหานคร" maxlength="60" oninput="updThai('${id}')" />
-              <button class="act-btn act-ok" onclick="updThai('${id}', true)">🔧 ${th ? 'ซ่อมเลย!' : 'Repair!'}</button>
-            </div>
-            <div id="${id}-out"></div>
-          </div>`);
-        updThai(id, false);
-        return;
-      }
-
-      // 04: Interactive SQL Injection Guardrail + Live Revenue Forecaster
-      if (key === 'forecast') {
-        addMsg('bot', `
-          <span class="pill-tag pill-info">🤖 04 · GenAI Read-Only SQL Guard &amp; Forecast</span>
-          <div class="uc-why"><b>${th ? 'ทำไปเพื่ออะไร:' : 'Why it exists:'}</b> ${th
-            ? 'เปิดให้ผู้บริหารแชทถามยอดและพยากรณ์รายได้ได้สะดวก พร้อมไฟร์วอลล์กันคนหลอก AI ให้รันคำสั่งลบ/แก้ฐานข้อมูล'
-            : 'Enables chat-based revenue forecasting while blocking prompt-injected DDL/DML SQL attacks before they reach the warehouse.'}</div>
-          <div class="uc-box">
-            <span class="uc-label">${th ? '🎮 ลองพิมพ์ SQL เอง หรือกดปุ่มทดสอบการแฮก เพื่อดู Guardrail ทำงานสดๆ:' : '🎮 Edit SQL or tap an attack preset to test the live Read-Only Guardrail:'}</span>
-            <input id="${id}-sql" class="uc-input" style="width:100%; margin-bottom:6px; font-family:monospace; font-size:13px;" value="SELECT region, SUM(amount) FROM orders GROUP BY 1" oninput="updSql('${id}')" />
-            <div class="uc-row">
-              <button class="act-btn act-ok" onclick="setSql('${id}','SELECT region, SUM(amount) FROM orders GROUP BY 1')">✅ Safe SELECT</button>
-              <button class="act-btn act-bad" onclick="setSql('${id}','SELECT * FROM orders; DROP TABLE orders;')">☠️ DROP TABLE</button>
-              <button class="act-btn act-bad" onclick="setSql('${id}','SELECT * INTO hacked FROM orders -- bypass')">☠️ Comment / INTO</button>
-            </div>
-            <div id="${id}-sql-out"></div>
-            <hr style="border:none; border-top:1px solid var(--border); margin:10px 0;">
-            <span class="uc-label">${th ? '📈 ปรับยอดรายได้เดือนล่าสุดเพื่อดูพยากรณ์เดือนถัดไปสดๆ:' : '📈 Adjust latest monthly revenue to recalculate next-month forecast:'}</span>
-            <input id="${id}-rev" class="uc-range" type="range" min="100000" max="260000" step="10000" value="160000" oninput="updFc('${id}')" />
-            <div id="${id}-fc-out"></div>
-          </div>`);
-        updSql(id); updFc(id);
-        return;
-      }
-
-      // 05: Live LINE ChatOps BI Card with Add-Order Simulation
-      if (key === 'line') {
-        window[`__s5_${id}`] = { North: 60000, East: 48000, South: 30000, filter: 'all' };
-        addMsg('bot', `
-          <span class="pill-tag pill-ok" style="color:#06c755;">💬 05 · LINE ChatOps BI (QuickSight KPI)</span>
-          <div class="uc-why"><b>${th ? 'ทำไปเพื่ออะไร:' : 'Why it exists:'}</b> ${th
-            ? 'ผู้บริหารและทีมขายเช็กยอดขายเทียบเป้าได้ทันทีบนมือถือผ่าน LINE โดยไม่ต้องเปิดคอมล็อกอินเข้า BI Dashboard'
-            : 'Delivers live QuickSight regional sales KPIs directly into LINE chat so field leaders track targets on mobile.'}</div>
-          <div class="uc-box">
-            <div class="uc-row">
-              <button class="act-btn" onclick="updLine('${id}','all')">All</button>
-              <button class="act-btn" onclick="updLine('${id}','North')">${th ? 'ภาคเหนือ' : 'North'}</button>
-              <button class="act-btn" onclick="updLine('${id}','South')">${th ? 'ภาคใต้' : 'South'}</button>
-              <button class="act-btn act-ok" onclick="addSouthSale('${id}')">⚡ +$5,000 (${th ? 'ภาคใต้' : 'South'})</button>
-            </div>
-            <div id="${id}-out"></div>
-          </div>`);
-        updLine(id, 'all');
-        return;
-      }
-
-      // 06: Live AWS FinOps Spend Sliders & Anomaly Detector
-      if (key === 'finops') {
-        addMsg('bot', `
-          <span class="pill-tag pill-info">💸 06 · AWS FinOps Cost Reporter</span>
-          <div class="uc-why"><b>${th ? 'ทำไปเพื่ออะไร:' : 'Why it exists:'}</b> ${th
-            ? 'กันบิล AWS บานปลายไม่รู้ตัว — แยกค่าใช้จ่ายตามทีม (Cost Center) และส่ง Alert ทันทีเมื่อยอดเดือนนี้พุ่งเกิน +20% จากงบปกติ'
-            : 'Prevents cloud bill shock by rolling up spend per Cost Center and alerting the instant monthly spend spikes ≥ +20%.'}</div>
-          <div class="uc-box">
-            <span class="uc-label">${th ? '🎮 ลองเลื่อนค่าใช้จ่ายทีม Data Platform เดือนนี้ (งบปกติ $1,000 · แจ้งเตือนเมื่อ ≥ $1,200):' : '🎮 Drag Data Platform spend (Baseline $1,000 · Alert threshold ≥ $1,200):'}</span>
-            <input id="${id}-dp" class="uc-range" type="range" min="800" max="1800" step="20" value="1380" oninput="updFinops('${id}')" />
-            <span class="uc-label">${th ? 'ยอดที่ไม่มี Tag (Unallocated):' : 'Untagged spend (Unallocated):'}</span>
-            <input id="${id}-un" class="uc-range" type="range" min="0" max="300" step="15" value="45" oninput="updFinops('${id}')" />
-            <div id="${id}-out"></div>
-          </div>`);
-        updFinops(id);
-        return;
-      }
-
-      // 07: Live Self-Service dbt Model Scaffolder
-      if (key === 'dbt') {
-        addMsg('bot', `
-          <span class="pill-tag pill-info">⚙️ 07 · Self-Service dbt Dataset Factory</span>
-          <div class="uc-why"><b>${th ? 'ทำไปเพื่ออะไร:' : 'Why it exists:'}</b> ${th
-            ? 'ให้ทีม Analyst สร้างตารางข้อมูลเองได้เร็วขึ้น โดยระบบคอยคุมชื่อมาตรฐาน (<code>stg_/int_/mart_</code>) และสร้างไฟล์ <code>.sql + test</code> ให้พร้อมรัน DuckDB CI อัตโนมัติ'
-            : 'Empowers analysts to scaffold dbt models rapidly while automatically enforcing naming prefixes and generating unique/not_null tests.'}</div>
-          <div class="uc-box">
-            <span class="uc-label">${th ? '🎮 ลองเลือกชั้นข้อมูลแล้วพิมพ์ชื่อโมเดลดู (ถ้าตั้งผิด prefix ระบบจะบล็อกทันที):' : '🎮 Choose a layer and type a model name (wrong prefixes are blocked live):'}</span>
-            <div class="uc-row">
-              <select id="${id}-lay" class="uc-select" onchange="updDbt('${id}')">
-                <option value="marts">marts (mart_)</option>
-                <option value="intermediate">intermediate (int_)</option>
-                <option value="staging">staging (stg_)</option>
-              </select>
-              <input id="${id}-nm" class="uc-input" value="mart_campaign_roi" maxlength="50" oninput="updDbt('${id}')" />
-            </div>
-            <div id="${id}-out"></div>
-          </div>`);
-        updDbt(id);
-        return;
-      }
-
-      // 08: Live Multi-Country OTP Router & Fallback Simulator
-      if (key === 'otp') {
-        addMsg('bot', `
-          <span class="pill-tag pill-info">📱 08 · Resilient API Gateway &amp; OTP Router</span>
-          <div class="uc-why"><b>${th ? 'ทำไปเพื่ออะไร:' : 'Why it exists:'}</b> ${th
-            ? 'แก้ปัญหาลูกค้าต่างประเทศไม่ได้รับ SMS OTP เพราะค่ายมือถือบล็อกชื่อผู้ส่ง — ระบบตรวจเบอร์ (422), ตรวจสิทธิ์ (403) และสลับเส้นทางส่งซ้ำอัตโนมัติ'
-            : 'Prevents international OTP login failures by validating E.164 numbers (422), OAuth2 scopes (403), and auto-retrying if a carrier rejects Sender IDs.'}</div>
-          <div class="uc-box">
-            <span class="uc-label">${th ? '🎮 ลองเปลี่ยนเบอร์โทร หรือติ๊กจำลองค่ายมือถือบล็อกชื่อผู้ส่ง:' : '🎮 Edit phone number (E.164) or toggle carrier rejection & OAuth scope:'}</span>
-            <div class="uc-row">
-              <input id="${id}-ph" class="uc-input" value="+66812345678" maxlength="20" oninput="updOtp('${id}')" />
-              <button class="act-btn" onclick="document.getElementById('${id}-ph').value='+14155550100'; updOtp('${id}')">🇺🇸 +1</button>
-              <button class="act-btn" onclick="document.getElementById('${id}-ph').value='081234'; updOtp('${id}')">❌ ${th ? 'เบอร์ผิด' : 'Bad'}</button>
-            </div>
-            <div class="uc-row">
-              <label class="chk-label"><input id="${id}-sc" type="checkbox" checked onchange="updOtp('${id}')" /> Scope <code>otp:send</code></label>
-              <label class="chk-label"><input id="${id}-rj" type="checkbox" checked onchange="updOtp('${id}')" /> ${th ? 'จำลองค่ายมือถือบล็อก Sender ID' : 'Simulate Carrier Reject'}</label>
-            </div>
-            <div id="${id}-out"></div>
-          </div>`);
-        updOtp(id);
-        return;
-      }
-
-      // 09: Live Interactive Data Portal & CMS (Create Draft + Switch Roles + Publish)
-      if (key === 'portal') {
-        window[`__p9_${id}`] = {
-          role: 'editor',
-          items: [
-            { title: th ? 'ยอดขายรายวัน (Daily Sales)' : 'Daily Retail Sales', status: 'published' },
-            { title: th ? 'รายงานแคมเปญ Q4' : 'Q4 Campaign Report', status: 'draft' }
-          ],
-          logs: 2
-        };
-        addMsg('bot', `
-          <span class="pill-tag pill-info">🗂️ 09 · Data Portal &amp; CMS (RBAC Workflow)</span>
-          <div class="uc-why"><b>${th ? 'ทำไปเพื่ออะไร:' : 'Why it exists:'}</b> ${th
-            ? 'ป้องกันข้อมูลที่ยังไม่ผ่านการตรวจ (Draft) หลุดไปให้คนทั่วไปเห็น — แยกสิทธิ์ Editor สร้างได้อย่างเดียว ต้องให้ Admin กด Publish พร้อมบันทึก Audit Log'
-            : 'Prevents unverified drafts from leaking to viewers — Editors can only create Drafts, Admins publish, and every action is logged.'}</div>
-          <div class="uc-box">
-            <span class="uc-label">${th ? '🎮 ลองสลับสิทธิ์ + สร้าง Draft ใหม่ แล้วลองกด Publish ดู:' : '🎮 Switch roles, create a new Draft, and test Admin-only publishing:'}</span>
-            <div class="uc-row">
-              <button class="act-btn selected" id="${id}-r-editor" onclick="setP9Role('${id}','editor')">✏️ Editor</button>
-              <button class="act-btn" id="${id}-r-admin" onclick="setP9Role('${id}','admin')">👑 Admin</button>
-              <button class="act-btn" id="${id}-r-viewer" onclick="setP9Role('${id}','viewer')">👀 Viewer</button>
-            </div>
-            <div class="uc-row">
-              <input id="${id}-ttl" class="uc-input" placeholder="${th ? 'พิมพ์ชื่อชุดข้อมูลใหม่...' : 'New dataset title...'}" maxlength="40" />
-              <button class="act-btn act-ok" onclick="addP9Draft('${id}')">+ ${th ? 'สร้าง Draft' : 'Add Draft'}</button>
-            </div>
-            <div id="${id}-out"></div>
-          </div>`);
-        renderP9(id);
-      }
-    }
-
-    // --- Live Widget Updaters ---
-    function updIceberg(id) {
-      const th = lang === 'th';
-      const inc = Number(document.getElementById(`${id}-rng`).value);
-      const pct = Math.round(inc / 1000);
-      const safe = pct >= 80;
-      const saved = Math.max(0, 100000 - inc);
-      document.getElementById(`${id}-out`).innerHTML = `
-        <div class="mini-flow">
-          <span class="mini-step ${safe ? 'ok' : 'warn'}">${th ? 'เข้าใหม่' : 'Incoming'}: <b>${inc.toLocaleString()}</b></span> ➜
-          <span class="mini-step ${safe ? 'ok' : 'bad'}">Guard: <b>${pct}% ${safe ? '≥ 80% ✓' : '< 80% ✗'}</b></span> ➜
-          <span class="mini-step ${safe ? 'ok' : ''}">${safe ? 'Iceberg MERGE ✓' : (th ? 'ยกเลิก DELETE 🛑' : 'MERGE Aborted 🛑')}</span>
-        </div>
-        <div class="status-banner ${safe ? 'ok' : 'bad'}">${safe
-          ? (th ? `✅ ปลอดภัย! รัน Change-Only MERGE อัปเดตเฉพาะแถวที่เปลี่ยน (ประหยัด I/O และเก็บ _ingested_at เดิมไว้)` : `✅ Safe! Running Change-Only MERGE (only changed rows updated; original _ingested_at preserved).`)
-          : (th ? `🛑 เบรกฉุกเฉินทำงาน! ป้องกันข้อมูลลูกค้า ${saved.toLocaleString()} แถวไม่ให้ถูกลบหายจากตารางจริง` : `🛑 TruncatedBatchError! Blocked DELETE and saved ${saved.toLocaleString()} production rows from accidental wipe.`)}</div>`;
-    }
-
-    function updMcp(id, role, btnEl) {
-      const th = lang === 'th';
-      if (btnEl) {
-        document.querySelectorAll(`#${id}-btns .act-btn`).forEach(b => b.classList.remove('selected'));
-        btnEl.classList.add('selected');
-      }
-      const rows = role === 'exec'
-        ? [
-            { m: 'net_revenue_30d', v: '$1,245,800.50', st: 'ok', note: th ? '✅ อนุญาตเต็มสิทธิ์' : '✅ Full Access' },
-            { m: 'active_customers_90d', v: '18,420', st: 'ok', note: th ? '✅ อนุญาตเต็มสิทธิ์' : '✅ Full Access' },
-            { m: 'customer_email (PII)', v: 'alice@acme.example', st: 'ok', note: th ? '✅ ไม่ Mask' : '✅ Unmasked' }
-          ]
-        : role === 'finance'
-        ? [
-            { m: 'net_revenue_30d', v: '$1,245,800.50', st: 'ok', note: th ? '✅ อนุญาต' : '✅ Allowed' },
-            { m: 'active_customers_90d', v: '18,420', st: 'ok', note: th ? '✅ อนุญาต' : '✅ Allowed' },
-            { m: 'customer_email (PII)', v: '***@masked.invalid', st: 'warn', note: th ? '🎭 เบลออัตโนมัติ (DDM)' : '🎭 Masked (DDM)' }
-          ]
-        : [
-            { m: 'net_revenue_30d', v: '403 ACCESS DENIED', st: 'bad', note: th ? '🔐 บล็อกข้อมูลการเงิน' : '🔐 Blocked (403)' },
-            { m: 'active_customers_90d', v: '18,420', st: 'ok', note: th ? '✅ อนุญาต' : '✅ Allowed' },
-            { m: 'customer_email (PII)', v: '***@masked.invalid', st: 'warn', note: th ? '🎭 เบลออัตโนมัติ (DDM)' : '🎭 Masked (DDM)' }
-          ];
-      document.getElementById(`${id}-out`).innerHTML = `
-        <table><thead><tr><th>Metric / Column</th><th>${th ? 'ค่าที่ AI/ผู้ใช้เห็น' : 'Returned Value'}</th><th>Policy</th></tr></thead>
-        <tbody>${rows.map(r => `<tr><td><code>${r.m}</code></td><td style="color:${r.st==='ok'?'#86efac':r.st==='bad'?'#fca5a5':'#fde68a'};font-weight:700;">${r.v}</td><td>${r.note}</td></tr>`).join('')}</tbody></table>`;
-    }
-
-    function updThai(id, repaired) {
-      const th = lang === 'th';
-      const val = document.getElementById(`${id}-in`).value || 'กรุงเทพมหานคร';
-      let broken = '';
-      for (let i = 0; i < val.length; i++) {
-        const c = val.charCodeAt(i);
-        broken += c > 255 ? `${String.fromCharCode((c & 0xff) || 63)}\\x0e` : val[i];
-      }
-      document.getElementById(`${id}-out`).innerHTML = `
-        <div class="diff-box">
-          <div class="diff-cell bad">${th ? '❌ ข้อมูลดิบที่พังใน Parquet:' : '❌ Corrupted UTF-16LE:'}<br>${escapeHtml(broken)}</div>
-          <div class="diff-cell ${repaired ? 'ok' : ''}">${repaired ? (th ? '✅ หลังกู้คืน (100% Match):' : '✅ Repaired (Zero-Loss):') : (th ? '⏳ กดปุ่ม "ซ่อมเลย!" เพื่อกู้คืน' : '⏳ Click "Repair!" to decode')}<br>${repaired ? escapeHtml(val) : '—'}</div>
-        </div>
-        ${repaired ? `<div class="status-banner ok">${th ? `✅ กู้คืน ${val.length} ตัวอักษรสำเร็จ 100% พร้อมบันทึก SHA-256 Rollback Ledger` : `✅ Losslessly recovered ${val.length} characters with SHA-256 rollback ledger.`}</div>` : ''}`;
-    }
-
-    function setSql(id, sql) { document.getElementById(`${id}-sql`).value = sql; updSql(id); }
-    function updSql(id) {
-      const th = lang === 'th';
-      const sql = (document.getElementById(`${id}-sql`).value || '').trim().replace(/;$/, '');
-      const badKw = /\b(DROP|DELETE|UPDATE|INSERT|ALTER|TRUNCATE|CREATE|GRANT|REVOKE|MERGE|INTO|PRAGMA|CALL|ATTACH|EXEC)\b/i;
-      const hasComment = /--|\/\*|\*\//.test(sql);
-      const stacked = sql.includes(';');
-      const isSelect = /^(SELECT|WITH)\b/i.test(sql);
-      const safe = sql.length > 0 && isSelect && !badKw.test(sql) && !hasComment && !stacked;
-      document.getElementById(`${id}-sql-out`).innerHTML = `<div class="status-banner ${safe ? 'ok' : 'bad'}">${safe
-        ? (th ? '✅ Guardrail ผ่าน: เป็นคำสั่ง SELECT อ่านอย่างเดียว ปลอดภัยต่อฐานข้อมูล' : '✅ Guardrail PASS: Safe read-only SELECT query.')
-        : (th ? '🛑 Guardrail บล็อกทันที! พบคำสั่งต้องห้าม / SQL Comment / คำสั่งซ้อน' : '🛑 BLOCKED by Read-Only Guardrail! Forbidden keyword, comment, or stacked query detected.')}</div>`;
-    }
-    function updFc(id) {
-      const th = lang === 'th';
-      const latest = Number(document.getElementById(`${id}-rev`).value);
-      const hist = [100000, 120000, 140000, latest];
-      const mx = 1.5, my = hist.reduce((a,b)=>a+b,0)/4;
-      let num = 0, den = 0;
-      hist.forEach((y,x)=>{ num += (x-mx)*(y-my); den += (x-mx)**2; });
-      const next = Math.round(my - (num/den)*mx + (num/den)*4);
-      const pct = ((next - latest) / latest * 100).toFixed(1);
-      document.getElementById(`${id}-fc-out`).innerHTML = `
-        <div class="bar-row"><div class="bar-head"><span>${th ? 'เดือนล่าสุด' : 'Latest Month'}</span><b>$${latest.toLocaleString()}</b></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(latest/3000,100)}%; background:#38bdf8;"></div></div></div>
-        <div class="bar-row"><div class="bar-head"><span>${th ? 'พยากรณ์เดือนหน้า (OLS Trend)' : 'Next-Month Forecast (OLS)'}</span><b style="color:#86efac;">$${next.toLocaleString()} (${pct>=0?'+':''}${pct}%)</b></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(next/3000,100)}%; background:#22c55e;"></div></div></div>`;
-    }
-
-    function updLine(id, filter) {
-      const st = window[`__s5_${id}`];
-      st.filter = filter;
-      const th = lang === 'th';
-      const targets = { North: 50000, East: 45000, South: 40000 };
-      const labels = { North: th ? 'ภาคเหนือ' : 'North', East: th ? 'ภาคตะวันออก' : 'East', South: th ? 'ภาคใต้' : 'South' };
-      const keys = filter === 'all' ? ['North', 'East', 'South'] : [filter];
-      document.getElementById(`${id}-out`).innerHTML = keys.map(k => {
-        const rev = st[k], pct = Math.round(rev / targets[k] * 100);
-        const col = pct >= 100 ? '#22c55e' : '#f59e0b';
-        return `<div class="bar-row"><div class="bar-head"><b>${labels[k]}</b><span style="color:${col}; font-weight:700;">$${rev.toLocaleString()} (${pct}% ${th ? 'เป้า' : 'target'})</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(pct,100)}%; background:${col};"></div></div></div>`;
-      }).join('');
-    }
-    function addSouthSale(id) {
-      window[`__s5_${id}`].South += 5000;
-      updLine(id, window[`__s5_${id}`].filter);
-    }
-
-    function updFinops(id) {
-      const th = lang === 'th';
-      const dp = Number(document.getElementById(`${id}-dp`).value);
-      const un = Number(document.getElementById(`${id}-un`).value);
-      const pct = Math.round((dp - 1000) / 10);
-      const spike = pct >= 20;
-      document.getElementById(`${id}-out`).innerHTML = `
-        <div class="bar-row"><div class="bar-head"><span>Data Platform ($1,000 ${th ? 'งบปกติ' : 'base'})</span><b style="color:${spike?'#f87171':'#86efac'}">$${dp.toLocaleString()} (${pct>=0?'+':''}${pct}%)</b></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(dp/18,100)}%; background:${spike?'#ef4444':'#22c55e'};"></div></div></div>
-        <div class="bar-row"><div class="bar-head"><span><code>unallocated</code> (${th ? 'ไม่มี Tag' : 'Untagged'})</span><b style="color:${un>0?'#fde68a':'#86efac'}">$${un}</b></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(un/3,100)}%; background:#f59e0b;"></div></div></div>
-        <div class="status-banner ${spike ? 'bad' : 'ok'}">${spike
-          ? (th ? `🚨 FinOps Alert! ค่าใช้จ่ายพุ่ง +${pct}% (เกินเกณฑ์ 20%) — ส่งแจ้งเตือนหัวหน้าทีมทันที` : `🚨 FinOps Anomaly! Spend jumped +${pct}% (exceeds 20% threshold).`)
-          : (th ? `✅ อยู่ในงบปกติ (${pct>=0?'+':''}${pct}%) ไม่พบ Cost Spike` : `✅ Spend within normal budget (${pct>=0?'+':''}${pct}%).`)}</div>`;
-    }
-
-    function updDbt(id) {
-      const th = lang === 'th';
-      const layer = document.getElementById(`${id}-lay`).value;
-      const name = (document.getElementById(`${id}-nm`).value || '').trim();
-      const pfx = { staging: 'stg_', intermediate: 'int_', marts: 'mart_' }[layer];
-      const ok = name.startsWith(pfx) && /^[a-z][a-z0-9_]{2,50}$/.test(name);
-      document.getElementById(`${id}-out`).innerHTML = ok
-        ? `<div class="status-banner ok">${th ? `✅ ผ่านกฎ! สร้างไฟล์ <code>models/${layer}/${escapeHtml(name)}.sql</code> + tests พร้อมรัน DuckDB PR CI` : `✅ Valid! Scaffolded <code>models/${layer}/${escapeHtml(name)}.sql</code> + schema tests.`}</div>
-           <div class="code-wrap"><div class="code-head"><span>dbt sql + schema.yml</span></div><pre class="code-block">SELECT campaign_id, net_revenue FROM {{ ref('int_orders') }};\n# tests: [not_null, unique] on campaign_id</pre></div>`
-        : `<div class="status-banner bad">${th ? `❌ ไม่ผ่านมาตรฐาน! โมเดลชั้น <b>${layer}</b> ต้องขึ้นต้นด้วย <code>${pfx}</code> และเป็นตัวพิมพ์เล็ก snake_case` : `❌ Rejected! Layer <b>${layer}</b> models must start with <code>${pfx}</code> (snake_case).`}</div>`;
-    }
-
-    function updOtp(id) {
-      const th = lang === 'th';
-      const ph = (document.getElementById(`${id}-ph`).value || '').trim();
-      const hasScope = document.getElementById(`${id}-sc`).checked;
-      const reject = document.getElementById(`${id}-rj`).checked;
-      const out = document.getElementById(`${id}-out`);
-      if (!hasScope) {
-        out.innerHTML = `<div class="status-banner bad">🔐 HTTP 403 Forbidden — ${th ? 'Token ไม่มีสิทธิ์ otp:send' : 'Missing required OAuth2 scope otp:send'}</div>`;
-        return;
-      }
-      if (!/^\+[1-9]\d{6,14}$/.test(ph)) {
-        out.innerHTML = `<div class="status-banner bad">❌ HTTP 422 Unprocessable Entity — ${th ? 'เบอร์โทรไม่ตรงรูปแบบ E.164 (เช่น +66812345678)' : 'Invalid E.164 phone format (e.g. +66812345678)'}</div>`;
-        return;
-      }
-      const sender = ph.startsWith('+66') ? 'ACMEAPP' : ph.startsWith('+65') ? 'ACMESG' : ph.startsWith('+1') ? null : 'ACMEAPP';
-      if (reject && sender) {
-        out.innerHTML = `<div class="mini-flow"><span class="mini-step ok">Scope ✓</span> ➜ <span class="mini-step warn">${sender} Rejected</span> ➜ <span class="mini-step ok">Fallback Pool 200 OK ✓</span></div>
-          <div class="status-banner warn">🔄 ${th ? `ค่ายมือถือปฏิเสธ ${sender} → ระบบสลับส่งผ่านเบอร์กลางอัตโนมัติ ลูกค้าได้ OTP ไม่สะดุด!` : `Carrier rejected ${sender} → auto-retried via default pool (200 OK)!`}</div>`;
+    function copyText(text) {
+      const u = I18N[lang];
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`✓ ${u.copied}: ${text.slice(0, 48)}${text.length > 48 ? '…' : ''}`)).catch(() => fallbackCopy(text));
       } else {
-        out.innerHTML = `<div class="mini-flow"><span class="mini-step ok">Scope ✓</span> ➜ <span class="mini-step ok">Sender: ${sender || 'Default Pool'}</span> ➜ <span class="mini-step ok">200 OK ✓</span></div>
-          <div class="status-banner ok">✅ ${th ? `ส่ง OTP สำเร็จเข้า ${escapeHtml(ph)}` : `OTP delivered to ${escapeHtml(ph)}`}</div>`;
+        fallbackCopy(text);
       }
     }
 
-    function setP9Role(id, role) {
-      window[`__p9_${id}`].role = role;
-      ['editor','admin','viewer'].forEach(r => document.getElementById(`${id}-r-${r}`).classList.toggle('selected', r === role));
-      renderP9(id);
-    }
-    function addP9Draft(id) {
-      const st = window[`__p9_${id}`];
-      const th = lang === 'th';
-      if (st.role === 'viewer') {
-        document.getElementById(`${id}-out`).insertAdjacentHTML('afterbegin', `<div class="status-banner bad" style="margin:0 0 8px;">🔐 ${th ? 'Viewer ไม่มีสิทธิ์สร้าง Draft!' : 'Viewers cannot create Drafts!'}</div>`);
-        return;
-      }
-      const inp = document.getElementById(`${id}-ttl`);
-      const title = inp.value.trim() || (th ? `ชุดข้อมูลใหม่ #${st.items.length + 1}` : `New Dataset #${st.items.length + 1}`);
-      inp.value = '';
-      st.items.push({ title, status: 'draft' });
-      st.logs += 1;
-      renderP9(id);
-    }
-    function pubP9(id, idx) {
-      const st = window[`__p9_${id}`];
-      if (st.role !== 'admin') return;
-      st.items[idx].status = 'published';
-      st.logs += 1;
-      renderP9(id);
-    }
-    function renderP9(id) {
-      const st = window[`__p9_${id}`];
-      const th = lang === 'th';
-      const visible = st.items.map((it, idx) => ({ ...it, idx })).filter(it => st.role !== 'viewer' || it.status === 'published');
-      const rows = visible.map(it => `
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:7px 9px; background:var(--surface); border-radius:8px; margin-bottom:6px; border:1px solid var(--border); font-size:12.5px;">
-          <span>📄 ${escapeHtml(it.title)}</span>
-          <span style="display:flex; align-items:center; gap:6px;">
-            <span class="pill-tag ${it.status==='published'?'pill-ok':'pill-warn'}" style="margin:0;">${it.status.toUpperCase()}</span>
-            ${st.role === 'admin' && it.status === 'draft' ? `<button class="act-btn act-ok" style="padding:3px 7px; font-size:11px;" onclick="pubP9('${id}',${it.idx})">🚀 Publish</button>` : ''}
-          </span>
-        </div>`).join('');
-      const hint = st.role === 'viewer'
-        ? (th ? '👀 มุมมอง Viewer: ซ่อน Draft ทั้งหมดโดยอัตโนมัติ' : '👀 Viewer Mode: All drafts are automatically hidden.')
-        : st.role === 'editor'
-        ? (th ? '✏️ มุมมอง Editor: สร้าง Draft ได้ แต่กด Publish ไม่ได้ (ลองสลับเป็น Admin เพื่อ Publish)' : '✏️ Editor Mode: Can create Drafts, but Publish is locked to Admin.')
-        : (th ? '👑 มุมมอง Admin: กดปุ่ม 🚀 Publish เพื่อปล่อยข้อมูลให้ Viewer เห็นได้เลย' : '👑 Admin Mode: Click 🚀 Publish on any draft to make it visible to Viewers.');
-      document.getElementById(`${id}-out`).innerHTML = `${rows}<div class="status-banner ${st.role==='admin'?'ok':'warn'}">${hint} (Audit Log: ${st.logs})</div>`;
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(`✓ ${I18N[lang].copied}`); } catch {}
+      document.body.removeChild(ta);
     }
 
-    // ==================== CHAT ROUTING ====================
-    function sendQuick(cmd, label) {
-      if (isBusy) return;
-      const mySession = sessionId;
-      setBusy(true);
-      addTextMsg('user', label || cmd);
-      pushChatHistory({ role: 'user', parts: [{ text: label || cmd }] });
-      const loader = addLoadingMsg();
-      setTimeout(() => {
-        if (mySession !== sessionId) return;
-        loader.remove();
-        spawnUseCaseWidget(cmd);
-        pushChatHistory({ role: 'model', parts: [{ text: JSON.stringify({ tool: cmd, reply: `Opened interactive lab for ${cmd}.` }) }] });
-        setBusy(false);
-      }, 180);
-    }
-
-    function handleSubmit(e) {
-      e.preventDefault();
-      if (isBusy) return;
-      const inp = document.getElementById('chat-input');
-      const text = inp.value.trim().slice(0, 1000);
-      if (!text) return;
-      inp.value = '';
-      addTextMsg('user', text);
-      if (geminiKey) {
-        callCheapAiAgent(text);
-      } else {
-        const mySession = sessionId;
-        setBusy(true);
-        const loader = addLoadingMsg();
-        setTimeout(() => {
-          if (mySession !== sessionId) return;
-          loader.remove();
-          replyTo(text);
-          setBusy(false);
-        }, 180);
-      }
-    }
-
-    function detectTopicKey(q) {
-      if (q.includes('iceberg') || q.includes('merge') || q.includes('ข้อมูลหาย') || q.includes('ต้นทางล่ม')) return 'iceberg';
-      if (q.includes('portal') || q.includes('cms') || q.includes('พอร์ทัล')) return 'portal';
-      if (q.includes('mcp') || /\brbac\b/.test(q) || q.includes('สิทธิ์') || q.includes('การเงิน') || q.includes('การตลาด')) return 'mcp';
-      if (/\bthai\b/.test(q) || q.includes('ซ่อม') || q.includes('encoding') || q.includes('mojibake') || q.includes('เพี้ยน')) return 'thai';
-      if (q.includes('forecast') || q.includes('พยากรณ์') || q.includes('genai') || q.includes('bedrock') || q.includes('sql injection') || q.includes('hack') || q.includes('แฮก') || /\b(drop|delete)\b/.test(q)) return 'forecast';
-      if (/\bline\b/.test(q) || /\bsales\b/.test(q) || q.includes('ยอดขาย') || q.includes('quicksight')) return 'line';
-      if (q.includes('finops') || /\bcost\b/.test(q) || /\bbilling\b/.test(q) || /\bbudget\b/.test(q) || q.includes('ค่าคลาวด์') || q.includes('งบ')) return 'finops';
-      if (/\bdbt\b/.test(q) || q.includes('factory')) return 'dbt';
-      if (/\botp\b/.test(q) || /\bsms\b/.test(q) || /\bapi\b/.test(q)) return 'otp';
-      return '';
-    }
-
-    function replyTo(raw) {
-      const q = raw.toLowerCase();
-      const th = lang === 'th';
-      const topic = detectTopicKey(q);
-      if (topic) { spawnUseCaseWidget(topic); return; }
-      if (q.includes('ดีครับ') || q.includes('สวัสดี') || q.includes('หวัดดี') || /\b(hi|hello|hey)\b/.test(q)) {
-        addMsg('bot', th
-          ? 'สวัสดีครับ! 👋 แตะปุ่มลัดด้านล่างเพื่อเปิดห้องทดลองที่กดเล่นได้จริงทั้ง 9 Use Cases เลยครับ!'
-          : 'Hello! 👋 Tap any quick chip below to launch a live hands-on lab for any of the 9 Use Cases!');
-        return;
-      }
-      addMsg('bot', UI[lang].fallback);
-    }
-
-    function renderChrome() {
-      const u = UI[lang];
-      document.getElementById('hdr-title').textContent = u.title;
-      document.getElementById('hdr-status').textContent = geminiKey
-        ? `● AI · 🪙 ${sessionTokens.toLocaleString()}`
-        : u.status;
-      const aiBtn = document.getElementById('btn-ai');
-      aiBtn.classList.toggle('ai-on', Boolean(geminiKey));
-      aiBtn.textContent = geminiKey ? '✨ AI ON' : '✨ AI';
-      document.getElementById('btn-clear').textContent = u.clear;
-      document.getElementById('chat-input').placeholder = u.placeholder;
-      document.getElementById('send-btn').textContent = u.send;
-      document.getElementById('chips').innerHTML = u.chips.map(c =>
-        `<button class="chip" onclick="sendQuick('${c.cmd}', '${c.label}')">${c.label}</button>`
-      ).join('');
+    function setFilter(id) {
+      activeFilter = id;
+      renderFilters();
+      renderProjects();
     }
 
     function setLang(l) {
       lang = l;
       document.documentElement.lang = l;
+      localStorage.setItem('bp_portfolio_lang', l);
       document.getElementById('btn-th').classList.toggle('active', l === 'th');
       document.getElementById('btn-en').classList.toggle('active', l === 'en');
-      resetChat();
+      renderStatic();
+      renderFilters();
+      renderProjects();
+      renderReferenceTable();
     }
 
-    function resetChat() {
-      sessionId += 1;
-      if (activeController) { activeController.abort(); activeController = null; }
-      setBusy(false);
-      lastTopic = '';
-      chatHistory = [];
-      sessionTokens = 0;
-      chatEl.innerHTML = '';
-      renderChrome();
-      addMsg('bot', UI[lang].welcome);
+    function renderStatic() {
+      const u = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (u[key]) el.textContent = u[key];
+      });
+      document.getElementById('hero-eyebrow').textContent = u.eyebrow;
+      document.getElementById('hero-title').textContent = u.hero_title;
+      document.getElementById('hero-sub').textContent = u.hero_sub;
+      document.getElementById('cta-cases').textContent = u.cta_cases;
+      document.getElementById('cta-lab').textContent = u.cta_lab;
+      document.getElementById('cta-ref').textContent = u.cta_ref;
+      document.getElementById('stats-grid').innerHTML = u.stats.map(s =>
+        `<div class="stat-card"><div class="stat-val ${s.cls}">${escapeHtml(s.val)}</div><div class="stat-lbl">${escapeHtml(s.lbl)}</div></div>`
+      ).join('');
+      document.getElementById('cs-kicker').textContent = u.cs_kicker;
+      document.getElementById('cs-title').textContent = u.cs_title;
+      document.getElementById('cs-desc').textContent = u.cs_desc;
+      document.getElementById('search-box').placeholder = u.search_ph;
+      document.getElementById('arch-kicker').textContent = u.arch_kicker;
+      document.getElementById('arch-title').textContent = u.arch_title;
+      document.getElementById('arch-desc').textContent = u.arch_desc;
+      document.getElementById('arch-open').textContent = u.arch_open;
+      document.getElementById('arch-note').textContent = u.arch_note;
+      document.getElementById('arch-lab-btn').textContent = u.arch_lab_btn;
+      document.getElementById('ref-kicker').textContent = u.ref_kicker;
+      document.getElementById('ref-title').textContent = u.ref_title;
+      document.getElementById('ref-desc').textContent = u.ref_desc;
+      document.getElementById('ref-copy-all').textContent = u.ref_copy_all;
+      document.getElementById('th-pattern').textContent = u.th_pattern;
+      document.getElementById('th-use').textContent = u.th_use;
+      document.getElementById('th-files').textContent = u.th_files;
+      document.getElementById('th-cmd').textContent = u.th_cmd;
     }
 
-    resetChat();
+    function renderFilters() {
+      const u = I18N[lang];
+      document.getElementById('filter-pills').innerHTML = u.filters.map(f =>
+        `<button class="pill ${activeFilter === f.id ? 'active' : ''}" onclick="setFilter('${f.id}')">${escapeHtml(f.label)}</button>`
+      ).join('');
+    }
+
+    function renderCard(p) {
+      const u = I18N[lang];
+      const t = p[lang];
+      const isCore = p.tier === 'core';
+      return `
+        <article class="card ${isCore ? 'core' : 'support'}">
+          <div class="card-top">
+            <span class="card-num">BP-${escapeHtml(p.num)}</span>
+            <span class="card-cat">${escapeHtml(t.cat)}</span>
+          </div>
+          <h3>${escapeHtml(t.title)}</h3>
+          <p class="card-problem">${escapeHtml(t.summary)}</p>
+          <div class="tags">
+            ${p.stack.map(s => `<span class="tag">${escapeHtml(s)}</span>`).join('')}
+          </div>
+          <div class="card-meta">
+            <span class="badge-ok">✓ ${p.tests} ${escapeHtml(u.tests_suffix)}</span>
+            <button class="cmd-inline" onclick="copyText('${escapeHtml(p.cmd)}')" title="Copy test command">${escapeHtml(p.cmd)}</button>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-primary" onclick="openModal('${escapeHtml(p.num)}')">${escapeHtml(u.btn_detail)}</button>
+            <a class="btn btn-sm" href="${TREE_URL}/${escapeHtml(p.slug)}" target="_blank" rel="noopener noreferrer">${escapeHtml(u.btn_code)}</a>
+            <a class="btn btn-sm btn-ghost" href="./lab.html">${escapeHtml(u.btn_lab)}</a>
+          </div>
+        </article>`;
+    }
+
+    function renderProjects() {
+      const u = I18N[lang];
+      const q = (document.getElementById('search-box').value || '').trim().toLowerCase();
+      const filtered = PROJECTS.filter(p => {
+        const matchCat = activeFilter === 'all' || p.cats.includes(activeFilter);
+        if (!matchCat) return false;
+        if (!q) return true;
+        const hay = [
+          p.num, p.slug, p.stack.join(' '), p.keyFiles.join(' '),
+          p.th.title, p.th.summary, p.th.cat, p.en.title, p.en.summary, p.en.cat
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      const container = document.getElementById('projects-container');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state">${escapeHtml(u.empty)}</div>`;
+        return;
+      }
+
+      const core = filtered.filter(p => p.tier === 'core');
+      const support = filtered.filter(p => p.tier === 'support');
+      let html = '';
+      if (core.length) {
+        html += `<div class="tier-label">${escapeHtml(u.tier_core)}</div><div class="grid-core">${core.map(renderCard).join('')}</div>`;
+      }
+      if (support.length) {
+        html += `<div class="tier-label">${escapeHtml(u.tier_support)}</div><div class="grid-support">${support.map(renderCard).join('')}</div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderReferenceTable() {
+      document.getElementById('ref-tbody').innerHTML = PROJECTS.map(p => {
+        const t = p[lang];
+        const primaryFile = p.keyFiles[0];
+        const extraCount = p.keyFiles.length - 1;
+        return `
+          <tr>
+            <td><span class="card-num">${escapeHtml(p.num)}</span></td>
+            <td>
+              <strong style="color:var(--text); cursor:pointer;" onclick="openModal('${escapeHtml(p.num)}')">${escapeHtml(t.title)}</strong>
+              <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${escapeHtml(t.cat)}</div>
+            </td>
+            <td style="color:var(--text-secondary);">${escapeHtml(t.whenToUse)}</td>
+            <td>
+              <a href="${REPO_URL}/blob/main/projects/${escapeHtml(p.slug)}/${escapeHtml(primaryFile)}" target="_blank" rel="noopener noreferrer" style="color:#bae6fd; font-size:11.5px; text-decoration:none;">
+                <code>${escapeHtml(primaryFile)}</code>
+              </a>
+              ${extraCount > 0 ? `<div style="font-size:11px; color:var(--muted);">+${extraCount} more files</div>` : ''}
+            </td>
+            <td>
+              <button class="cmd-inline" onclick="copyText('${escapeHtml(p.cmd)}')">${escapeHtml(p.cmd)}</button>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function openModal(num) {
+      const p = PROJECTS.find(x => x.num === num);
+      if (!p) return;
+      const u = I18N[lang];
+      const t = p[lang];
+      const folderUrl = `${TREE_URL}/${p.slug}`;
+      const testUrl = `${REPO_URL}/blob/main/projects/${p.slug}/${p.testFile}`;
+      const readmeUrl = `${REPO_URL}/blob/main/projects/${p.slug}/README.md`;
+
+      document.getElementById('m-num').textContent = `BP-${p.num} · ${t.cat}`;
+      document.getElementById('m-title').textContent = t.title;
+      document.getElementById('m-subtitle').textContent = t.subtitle;
+
+      const flowHtml = p.flow.map((node, i) =>
+        `<span class="flow-node">${escapeHtml(node)}</span>${i < p.flow.length - 1 ? '<span class="flow-arrow">→</span>' : ''}`
+      ).join('');
+
+      const filesHtml = p.keyFiles.map(f =>
+        `<li><a href="${REPO_URL}/blob/main/projects/${escapeHtml(p.slug)}/${escapeHtml(f)}" target="_blank" rel="noopener noreferrer" style="color:#bae6fd; text-decoration:none;"><code>${escapeHtml(f)}</code> ↗</a></li>`
+      ).join('');
+
+      const snippetEncoded = escapeHtml(p.snippet);
+      document.getElementById('m-body').innerHTML = `
+        <div class="cs-block">
+          <h4>${escapeHtml(u.m_problem)}</h4>
+          <p>${escapeHtml(t.problem)}</p>
+        </div>
+        <div class="cs-block">
+          <h4>${escapeHtml(u.m_arch)}</h4>
+          <div class="flow-strip">${flowHtml}</div>
+          <div class="tags" style="margin-top:10px;">${p.stack.map(s => `<span class="tag">${escapeHtml(s)}</span>`).join('')}</div>
+        </div>
+        <div class="cs-block">
+          <h4>${escapeHtml(u.m_decisions)}</h4>
+          <ul>${t.decisions.map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ul>
+        </div>
+        <div class="cs-block">
+          <h4>${escapeHtml(u.m_reuse)}</h4>
+          <ul style="margin-bottom:12px;">${filesHtml}</ul>
+          <div class="code-box">
+            <div class="code-box-head">
+              <span>QUICKSTART / VERIFY</span>
+              <button class="copy-btn" data-copy-snippet="${escapeHtml(p.num)}">${escapeHtml(u.copy)}</button>
+            </div>
+            <pre>${snippetEncoded}</pre>
+          </div>
+        </div>
+        <div class="cs-block">
+          <h4>${escapeHtml(u.m_checklist)}</h4>
+          <ul>${t.checklist.map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul>
+        </div>`;
+
+      const copyBtn = document.querySelector(`[data-copy-snippet="${p.num}"]`);
+      if (copyBtn) copyBtn.onclick = () => copyText(p.snippet);
+
+      document.getElementById('m-footer').innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <a class="btn btn-sm btn-primary" href="${folderUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(u.m_folder)}</a>
+          <a class="btn btn-sm" href="${readmeUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(u.m_readme)}</a>
+          <a class="btn btn-sm" href="${testUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(u.m_tests)}</a>
+        </div>
+        <a class="btn btn-sm btn-ghost" href="./lab.html">${escapeHtml(u.m_try_lab)}</a>`;
+
+      document.getElementById('cs-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('cs-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    setLang(lang);
   </script>
 </body>
 </html>

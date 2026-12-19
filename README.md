@@ -4,7 +4,9 @@ A collection of **9 clean-room, production-inspired open-source blueprints** cov
 
 > **Clean-Room Guarantee:** Every blueprint uses 100% synthetic retail/e-commerce sample data (`acme_retail`) and placeholder infrastructure configuration (`123456789012`, `ap-southeast-1`). Zero proprietary schemas, credentials, or production data.
 >
-> **Interactive Zero-Cost Playground:** Open [`docs/index.html`](./docs/index.html) locally or enable **GitHub Pages** (`Settings -> Pages -> Branch: main /docs`) to try all 9 blueprints interactively in the browser at **\$0 cost**.
+> **Portfolio & Reuse Playbook:** Open [`docs/index.html`](./docs/index.html) (or [live GitHub Pages](https://suphachai-sriwised.github.io/aws-data-platform-blueprints/)) for interview-ready case studies, architecture flows, trade-offs, and reusable commands.
+>
+> **Interactive Zero-Cost Playground:** Open [`docs/lab.html`](./docs/lab.html) (or [live Lab](https://suphachai-sriwised.github.io/aws-data-platform-blueprints/lab.html)) to try all 9 blueprints interactively in the browser at **\$0 cost**.
 
 ---
 
