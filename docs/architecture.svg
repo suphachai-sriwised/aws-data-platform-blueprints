@@ -1,77 +1,196 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 690" width="1120" height="690" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Thai', Helvetica, Arial, sans-serif">
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
     </marker>
-    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0ea5e9"/>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
     </marker>
   </defs>
 
-  <!-- Background -->
-  <rect width="920" height="520" rx="14" fill="#0f172a"/>
+  <!-- Canvas -->
+  <rect width="1120" height="690" rx="16" fill="#070b14"/>
+  <rect x="1" y="1" width="1118" height="688" rx="15" fill="none" stroke="#1e2d48" stroke-width="1"/>
 
-  <!-- Title -->
-  <text x="460" y="34" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="700" letter-spacing="0.5">AWS DATA PLATFORM &amp; AI ENGINEERING BLUEPRINTS</text>
+  <!-- Header -->
+  <text x="36" y="38" fill="#f8fafc" font-size="18" font-weight="800" letter-spacing="-0.2">AWS Data Platform &amp; Serverless Architecture</text>
+  <text x="36" y="58" fill="#8ea0bd" font-size="12">Clean-room reference reconstructed from real multi-layer CDK Lakehouse, dbt, Governance/MCP, and API Gateway patterns</text>
 
-  <!-- Layer 1: Ingest & Lakehouse -->
-  <rect x="28" y="52" width="864" height="114" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
-  <text x="44" y="74" fill="#38bdf8" font-size="12" font-weight="700" letter-spacing="0.6">1. INGEST &amp; LAKEHOUSE</text>
+  <!-- Legend -->
+  <g transform="translate(760, 26)">
+    <rect width="10" height="10" rx="2" fill="#0d182b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="16" y="9" fill="#cbd5e1" font-size="11">Core Data Plane</text>
+    <rect x="118" width="10" height="10" rx="2" fill="#13162b" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="134" y="9" fill="#cbd5e1" font-size="11">Govern &amp; Transform</text>
+    <rect x="252" width="10" height="10" rx="2" fill="#0c1f1a" stroke="#34d399" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="268" y="9" fill="#cbd5e1" font-size="11">Standalone / App Plane</text>
+  </g>
 
-  <rect x="44" y="86" width="380" height="64" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-  <text x="234" y="112" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">03 · Encoding Repair Kit</text>
-  <text x="234" y="132" text-anchor="middle" fill="#94a3b8" font-size="11">UTF-16LE / CP874 Zero-Loss CLI + Rollback Ledger</text>
+  <!-- ==================== ZONE 1: 4-LAYER LAKEHOUSE DATA PLANE ==================== -->
+  <rect x="28" y="80" width="1064" height="196" rx="12" fill="#0d1424" stroke="#253453" stroke-width="1.5"/>
+  <text x="46" y="103" fill="#38bdf8" font-size="11.5" font-weight="800" letter-spacing="0.8">DATA PLANE · MULTI-LAYER AWS LAKEHOUSE (BP-01 + BP-03)</text>
+  <text x="1072" y="103" text-anchor="end" fill="#64748b" font-size="10.5">Orchestrated by MWAA / Airflow DAGs (schedule: 0 2 * * *, max_active_runs: 1)</text>
 
-  <rect x="496" y="86" width="380" height="64" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-  <text x="686" y="112" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">01 · Metadata-Driven Iceberg Lakehouse</text>
-  <text x="686" y="132" text-anchor="middle" fill="#94a3b8" font-size="11">AWS CDK · Glue · Change-Only MERGE · Schema Drift</text>
+  <!-- Sources -->
+  <rect x="46" y="122" width="160" height="118" rx="9" fill="#111a2e" stroke="#36507d" stroke-width="1.2"/>
+  <text x="126" y="144" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">Sources</text>
+  <rect x="58" y="156" width="136" height="32" rx="6" fill="#0a101f" stroke="#253453"/>
+  <text x="126" y="176" text-anchor="middle" fill="#cbd5e1" font-size="10.5">ERP / Relational DB</text>
+  <text x="126" y="202" text-anchor="middle" fill="#7dd3fc" font-size="9.5">JDBC + predicate filter</text>
+  <rect x="58" y="210" width="136" height="22" rx="5" fill="#0a101f" stroke="#f59e0b" stroke-dasharray="3,2"/>
+  <text x="126" y="225" text-anchor="middle" fill="#fde68a" font-size="9.5">Legacy Export (BP-03 CLI)</text>
 
-  <!-- Arrow 03 -> 01 -->
-  <line x1="424" y1="118" x2="488" y2="118" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
-  <text x="460" y="110" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="600">Data Rescue</text>
+  <!-- Arrow Sources -> Raw -->
+  <line x1="206" y1="181" x2="236" y2="181" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-sky)"/>
 
-  <!-- Layer 2: Transform, Govern & DataOps -->
-  <rect x="28" y="196" width="864" height="114" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
-  <text x="44" y="218" fill="#a78bfa" font-size="12" font-weight="700" letter-spacing="0.6">2. TRANSFORM, GOVERN &amp; DATAOPS</text>
+  <!-- Layer: RAW -->
+  <rect x="242" y="122" width="182" height="118" rx="9" fill="#0d182b" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="256" y="142" fill="#38bdf8" font-size="11" font-weight="800">LAYER 1 · RAW</text>
+  <text x="256" y="161" fill="#f1f5f9" font-size="11.5" font-weight="700">S3 Raw + Glue Catalog</text>
+  <text x="256" y="179" fill="#94a3b8" font-size="10">raw_etl_job (Python Shell /</text>
+  <text x="256" y="193" fill="#94a3b8" font-size="10">Glue 4.0) · SSE-S3 · SSL</text>
+  <rect x="256" y="204" width="154" height="24" rx="5" fill="#070b14" stroke="#253453"/>
+  <text x="333" y="220" text-anchor="middle" fill="#7dd3fc" font-size="9.5">_sync_year/month/day</text>
 
-  <rect x="44" y="230" width="380" height="64" rx="8" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
-  <text x="234" y="256" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">07 · Self-Service dbt Dataset Factory</text>
-  <text x="234" y="276" text-anchor="middle" fill="#94a3b8" font-size="11">Model Scaffolder · Naming Guards · DuckDB PR CI</text>
+  <!-- Arrow Raw -> Curated -->
+  <line x1="424" y1="181" x2="454" y2="181" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-sky)"/>
 
-  <rect x="496" y="230" width="380" height="64" rx="8" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
-  <text x="686" y="256" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">02 · Governed Analytics &amp; MCP Server</text>
-  <text x="686" y="276" text-anchor="middle" fill="#94a3b8" font-size="11">Redshift RLS/DDM · Glue DQDL · Identity-Aware MCP</text>
+  <!-- Layer: CURATED -->
+  <rect x="460" y="122" width="206" height="118" rx="9" fill="#0d182b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="474" y="142" fill="#38bdf8" font-size="11" font-weight="800">LAYER 2 · CURATED</text>
+  <text x="474" y="161" fill="#f1f5f9" font-size="11.5" font-weight="700">Iceberg / Hudi Lakehouse</text>
+  <text x="474" y="179" fill="#94a3b8" font-size="10">curator_etl_job (Glue 4.0 PySpark)</text>
+  <text x="474" y="193" fill="#94a3b8" font-size="10">Bloom index · AQE · Change-only</text>
+  <rect x="474" y="204" width="178" height="24" rx="5" fill="#070b14" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="563" y="220" text-anchor="middle" fill="#bae6fd" font-size="9.5">BatchHealthCheck ≥ 80% + Drift</text>
 
-  <!-- Arrow 01 -> 02 and 07 -> 02 -->
-  <line x1="686" y1="150" x2="686" y2="222" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="424" y1="262" x2="488" y2="262" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <!-- Arrow Curated -> Refined -->
+  <line x1="666" y1="181" x2="696" y2="181" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-sky)"/>
 
-  <!-- Layer 3: Serve (AI, ChatOps, FinOps, APIs & Portal) -->
-  <rect x="28" y="340" width="864" height="156" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
-  <text x="44" y="362" fill="#34d399" font-size="12" font-weight="700" letter-spacing="0.6">3. AI, CHATOPS, FINOPS, APIS &amp; PORTAL</text>
+  <!-- Layer: REFINED -->
+  <rect x="702" y="122" width="180" height="118" rx="9" fill="#0d182b" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="716" y="142" fill="#38bdf8" font-size="11" font-weight="800">LAYER 3 · REFINED</text>
+  <text x="716" y="161" fill="#f1f5f9" font-size="11.5" font-weight="700">Domain Models &amp; Views</text>
+  <text x="716" y="179" fill="#94a3b8" font-size="10">refiner_etl_job · dbt marts</text>
+  <text x="716" y="193" fill="#94a3b8" font-size="10">Conformed dims &amp; facts</text>
+  <rect x="716" y="204" width="152" height="24" rx="5" fill="#070b14" stroke="#253453"/>
+  <text x="792" y="220" text-anchor="middle" fill="#7dd3fc" font-size="9.5">LF-Tag: domain + layer</text>
 
-  <!-- Row 1 of Layer 3 (3 cards) -->
-  <rect x="44" y="374" width="268" height="48" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.4"/>
-  <text x="178" y="395" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">04 · GenAI Text-to-SQL &amp; Forecast</text>
-  <text x="178" y="411" text-anchor="middle" fill="#94a3b8" font-size="10">Bedrock · Read-Only SQL · TH/EN</text>
+  <!-- Arrow Refined -> Production -->
+  <line x1="882" y1="181" x2="912" y2="181" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-sky)"/>
 
-  <rect x="326" y="374" width="268" height="48" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.4"/>
-  <text x="460" y="395" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">05 · ChatOps BI QuickSight Bot</text>
-  <text x="460" y="411" text-anchor="middle" fill="#94a3b8" font-size="10">Regional KPIs · LINE / Slack Cards</text>
+  <!-- Layer: PRODUCTION -->
+  <rect x="918" y="122" width="156" height="118" rx="9" fill="#0d182b" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="932" y="142" fill="#38bdf8" font-size="11" font-weight="800">LAYER 4 · PRODUCTION</text>
+  <text x="932" y="161" fill="#f1f5f9" font-size="11.5" font-weight="700">Serving Zone</text>
+  <text x="932" y="179" fill="#94a3b8" font-size="10">Persona-scoped tables</text>
+  <text x="932" y="193" fill="#94a3b8" font-size="10">&amp; BI-ready views</text>
+  <rect x="932" y="204" width="128" height="24" rx="5" fill="#070b14" stroke="#22c55e" stroke-opacity="0.5"/>
+  <text x="996" y="220" text-anchor="middle" fill="#86efac" font-size="9.5">LF-Tag: sensitivity</text>
 
-  <rect x="608" y="374" width="268" height="48" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.4"/>
-  <text x="742" y="395" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">06 · AWS FinOps Cost Reporter</text>
-  <text x="742" y="411" text-anchor="middle" fill="#94a3b8" font-size="10">Cost-Center Rollup · Spike Alerts</text>
+  <!-- Bottom note inside Zone 1 -->
+  <text x="46" y="261" fill="#8ea0bd" font-size="10">BP-03 Encoding Repair CLI runs offline before ingest when legacy ODBC emits UTF-16LE / CP874 mojibake · dry-run scan + round-trip check + SHA-256 ledger.json</text>
 
-  <!-- Row 2 of Layer 3 (2 cards centered) -->
-  <rect x="158" y="434" width="286" height="48" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.4"/>
-  <text x="301" y="455" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">08 · Resilient API Gateway &amp; OTP</text>
-  <text x="301" y="471" text-anchor="middle" fill="#94a3b8" font-size="10">Country Sender ID · Retry · OAuth2</text>
+  <!-- ==================== ZONE 2: CROSS-CUTTING PLATFORM, GOVERNANCE & DBT ==================== -->
+  <rect x="28" y="294" width="1064" height="156" rx="12" fill="#101325" stroke="#312e59" stroke-width="1.5"/>
+  <text x="46" y="317" fill="#a78bfa" font-size="11.5" font-weight="800" letter-spacing="0.8">PLATFORM, GOVERNANCE &amp; DATAOPS (CDK LIBS · BP-02 · BP-07)</text>
+  <text x="1072" y="317" text-anchor="end" fill="#64748b" font-size="10.5">Multi-Env Deployments: network → dev / uat / pro</text>
 
-  <rect x="476" y="434" width="286" height="48" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.4"/>
-  <text x="619" y="455" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">09 · Data Portal &amp; CMS API</text>
-  <text x="619" y="471" text-anchor="middle" fill="#94a3b8" font-size="10">RBAC · Publish Lifecycle · Audit Log</text>
+  <!-- CDK Foundation -->
+  <rect x="46" y="332" width="246" height="100" rx="9" fill="#13162b" stroke="#a78bfa" stroke-width="1.3"/>
+  <text x="60" y="353" fill="#f1f5f9" font-size="12" font-weight="700">AWS CDK Platform Stacks</text>
+  <text x="60" y="372" fill="#cbd5e1" font-size="10">• stacks: raw, curated, refined, production</text>
+  <text x="60" y="387" fill="#cbd5e1" font-size="10">• cross-cutting: infra, persona, mwaa, monitoring</text>
+  <text x="60" y="402" fill="#a78bfa" font-size="9.5">libs: datalake_stack · bucket · db · table · view</text>
+  <text x="60" y="417" fill="#94a3b8" font-size="9.5">CloudWatch Alerts + SNS + job-limit checks</text>
 
-  <!-- Vertical connector from Layer 2 -> Layer 3 -->
-  <line x1="686" y1="294" x2="686" y2="334" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <!-- Governance & Lake Formation -->
+  <rect x="308" y="332" width="248" height="100" rx="9" fill="#13162b" stroke="#a78bfa" stroke-width="1.3"/>
+  <text x="322" y="353" fill="#f1f5f9" font-size="12" font-weight="700">Lake Formation &amp; Redshift Gov</text>
+  <text x="322" y="372" fill="#cbd5e1" font-size="10">• LF-Tags TBAC (lf_tag / lf_permission)</text>
+  <text x="322" y="387" fill="#cbd5e1" font-size="10">• Redshift RLS &amp; DDM SQL Compiler (BP-02)</text>
+  <text x="322" y="402" fill="#cbd5e1" font-size="10">• Consent-flag filtering (PDPA / GDPR)</text>
+  <text x="322" y="417" fill="#a78bfa" font-size="9.5">Glue DQDL Ruleset Compiler (dqdl_compiler.py)</text>
+
+  <!-- dbt 4-Layer & Factory -->
+  <rect x="572" y="332" width="248" height="100" rx="9" fill="#13162b" stroke="#a78bfa" stroke-width="1.3"/>
+  <text x="586" y="353" fill="#f1f5f9" font-size="12" font-weight="700">4-Layer dbt &amp; CI Factory (BP-07)</text>
+  <text x="586" y="372" fill="#cbd5e1" font-size="10">• raw → curated → refined → production</text>
+  <text x="586" y="387" fill="#cbd5e1" font-size="10">• Custom schema-name macro + row-count tests</text>
+  <text x="586" y="402" fill="#cbd5e1" font-size="10">• Scaffolder: stg_ / int_ / mart_ + schema.yml</text>
+  <text x="586" y="417" fill="#a78bfa" font-size="9.5">PR Check: DuckDB CI · Deploy: manual dispatch</text>
+
+  <!-- Identity-Aware MCP -->
+  <rect x="836" y="332" width="238" height="100" rx="9" fill="#13162b" stroke="#a78bfa" stroke-width="1.3"/>
+  <text x="850" y="353" fill="#f1f5f9" font-size="12" font-weight="700">Governed MCP Server (BP-02)</text>
+  <text x="850" y="372" fill="#cbd5e1" font-size="10">• JSON-RPC 2.0 stdio (run_mcp_stdio.py)</text>
+  <text x="850" y="387" fill="#cbd5e1" font-size="10">• search_business_glossary</text>
+  <text x="850" y="402" fill="#cbd5e1" font-size="10">• query_certified_metric (persona RBAC)</text>
+  <text x="850" y="417" fill="#fca5a5" font-size="9.5">Fail-closed: AccessDeniedError</text>
+
+  <!-- Vertical flow connectors Zone 1 -> Zone 2 -->
+  <line x1="563" y1="240" x2="563" y2="294" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+  <line x1="996" y1="240" x2="955" y2="332" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#arr-indigo)"/>
+  <text x="1006" y="286" fill="#a78bfa" font-size="9.5">Certified metrics</text>
+
+  <!-- ==================== ZONE 3: SERVING, AI & APPLICATION PLANE ==================== -->
+  <!-- Left: Analytics & AI Consumers (connected to Data/Gov) -->
+  <rect x="28" y="472" width="548" height="186" rx="12" fill="#0b171b" stroke="#1e4940" stroke-width="1.5"/>
+  <text x="46" y="495" fill="#34d399" font-size="11.5" font-weight="800" letter-spacing="0.8">ANALYTICS, GENAI &amp; FINOPS CONSUMERS</text>
+
+  <rect x="46" y="510" width="166" height="130" rx="8" fill="#0f1d22" stroke="#34d399" stroke-width="1.2"/>
+  <text x="58" y="531" fill="#f1f5f9" font-size="11.5" font-weight="700">BP-04 · GenAI SQL Bot</text>
+  <text x="58" y="549" fill="#94a3b8" font-size="9.8">Read-Only SQL Guardrail</text>
+  <text x="58" y="563" fill="#94a3b8" font-size="9.8">(32 blocked DDL/DML,</text>
+  <text x="58" y="577" fill="#94a3b8" font-size="9.8">no comments/stacked ;)</text>
+  <text x="58" y="597" fill="#86efac" font-size="9.5">OLS Linear Forecast</text>
+  <text x="58" y="611" fill="#64748b" font-size="9">TH/EN executive summary</text>
+
+  <rect x="224" y="510" width="162" height="130" rx="8" fill="#0f1d22" stroke="#34d399" stroke-width="1.2"/>
+  <text x="236" y="531" fill="#f1f5f9" font-size="11.5" font-weight="700">BP-05 · ChatOps BI</text>
+  <text x="236" y="549" fill="#94a3b8" font-size="9.8">Regional Sales KPI</text>
+  <text x="236" y="563" fill="#94a3b8" font-size="9.8">Aggregator (Athena /</text>
+  <text x="236" y="577" fill="#94a3b8" font-size="9.8">QuickSight pattern)</text>
+  <text x="236" y="597" fill="#86efac" font-size="9.5">LINE Flex / Slack Card</text>
+  <text x="236" y="611" fill="#64748b" font-size="9">Target attainment tracking</text>
+
+  <rect x="398" y="510" width="160" height="130" rx="8" fill="#0f1d22" stroke="#34d399" stroke-width="1.2"/>
+  <text x="410" y="531" fill="#f1f5f9" font-size="11.5" font-weight="700">BP-06 · FinOps</text>
+  <text x="410" y="549" fill="#94a3b8" font-size="9.8">Cost-Center Tag Rollup</text>
+  <text x="410" y="563" fill="#94a3b8" font-size="9.8">Isolates untagged spend</text>
+  <text x="410" y="577" fill="#94a3b8" font-size="9.8">as "unallocated"</text>
+  <text x="410" y="597" fill="#fde68a" font-size="9.5">MoM ≥ 20% Spike Alert</text>
+  <text x="410" y="611" fill="#64748b" font-size="9">Markdown/JSON reports</text>
+
+  <!-- Vertical connector Zone 2 -> Analytics Consumers -->
+  <line x1="305" y1="450" x2="305" y2="472" stroke="#34d399" stroke-width="1.6" marker-end="url(#arr-green)"/>
+
+  <!-- Right: Independent Application Plane (NOT connected downstream of Redshift!) -->
+  <rect x="596" y="472" width="496" height="186" rx="12" fill="#0c151f" stroke="#2c445c" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="614" y="495" fill="#7dd3fc" font-size="11.5" font-weight="800" letter-spacing="0.8">APPLICATION &amp; API PLANE (INDEPENDENT SERVICES)</text>
+
+  <rect x="614" y="510" width="224" height="130" rx="8" fill="#101b29" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="626" y="531" fill="#f1f5f9" font-size="11.5" font-weight="700">BP-08 · API Gateway &amp; OTP</text>
+  <text x="626" y="549" fill="#94a3b8" font-size="9.8">CDK + Chalice · api-conf.yaml</text>
+  <text x="626" y="563" fill="#94a3b8" font-size="9.8">Multi-client Cognito + OAuth2</text>
+  <text x="626" y="577" fill="#94a3b8" font-size="9.8">path scopes + token logout</text>
+  <text x="626" y="597" fill="#7dd3fc" font-size="9.5">403 Scope · 422 E.164 Guard</text>
+  <text x="626" y="611" fill="#64748b" font-size="9">Country sender-ID + fallback retry</text>
+
+  <rect x="850" y="510" width="224" height="130" rx="8" fill="#101b29" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="862" y="531" fill="#f1f5f9" font-size="11.5" font-weight="700">BP-09 · Data Portal &amp; CMS</text>
+  <text x="862" y="549" fill="#94a3b8" font-size="9.8">Django / Chalice REST API</text>
+  <text x="862" y="563" fill="#94a3b8" font-size="9.8">RBAC: viewer / editor / admin</text>
+  <text x="862" y="577" fill="#94a3b8" font-size="9.8">draft → published → archived</text>
+  <text x="862" y="597" fill="#7dd3fc" font-size="9.5">Paginated Catalog &amp; Reports</text>
+  <text x="862" y="611" fill="#64748b" font-size="9">Immutable audit trail + export dedup</text>
+
+  <!-- Footer Note -->
+  <text x="560" y="676" text-anchor="middle" fill="#64748b" font-size="10">100% Clean-Room &amp; Anonymized — zero proprietary client names, credentials, account IDs, or production schemas</text>
 </svg>

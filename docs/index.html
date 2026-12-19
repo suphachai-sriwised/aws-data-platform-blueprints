@@ -23,8 +23,6 @@
       --indigo: #818cf8;
       --green: #22c55e;
       --green-soft: rgba(34, 197, 94, 0.14);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
       --radius: 14px;
       --radius-sm: 9px;
       --max-w: 1120px;
@@ -45,17 +43,17 @@
     }
 
     a { color: inherit; }
-    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.92em; color: #bae6fd; }
 
-    /* Top Nav */
+    /* Nav */
     .nav {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(7, 11, 20, 0.84);
+      background: rgba(7, 11, 20, 0.86);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(37, 52, 83, 0.7);
+      border-bottom: 1px solid rgba(37, 52, 83, 0.72);
     }
     .nav-inner {
       max-width: var(--max-w);
@@ -73,7 +71,6 @@
       text-decoration: none;
       font-weight: 700;
       font-size: 14px;
-      letter-spacing: -0.01em;
       white-space: nowrap;
     }
     .brand-dot {
@@ -85,15 +82,11 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       font-size: 13px;
       color: var(--muted);
     }
-    .nav-links a {
-      text-decoration: none;
-      transition: color 0.15s;
-      white-space: nowrap;
-    }
+    .nav-links a { text-decoration: none; transition: color 0.15s; white-space: nowrap; }
     .nav-links a:hover { color: var(--text); }
     .nav-right { display: flex; align-items: center; gap: 8px; }
     .lang-switch {
@@ -110,539 +103,219 @@
     }
     .lang-btn.active { background: var(--accent); color: #070b14; }
 
-    /* Container */
-    .container {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
 
     /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 9px 15px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.15s ease;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 15px; border-radius: var(--radius-sm);
+      font-size: 13px; font-weight: 600; text-decoration: none;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
     }
     .btn:hover { border-color: var(--accent); background: var(--card-hover); }
-    .btn-primary {
-      background: var(--accent);
-      color: #06101d;
-      border-color: var(--accent);
-    }
+    .btn-primary { background: var(--accent); color: #06101d; border-color: var(--accent); }
     .btn-primary:hover { background: #7dd3fc; border-color: #7dd3fc; }
     .btn-sm { padding: 6px 11px; font-size: 12px; }
     .btn-ghost { background: transparent; }
 
     /* Hero */
-    .hero {
-      padding: 52px 0 34px;
-      border-bottom: 1px solid rgba(37, 52, 83, 0.55);
-    }
+    .hero { padding: 52px 0 36px; border-bottom: 1px solid rgba(37, 52, 83, 0.55); }
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 600; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
     }
     .hero h1 {
       margin: 0 0 14px;
       font-size: clamp(28px, 4.4vw, 44px);
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      max-width: 820px;
+      line-height: 1.15; letter-spacing: -0.025em; max-width: 820px;
     }
     .hero-sub {
       margin: 0 0 24px;
       font-size: clamp(14.5px, 1.7vw, 17px);
-      color: var(--text-secondary);
-      max-width: 760px;
+      color: var(--text-secondary); max-width: 760px;
     }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 28px;
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .stat-card {
       background: rgba(17, 26, 46, 0.72);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+      border-radius: 12px; padding: 14px 16px;
     }
-    .stat-val {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
+    .stat-val { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
     .stat-val.accent { color: var(--accent); }
     .stat-val.green { color: var(--green); }
-    .stat-lbl {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
     /* Sections */
     section { padding: 40px 0; }
     .sec-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 12px; margin-bottom: 20px;
     }
     .sec-kicker {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 4px;
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--accent); margin-bottom: 4px;
     }
-    .sec-head h2 {
-      margin: 0;
-      font-size: clamp(20px, 2.5vw, 26px);
-      letter-spacing: -0.02em;
+    .sec-head h2 { margin: 0; font-size: clamp(20px, 2.5vw, 26px); letter-spacing: -0.02em; }
+    .sec-desc { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); max-width: 720px; }
+
+    /* Architecture */
+    .arch-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
     }
-    .sec-desc {
-      margin: 4px 0 0;
-      font-size: 13.5px;
-      color: var(--muted);
-      max-width: 680px;
+    .arch-img-wrap {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      overflow-x: auto;
+    }
+    .arch-img-wrap img { display: block; width: 100%; min-width: 740px; height: auto; }
+    .arch-caption {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-top: 12px; font-size: 12.5px; color: var(--muted);
     }
 
     /* Filter Bar */
     .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 20px;
-      padding: 12px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      margin-bottom: 18px; padding: 12px;
+      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius);
     }
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .pill {
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
+      border: 1px solid var(--border); background: transparent; color: var(--muted);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
     }
     .pill:hover { color: var(--text); border-color: var(--border-strong); }
-    .pill.active {
-      background: var(--accent);
-      color: #06101d;
-      border-color: var(--accent);
-    }
+    .pill.active { background: var(--accent); color: #06101d; border-color: var(--accent); }
     .search-input {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: var(--radius-sm);
-      padding: 8px 12px;
-      font-size: 13px;
-      min-width: 240px;
-      outline: none;
-      font-family: inherit;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      border-radius: var(--radius-sm); padding: 8px 12px; font-size: 13px;
+      min-width: 240px; outline: none; font-family: inherit;
     }
     .search-input:focus { border-color: var(--accent); }
 
-    /* Cards Grid */
+    /* Grids */
     .tier-label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-secondary);
+      display: flex; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 700; color: var(--text-secondary);
       margin: 26px 0 14px;
     }
-    .tier-label::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-    .grid-core {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .grid-support {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
+    .tier-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .grid-core { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-support { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      display: flex; flex-direction: column; gap: 10px;
       transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
-      background: var(--card-hover);
-    }
+    .card:hover { transform: translateY(-2px); border-color: var(--border-strong); background: var(--card-hover); }
     .card.core {
       border-color: rgba(56, 189, 248, 0.3);
       background: linear-gradient(180deg, rgba(21, 32, 56, 0.98), rgba(16, 25, 44, 0.98));
     }
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .card-num {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 8px;
-      border-radius: 6px;
+      font-size: 11px; font-weight: 800; color: var(--accent);
+      background: var(--accent-soft); padding: 3px 8px; border-radius: 6px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-    .card-cat {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .card h3 {
-      margin: 0;
-      font-size: 17px;
-      line-height: 1.3;
-      letter-spacing: -0.015em;
-    }
+    .card-cat { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .card h3 { margin: 0; font-size: 17px; line-height: 1.3; letter-spacing: -0.015em; }
     .card.support h3 { font-size: 15.5px; }
-    .card-problem {
-      margin: 0;
-      font-size: 13px;
-      color: var(--text-secondary);
-      flex: 1;
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
+    .card-summary { margin: 0; font-size: 13px; color: var(--text-secondary); flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; }
     .tag {
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 6px;
+      font-size: 11px; padding: 2px 7px; border-radius: 6px;
       background: rgba(7, 11, 20, 0.65);
       border: 1px solid rgba(54, 80, 125, 0.55);
       color: var(--text-secondary);
     }
     .card-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--muted);
-      padding-top: 8px;
-      border-top: 1px solid rgba(37, 52, 83, 0.7);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11.5px; color: var(--muted);
+      padding-top: 8px; border-top: 1px solid rgba(37, 52, 83, 0.7);
     }
     .badge-ok {
-      color: #86efac;
-      background: var(--green-soft);
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
+      color: #86efac; background: var(--green-soft);
+      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
     }
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 2px;
-    }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 2px; }
 
-    /* Architecture Section */
-    .arch-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      overflow: hidden;
-    }
-    .arch-img-wrap {
-      background: #0a101f;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      overflow-x: auto;
-    }
-    .arch-img-wrap img {
-      display: block;
-      width: 100%;
-      min-width: 680px;
-      height: auto;
-    }
-    .arch-caption {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    /* Quick Reference Table */
-    .table-wrap {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow-x: auto;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-      min-width: 720px;
-    }
-    th, td {
-      text-align: left;
-      padding: 11px 14px;
-      border-bottom: 1px solid rgba(37, 52, 83, 0.7);
-      vertical-align: top;
-    }
-    th {
-      background: var(--surface);
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    tr:last-child td { border-bottom: none; }
-    .cmd-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 11.5px;
-      color: #bae6fd;
-      cursor: pointer;
-    }
-    .cmd-inline:hover { border-color: var(--accent); }
-
-    /* Modal / Case Study Drawer */
+    /* Modal */
     .modal-bg {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(3, 7, 18, 0.8);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      padding: 20px;
-      overflow-y: auto;
-      align-items: flex-start;
-      justify-content: center;
+      display: none; position: fixed; inset: 0; z-index: 60;
+      background: rgba(3, 7, 18, 0.82);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      padding: 20px; overflow-y: auto; align-items: flex-start; justify-content: center;
     }
     .modal-bg.open { display: flex; }
     .modal {
-      width: 100%;
-      max-width: 820px;
+      width: 100%; max-width: 860px;
       background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      margin: 20px auto;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border-radius: 16px; margin: 18px auto; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
     }
     .modal-hdr {
-      padding: 18px 22px;
-      background: var(--surface);
+      padding: 18px 22px; background: var(--surface);
       border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
     }
     .modal-hdr h3 { margin: 6px 0 4px; font-size: 20px; line-height: 1.25; }
     .modal-hdr p { margin: 0; font-size: 13px; color: var(--muted); }
     .close-btn {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      width: 34px; height: 34px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 18px;
-      flex-shrink: 0;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text-secondary);
+      width: 34px; height: 34px; border-radius: 8px; cursor: pointer; font-size: 18px; flex-shrink: 0;
     }
     .close-btn:hover { border-color: var(--accent); color: var(--text); }
-    .modal-body { padding: 20px 22px; display: flex; flex-direction: column; gap: 18px; }
+    .modal-body { padding: 20px 22px; display: flex; flex-direction: column; gap: 16px; }
     .cs-block {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
     }
     .cs-block h4 {
-      margin: 0 0 8px;
-      font-size: 12.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
+      margin: 0 0 8px; font-size: 12px; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--accent);
     }
     .cs-block p, .cs-block li { font-size: 13.5px; color: var(--text-secondary); margin: 0; }
     .cs-block ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
-    .flow-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
+    .diagram-wrap {
+      background: #070b14; border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px; overflow-x: auto;
     }
-    .flow-node {
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-weight: 600;
-    }
-    .flow-arrow { color: var(--accent); font-weight: 800; }
-    .code-box {
-      background: #040812;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-    .code-box-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 12px;
-      background: #0c1426;
-      border-bottom: 1px solid var(--border);
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-    .code-box pre {
-      margin: 0;
-      padding: 12px;
-      font-size: 12px;
-      line-height: 1.5;
-      color: #e2e8f0;
-      overflow-x: auto;
-      white-space: pre;
-    }
-    .copy-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 11px;
-      cursor: pointer;
-    }
-    .copy-btn:hover { border-color: var(--accent); color: var(--text); }
+    .diagram-wrap svg { display: block; width: 100%; min-width: 640px; height: auto; }
     .modal-footer {
-      padding: 14px 22px;
-      background: var(--surface);
+      padding: 14px 22px; background: var(--surface);
       border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     }
     .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      background: var(--bg-elevated);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      color: var(--muted);
-      font-size: 14px;
+      text-align: center; padding: 40px 20px;
+      background: var(--bg-elevated); border: 1px dashed var(--border);
+      border-radius: var(--radius); color: var(--muted); font-size: 14px;
     }
 
     /* Footer */
     footer {
       border-top: 1px solid rgba(37, 52, 83, 0.7);
-      padding: 26px 0 40px;
-      color: var(--muted);
-      font-size: 12.5px;
+      padding: 26px 0 40px; color: var(--muted); font-size: 12.5px;
     }
     .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
     }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 80;
-      background: var(--surface);
-      border: 1px solid var(--green);
-      color: #86efac;
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 600;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all 0.2s ease;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 900px) {
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -665,10 +338,9 @@
         <span class="brand-dot">SS</span>
         <span>Suphachai Sriwised</span>
       </a>
-      <div class="nav-links" id="nav-links">
-        <a href="#case-studies" data-i18n="nav_cases">Case Studies</a>
+      <div class="nav-links">
         <a href="#architecture" data-i18n="nav_arch">Architecture</a>
-        <a href="#reference" data-i18n="nav_ref">Reuse Playbook</a>
+        <a href="#case-studies" data-i18n="nav_cases">Case Studies</a>
         <a href="./lab.html" data-i18n="nav_lab">Interactive Lab ↗</a>
       </div>
       <div class="nav-right">
@@ -682,21 +354,39 @@
   </nav>
 
   <main id="top" class="container">
-    <!-- Hero -->
     <header class="hero">
       <div class="eyebrow" id="hero-eyebrow"></div>
       <h1 id="hero-title"></h1>
       <p class="hero-sub" id="hero-sub"></p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#case-studies" id="cta-cases"></a>
+        <a class="btn btn-primary" href="#architecture" id="cta-arch"></a>
+        <a class="btn" href="#case-studies" id="cta-cases"></a>
         <a class="btn" href="./lab.html" id="cta-lab"></a>
-        <a class="btn" href="#reference" id="cta-ref"></a>
         <a class="btn btn-ghost" href="https://github.com/suphachai-sriwised/aws-data-platform-blueprints" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
       </div>
       <div class="stats-grid" id="stats-grid"></div>
     </header>
 
-    <!-- Case Studies -->
+    <section id="architecture">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" id="arch-kicker"></div>
+          <h2 id="arch-title"></h2>
+          <p class="sec-desc" id="arch-desc"></p>
+        </div>
+        <a class="btn btn-sm" href="./architecture.svg" target="_blank" rel="noopener noreferrer" id="arch-open"></a>
+      </div>
+      <div class="arch-card">
+        <div class="arch-img-wrap">
+          <img src="./architecture.svg" alt="AWS Data Platform & Serverless Architecture" />
+        </div>
+        <div class="arch-caption">
+          <span id="arch-note"></span>
+          <a class="btn btn-sm" href="./lab.html" id="arch-lab-btn"></a>
+        </div>
+      </div>
+    </section>
+
     <section id="case-studies">
       <div class="sec-head">
         <div>
@@ -713,65 +403,18 @@
 
       <div id="projects-container"></div>
     </section>
-
-    <!-- Architecture Map -->
-    <section id="architecture">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker" id="arch-kicker"></div>
-          <h2 id="arch-title"></h2>
-          <p class="sec-desc" id="arch-desc"></p>
-        </div>
-        <a class="btn btn-sm" href="./architecture.svg" target="_blank" rel="noopener noreferrer" id="arch-open"></a>
-      </div>
-      <div class="arch-card">
-        <div class="arch-img-wrap">
-          <img src="./architecture.svg" alt="End-to-End AWS Data Platform Architecture Map" />
-        </div>
-        <div class="arch-caption">
-          <span id="arch-note"></span>
-          <a class="btn btn-sm" href="./lab.html" id="arch-lab-btn"></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quick Reference / Reuse Playbook -->
-    <section id="reference">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker" id="ref-kicker"></div>
-          <h2 id="ref-title"></h2>
-          <p class="sec-desc" id="ref-desc"></p>
-        </div>
-        <button class="btn btn-sm" onclick="copyText('make test')" id="ref-copy-all"></button>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th id="th-pattern"></th>
-              <th id="th-use"></th>
-              <th id="th-files"></th>
-              <th id="th-cmd"></th>
-            </tr>
-          </thead>
-          <tbody id="ref-tbody"></tbody>
-        </table>
-      </div>
-    </section>
   </main>
 
   <footer>
     <div class="container footer-inner">
       <div>
-        <strong style="color:var(--text);">Suphachai Sriwised</strong> · AWS Data Platform &amp; AI Engineering Blueprints · MIT License
+        <strong style="color:var(--text);">Suphachai Sriwised</strong> · AWS Data Platform &amp; AI Engineering Portfolio · Clean-Room Edition
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:14px;">
         <a href="https://github.com/suphachai-sriwised/aws-data-platform-blueprints" target="_blank" rel="noopener noreferrer">Source Repo</a>
         <a href="https://github.com/suphachai-sriwised/aws-data-platform-blueprints/actions" target="_blank" rel="noopener noreferrer">CI Status</a>
-        <a href="./lab.html">Interactive Lab</a>
         <a href="./architecture.svg" target="_blank" rel="noopener noreferrer">Architecture SVG</a>
+        <a href="./lab.html">Interactive Lab</a>
       </div>
     </div>
   </footer>
@@ -792,8 +435,6 @@
     </div>
   </div>
 
-  <div id="toast" class="toast"></div>
-
   <script>
     const REPO_URL = 'https://github.com/suphachai-sriwised/aws-data-platform-blueprints';
     const TREE_URL = `${REPO_URL}/tree/main/projects`;
@@ -803,32 +444,37 @@
 
     const I18N = {
       th: {
-        nav_cases: 'ผลงานหลัก',
         nav_arch: 'สถาปัตยกรรม',
-        nav_ref: 'คู่มือใช้งานซ้ำ',
+        nav_cases: 'ผลงานหลัก',
         nav_lab: 'Interactive Lab ↗',
         nav_try: 'ทดลองเล่น Lab',
-        eyebrow: '● Portfolio · Architecture Archive · Reuse Playbook',
-        hero_title: 'AWS Data Platform & AI Engineering Blueprints',
-        hero_sub: 'รวม 9 Case Study เชิงวิศวกรรมแบบ Clean-Room (ไม่มีข้อมูลองค์กร) สำหรับใช้สัมภาษณ์งาน ทบทวนสถาปัตยกรรม และหยิบโค้ด/Pattern ไปใช้ซ้ำได้จริง ทุกโปรเจกต์แยกโครงสร้างชัดเจนพร้อม Offline Unit Tests 46 เคส',
+        eyebrow: '● Data Platform Engineer · AWS CDK · Lakehouse · Governance · Serverless',
+        hero_title: 'AWS Data Platform & AI Engineering Portfolio',
+        hero_sub: 'รวม Case Studies แบบ Clean-Room ที่ถอดแบบจากสถาปัตยกรรมที่สร้างและดูแลจริง — Lakehouse 4 ชั้น (raw → curated → refined → production), AWS CDK multi-env, dbt, Lake Formation TBAC, Governance/MCP, และ Serverless API Gateway',
+        cta_arch: 'ดูสถาปัตยกรรมจริง',
         cta_cases: 'ดู Case Studies',
         cta_lab: 'เปิด Interactive Lab ↗',
-        cta_ref: 'คู่มือใช้งานซ้ำ (Cheat Sheet)',
         stats: [
-          { val: '9', cls: 'accent', lbl: 'Clean-Room Blueprints' },
-          { val: '4', cls: '', lbl: 'Core Flagship Case Studies' },
+          { val: '4 Layers', cls: 'accent', lbl: 'raw → curated → refined → production' },
+          { val: '9', cls: '', lbl: 'Clean-Room Case Studies' },
           { val: '46 / 46', cls: 'green', lbl: 'Unit Tests ผ่านบน CI (Python 3.12)' },
-          { val: '$0', cls: '', lbl: 'โฮสต์ฟรี & รันเทสต์แบบ Offline' }
+          { val: '100%', cls: '', lbl: 'Anonymized · Zero Client Data' }
         ],
-        cs_kicker: 'Engineering Archive',
-        cs_title: 'Case Studies & Reusable Blueprints',
-        cs_desc: 'จัดลำดับงานเรือธงสาย Data Platform / Lakehouse / Governance / GenAI ไว้ด้านบน คลิก “อ่าน Case Study” เพื่อดูปัญหา, Architecture flow, Trade-offs และคำสั่งพร้อมนำไปใช้ซ้ำ',
-        tier_core: '⭐ Core Data Platform Case Studies (งานเรือธง 01–04)',
-        tier_support: '🧰 Platform Tooling, DataOps & Supporting Systems (05–09)',
-        search_ph: 'ค้นหา เช่น Iceberg, dbt, RBAC, Thai, FinOps...',
+        arch_kicker: 'Real-World Architecture',
+        arch_title: 'Multi-Layer AWS Data Platform & App Plane',
+        arch_desc: 'ถอดแบบจากโครงสร้างที่ใช้งานจริง: แยก Data Plane (4 layers + MWAA + Glue 4.0) ออกจาก Governance/dbt และแยก Application Plane (API Gateway / Cognito / Data Portal) ไม่ลากเส้นเชื่อมปลอม',
+        arch_open: 'เปิดไฟล์ SVG เต็ม ↗',
+        arch_note: '100% Clean-Room Reference — ไม่มีชื่อลูกค้า, account ID, secret, หรือข้อมูลจริง',
+        arch_lab_btn: 'เปิดโหมดจำลองแชท Interactive ↗',
+        cs_kicker: 'Engineering Case Studies',
+        cs_title: 'เจาะลึกรายโปรเจกต์',
+        cs_desc: 'กด “อ่าน Case Study” เพื่อดูปัญหาจริง, Diagram สถาปัตยกรรมเฉพาะโปรเจกต์, การตัดสินใจทางวิศวกรรม (Trade-offs), และผลลัพธ์',
+        tier_core: '⭐ Core Platform & Data Architecture (01–04)',
+        tier_support: '🧰 Serving, DataOps, APIs & Supporting Systems (05–09)',
+        search_ph: 'ค้นหา เช่น Iceberg, Hudi, CDK, dbt, Cognito, RBAC...',
         filters: [
           { id: 'all', label: 'ทั้งหมด (9)' },
-          { id: 'core', label: 'Core Flagship (4)' },
+          { id: 'core', label: 'Core Platform (4)' },
           { id: 'lakehouse', label: 'Lakehouse & Quality' },
           { id: 'governance', label: 'Governance & AI' },
           { id: 'ops', label: 'DataOps & FinOps' },
@@ -836,62 +482,50 @@
         ],
         btn_detail: 'อ่าน Case Study',
         btn_code: 'ดูโค้ด ↗',
-        btn_lab: 'ลองเล่น',
+        btn_lab: 'Lab',
         tests_suffix: 'tests passing',
-        arch_kicker: 'System Overview',
-        arch_title: 'End-to-End Architecture Map',
-        arch_desc: 'ภาพรวมการเชื่อมโยงทั้ง 9 Blueprints ตั้งแต่ Ingestion, Iceberg Lakehouse, Governance/DQDL, dbt, ไปจนถึง GenAI/MCP และ ChatOps',
-        arch_open: 'เปิดไฟล์ SVG เต็ม ↗',
-        arch_note: '100% Clean-Room Reference Architecture (synthetic domain: acme_retail, account: 123456789012)',
-        arch_lab_btn: 'เปิดโหมดจำลองแชท Interactive ↗',
-        ref_kicker: 'Quick Review & Reuse',
-        ref_title: 'Cheat Sheet สำหรับทบทวนและหยิบไปใช้ซ้ำ',
-        ref_desc: 'คลิกที่คำสั่งเพื่อคัดลอกไปรันใน terminal ได้ทันที (ใช้ Python 3.11+ อย่างเดียว ไม่ต้องใช้ AWS Credentials)',
-        ref_copy_all: 'คัดลอก: make test',
-        th_pattern: 'Blueprint / Pattern',
-        th_use: 'หยิบไปใช้เมื่อไหร่',
-        th_files: 'ไฟล์หลักที่ควรเปิดดู',
-        th_cmd: 'คำสั่งรันเทสต์ / CLI',
         empty: 'ไม่พบโปรเจกต์ที่ตรงกับคำค้นหา ลองเปลี่ยนคำค้นหรือกด “ทั้งหมด”',
         m_problem: '1. ปัญหาและบริบทงานจริง (Problem & Context)',
-        m_arch: '2. สถาปัตยกรรมและการไหลของข้อมูล (Architecture Flow)',
-        m_decisions: '3. การตัดสินใจทางวิศวกรรม & Trade-offs (ประเด็นสัมภาษณ์)',
-        m_reuse: '4. ไฟล์หลัก & วิธีหยิบไปใช้ซ้ำ (Reuse Playbook)',
-        m_checklist: '5. Checklist ก่อนนำไปใช้ Production',
-        copy: 'คัดลอก',
-        copied: 'คัดลอกแล้ว',
+        m_arch: '2. สถาปัตยกรรมและการไหลของข้อมูล (Technical Architecture)',
+        m_decisions: '3. การตัดสินใจทางวิศวกรรม & Trade-offs',
+        m_scope: '4. ขอบเขตและแนวทางดูแลบน Production',
         m_folder: 'เปิดโฟลเดอร์โปรเจกต์ ↗',
-        m_tests: 'ดูไฟล์ Test ↗',
         m_readme: 'อ่าน README ↗',
+        m_tests: 'ดูไฟล์ Test ↗',
         m_try_lab: 'ลองเล่นใน Interactive Lab ↗'
       },
       en: {
-        nav_cases: 'Case Studies',
         nav_arch: 'Architecture',
-        nav_ref: 'Reuse Playbook',
+        nav_cases: 'Case Studies',
         nav_lab: 'Interactive Lab ↗',
         nav_try: 'Try Lab',
-        eyebrow: '● Portfolio · Architecture Archive · Reuse Playbook',
-        hero_title: 'AWS Data Platform & AI Engineering Blueprints',
-        hero_sub: '9 clean-room engineering case studies (zero proprietary data) built for technical interviews, architecture review, and direct pattern reuse — each structured with offline Python unit tests (46/46 passing).',
+        eyebrow: '● Data Platform Engineer · AWS CDK · Lakehouse · Governance · Serverless',
+        hero_title: 'AWS Data Platform & AI Engineering Portfolio',
+        hero_sub: 'Clean-room engineering case studies modeled on real production architecture — 4-layer Lakehouse (raw → curated → refined → production), multi-env AWS CDK, dbt, Lake Formation TBAC, Governance/MCP, and Serverless API Gateway.',
+        cta_arch: 'View Architecture',
         cta_cases: 'Explore Case Studies',
         cta_lab: 'Open Interactive Lab ↗',
-        cta_ref: 'Reuse Cheat Sheet',
         stats: [
-          { val: '9', cls: 'accent', lbl: 'Clean-Room Blueprints' },
-          { val: '4', cls: '', lbl: 'Core Flagship Case Studies' },
+          { val: '4 Layers', cls: 'accent', lbl: 'raw → curated → refined → production' },
+          { val: '9', cls: '', lbl: 'Clean-Room Case Studies' },
           { val: '46 / 46', cls: 'green', lbl: 'Unit Tests Passing on CI (Py 3.12)' },
-          { val: '$0', cls: '', lbl: 'Static Hosting & Offline Tests' }
+          { val: '100%', cls: '', lbl: 'Anonymized · Zero Client Data' }
         ],
-        cs_kicker: 'Engineering Archive',
-        cs_title: 'Case Studies & Reusable Blueprints',
-        cs_desc: 'Flagship Data Platform, Lakehouse, Governance, and GenAI architectures are highlighted first. Open any Case Study for problem framing, architecture flow, trade-offs, and reusable commands.',
-        tier_core: '⭐ Core Data Platform Case Studies (Flagship 01–04)',
-        tier_support: '🧰 Platform Tooling, DataOps & Supporting Systems (05–09)',
-        search_ph: 'Search e.g. Iceberg, dbt, RBAC, Thai, FinOps...',
+        arch_kicker: 'Real-World Architecture',
+        arch_title: 'Multi-Layer AWS Data Platform & App Plane',
+        arch_desc: 'Reconstructed from real engineering structure: separates the 4-layer Data Plane (MWAA + Glue 4.0) from Governance/dbt and keeps the Application Plane (API Gateway / Cognito / Data Portal) cleanly decoupled.',
+        arch_open: 'Open Full SVG ↗',
+        arch_note: '100% Clean-Room Reference — zero client names, account IDs, secrets, or live schemas',
+        arch_lab_btn: 'Open Interactive Chat Lab ↗',
+        cs_kicker: 'Engineering Case Studies',
+        cs_title: 'Project Deep Dives',
+        cs_desc: 'Open any Case Study to inspect the real problem, dedicated technical architecture diagram, engineering trade-offs, and production scope.',
+        tier_core: '⭐ Core Platform & Data Architecture (01–04)',
+        tier_support: '🧰 Serving, DataOps, APIs & Supporting Systems (05–09)',
+        search_ph: 'Search e.g. Iceberg, Hudi, CDK, dbt, Cognito, RBAC...',
         filters: [
           { id: 'all', label: 'All (9)' },
-          { id: 'core', label: 'Core Flagship (4)' },
+          { id: 'core', label: 'Core Platform (4)' },
           { id: 'lakehouse', label: 'Lakehouse & Quality' },
           { id: 'governance', label: 'Governance & AI' },
           { id: 'ops', label: 'DataOps & FinOps' },
@@ -901,34 +535,53 @@
         btn_code: 'Code ↗',
         btn_lab: 'Lab',
         tests_suffix: 'tests passing',
-        arch_kicker: 'System Overview',
-        arch_title: 'End-to-End Architecture Map',
-        arch_desc: 'How all 9 blueprints connect across ingestion, Iceberg Lakehouse, Governance/DQDL, dbt, GenAI/MCP, and ChatOps.',
-        arch_open: 'Open Full SVG ↗',
-        arch_note: '100% Clean-Room Reference Architecture (synthetic domain: acme_retail, account: 123456789012)',
-        arch_lab_btn: 'Open Interactive Chat Lab ↗',
-        ref_kicker: 'Quick Review & Reuse',
-        ref_title: 'Reuse & Interview Review Cheat Sheet',
-        ref_desc: 'Click any command to copy it straight to your clipboard (Python 3.11+ only, zero AWS credentials required).',
-        ref_copy_all: 'Copy: make test',
-        th_pattern: 'Blueprint / Pattern',
-        th_use: 'When to Reuse',
-        th_files: 'Key Source Files',
-        th_cmd: 'Test / CLI Command',
-        empty: 'No blueprints match your filter. Try clearing the search or selecting “All”.',
+        empty: 'No projects match your filter. Try clearing the search or selecting “All”.',
         m_problem: '1. Problem & Real-World Context',
-        m_arch: '2. Architecture & Data Flow',
+        m_arch: '2. Technical Architecture & Data Flow',
         m_decisions: '3. Key Engineering Decisions & Trade-offs',
-        m_reuse: '4. Key Files & Reuse Playbook',
-        m_checklist: '5. Production Readiness Checklist',
-        copy: 'Copy',
-        copied: 'Copied',
+        m_scope: '4. Production Scope & Operational Guardrails',
         m_folder: 'Open Project Folder ↗',
-        m_tests: 'View Tests ↗',
         m_readme: 'Read README ↗',
+        m_tests: 'View Tests ↗',
         m_try_lab: 'Try in Interactive Lab ↗'
       }
     };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function buildDiagramSvg(diagram) {
+      const { cols, footer } = diagram;
+      const boxW = 148;
+      const gap = 30;
+      const padX = 24;
+      const totalW = padX * 2 + cols.length * boxW + (cols.length - 1) * gap;
+      const totalH = 148;
+      const nodes = cols.map((c, i) => {
+        const x = padX + i * (boxW + gap);
+        const stroke = c.accent || '#38bdf8';
+        const arrow = i < cols.length - 1
+          ? `<line x1="${x + boxW}" y1="68" x2="${x + boxW + gap - 4}" y2="68" stroke="#64748b" stroke-width="1.8" marker-end="url(#m-arr)"/>`
+          : '';
+        return `
+          <rect x="${x}" y="26" width="${boxW}" height="84" rx="9" fill="#0f172a" stroke="${stroke}" stroke-width="1.4"/>
+          <text x="${x + boxW / 2}" y="46" text-anchor="middle" fill="${stroke}" font-size="9.5" font-weight="800">${escapeHtml(c.top)}</text>
+          <text x="${x + boxW / 2}" y="66" text-anchor="middle" fill="#f1f5f9" font-size="11.5" font-weight="700">${escapeHtml(c.title)}</text>
+          <text x="${x + boxW / 2}" y="84" text-anchor="middle" fill="#94a3b8" font-size="9.5">${escapeHtml(c.sub1 || '')}</text>
+          <text x="${x + boxW / 2}" y="99" text-anchor="middle" fill="#7dd3fc" font-size="9">${escapeHtml(c.sub2 || '')}</text>
+          ${arrow}`;
+      }).join('');
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalW} ${totalH}" width="${totalW}" height="${totalH}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Thai', sans-serif">
+        <defs><marker id="m-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker></defs>
+        <rect width="${totalW}" height="${totalH}" rx="10" fill="#070b14"/>
+        ${nodes}
+        <text x="${totalW / 2}" y="132" text-anchor="middle" fill="#8ea0bd" font-size="10">${escapeHtml(footer)}</text>
+      </svg>`;
+    }
 
     const PROJECTS = [
       {
@@ -938,53 +591,48 @@
         cats: ['core', 'lakehouse'],
         tests: 8,
         testFile: 'tests/test_lakehouse.py',
-        cmd: 'make test-01',
-        stack: ['AWS CDK', 'Apache Iceberg', 'AWS Glue', 'Lake Formation TBAC', 'MWAA'],
-        keyFiles: [
-          'metadata/domains/acme_retail/orders.yml',
-          'src/lakehouse/contracts.py',
-          'src/lakehouse/iceberg_merge.py',
-          'src/lakehouse/schema_drift.py',
-          'cdk/lakehouse_stack.py'
-        ],
-        snippet: `# Run offline contract, MERGE SQL, drift & CDK blueprint tests\nmake test-01\n# Direct module test\nPYTHONPATH=projects/01-metadata-driven-iceberg-lakehouse/src \\\n  python3 -m unittest discover -s projects/01-metadata-driven-iceberg-lakehouse/tests -v`,
-        flow: ['YAML Contract', 'Fail-Closed Validator', 'Truncated-Batch Guard', 'Change-Only Iceberg MERGE', 'Schema-Drift Alert', 'LF-Tags (TBAC)'],
+        stack: ['AWS CDK', 'Glue 4.0', 'Iceberg / Hudi', 'MWAA', 'Lake Formation TBAC'],
+        diagram: {
+          cols: [
+            { top: 'SOURCE', title: 'Relational / ERP', sub1: 'JDBC Incremental', sub2: 'source_table_predicate', accent: '#64748b' },
+            { top: 'ORCHESTRATION', title: 'MWAA / Airflow', sub1: '0 2 * * * · max_runs=1', sub2: 'GlueJobOp → SNS', accent: '#a78bfa' },
+            { top: 'RAW → CURATED', title: 'Glue 4.0 PySpark', sub1: 'BatchHealthCheck ≥80%', sub2: 'Change-Only MERGE', accent: '#38bdf8' },
+            { top: 'GOVERNANCE', title: 'LF-Tags (TBAC)', sub1: 'domain / layer / sens.', sub2: 'S3 SSE · SSL · Ver.', accent: '#34d399' }
+          ],
+          footer: 'Multi-env CDK stacks (network → dev/uat/pro) · layers: raw → curated → refined → production · CloudWatch Glue alerts'
+        },
         th: {
           cat: 'Data Lakehouse',
-          title: 'Metadata-Driven Apache Iceberg Lakehouse',
-          subtitle: 'Single-source-of-truth YAML contracts, change-only CDC MERGE, และกันข้อมูลหายยกตาราง',
-          summary: 'แก้ปัญหา pipeline แบบ hard-coded ที่แก้ schema ยาก และป้องกันเหตุไฟล์ต้นทางมาไม่ครบแล้วรัน DELETE ทับตารางจริง ด้วย YAML contract + Truncated-Batch Guard',
-          whenToUse: 'เวลาขึ้น Lakehouse หลาย domain และอยากคุม schema, partition, LF-Tag, และ CDC MERGE จากไฟล์ YAML เดียว',
-          problem: 'ในระบบองค์กรที่มีตารางต้นทางจำนวนมาก การเขียน Glue job แยกทีละตารางทำให้เกิด drift และดูแลสิทธิ์ยาก รวมถึงมีความเสี่ยงร้ายแรงเมื่อ batch ต้นทางล่มส่งมาไม่ครบ (เช่น มาแค่ 10%) แล้ว job รัน sync DELETE จนข้อมูลจริงหาย',
+          title: 'Multi-Layer AWS CDK Lakehouse (Iceberg / Hudi)',
+          subtitle: 'โครง 4 ชั้น (raw → curated → refined → production) พร้อม CDK libs, Glue 4.0, MWAA และ LF-Tags TBAC',
+          summary: 'ถอดแบบจากแพลตฟอร์ม Data Lake ที่ดูแลจริง: แยก stack ตาม layer/env, คุม ingestion แบบ metadata-driven, ปรับจูน Spark (bloom index/AQE) และกันข้อมูลหายด้วย Truncated-Batch Guard',
+          problem: 'เมื่อข้อมูลต้นทางขยายหลาย domain การเขียน Glue job แยกทีละตารางดูแลยากและเสี่ยง schema drift รวมถึงความเสี่ยงจาก batch ต้นทางส่งมาไม่ครบ (เช่น ระบบต้นทางล่มส่งมา 10%) ก่อนรัน DELETE sync และปัญหาประสิทธิภาพเมื่อทำ upsert ข้อมูลขนาดใหญ่',
           decisions: [
-            'ใช้ YAML contract เป็น single source of truth และ validate แบบ fail-closed ก่อน deploy เพื่อหยุด config ที่ผิดตั้งแต่ CI',
-            'สร้าง Change-Only Iceberg MERGE ที่เปรียบเทียบ non-key columns ก่อน update ทำให้ `_ingested_at` เป็นเวลาที่ข้อมูลเปลี่ยนจริง และลด write amplification',
-            'ใส่ Truncated-Batch Guard บล็อก destructive DELETE ทันทีหาก row count ต่ำกว่า retention threshold',
-            'แยก sensitivity tags (`common`, `indirect_pii`, `pii`, `confidential`) เพื่อนำไป map เป็น Lake Formation LF-Tags (TBAC) อัตโนมัติผ่าน CDK'
+            'แยก AWS CDK ออกเป็น 4 Data Layers (`raw`, `curated`, `refined`, `production`) บวก cross-cutting stacks (`infra`, `persona`, `mwaa`, `monitoring`) และ deploy แยก environment (`dev`/`uat`/`pro`)',
+            'ใช้ YAML metadata contract แบบ fail-closed และสร้าง Change-Only `MERGE` ที่เช็ก non-key columns ก่อน update เพื่อรักษา `_ingested_at` และลด write amplification',
+            'ใส่ `BatchHealthCheck` บล็อก destructive `DELETE` เมื่อจำนวนแถวต่ำกว่า retention threshold (เช่น orders 0.80, customers 0.90) และตรวจ schema drift ก่อนรัน downstream',
+            'ปรับจูน Glue 4.0 PySpark ด้วย JDBC `source_table_predicate`, Hudi/Iceberg bloom index, AQE, และสคริปต์จัดการ partition / CloudWatch alerts'
           ],
-          checklist: [
-            'กำหนด primary key, partition (`_sync_year/_sync_month/_sync_day`) และ retention threshold ตาม SLA ของแต่ละตาราง',
-            'เชื่อมต่อ alert เมื่อพบ schema drift (เพิ่ม/หาย/เปลี่ยน type) ก่อนรัน downstream dbt',
-            'ตรวจสอบ IAM role & Lake Formation LF-Tag permissions บน environment จริงก่อนเปิด TBAC'
+          scope: [
+            'แยก Lake Formation `LF-Tag` (`common`, `indirect_pii`, `pii`, `confidential`) และ persona IAM roles อัตโนมัติผ่าน CDK',
+            'Orchestration ผ่าน MWAA/Airflow (`max_active_runs: 1`) แจ้งเตือนจบงาน/ล้มเหลวทาง SNS และ CloudWatch'
           ]
         },
         en: {
           cat: 'Data Lakehouse',
-          title: 'Metadata-Driven Apache Iceberg Lakehouse',
-          subtitle: 'Single-source-of-truth YAML contracts, change-only CDC MERGE, and truncated-batch guard',
-          summary: 'Eliminates hard-coded per-table ETL and prevents catastrophic deletes from partial upstream extracts using declarative YAML contracts and row-retention guards.',
-          whenToUse: 'Building multi-domain Iceberg lakehouses driven by YAML contracts with automated LF-Tag governance.',
-          problem: 'Scaling ingestion across dozens of source tables with custom Glue jobs causes schema drift, inconsistent tagging, and severe risk if a truncated upstream batch triggers a full DELETE sync.',
+          title: 'Multi-Layer AWS CDK Lakehouse (Iceberg / Hudi)',
+          subtitle: '4-layer architecture (raw → curated → refined → production) with CDK libs, Glue 4.0, MWAA & LF-Tags',
+          summary: 'Modeled on real production lakehouse engineering: layer/env-separated CDK stacks, metadata-driven Glue 4.0 ETL, Spark tuning (bloom index/AQE), and truncated-batch protection.',
+          problem: 'Scaling ingestion across multiple domains with ad-hoc Glue jobs leads to drift, slow large-table upserts, and severe data-loss risk when partial upstream extracts trigger destructive deletes.',
           decisions: [
-            'Enforced fail-closed YAML contract validation before deployment so malformed metadata fails fast in CI.',
-            'Generated deterministic Change-Only Iceberg MERGE SQL comparing non-key columns so `_ingested_at` tracks actual changes and reduces unnecessary writes.',
-            'Added a Truncated-Batch Guard that aborts destructive deletes whenever incoming row counts drop below the configured retention floor.',
-            'Mapped `domain`, `layer`, and `sensitivity` metadata straight into Lake Formation LF-Tags (TBAC) via AWS CDK.'
+            'Structured AWS CDK into 4 data layers (`raw`, `curated`, `refined`, `production`) plus cross-cutting stacks (`infra`, `persona`, `mwaa`, `monitoring`) across `dev`/`uat`/`pro`.',
+            'Validated YAML contracts fail-closed and emitted deterministic Change-Only `MERGE` SQL so `_ingested_at` reflects true changes.',
+            'Enforced `BatchHealthCheck` retention guards before destructive `DELETE` syncs (e.g., orders 0.80, customers 0.90) alongside schema-drift detection.',
+            'Applied real-world Glue 4.0 tuning patterns: JDBC `source_table_predicate`, Hudi/Iceberg bloom index, AQE, and managed partition cleanup.'
           ],
-          checklist: [
-            'Set explicit primary keys, partition keys, and per-table retention thresholds.',
-            'Wire schema-drift alerts (added, missing, type-changed) into Slack/Teams before downstream models run.',
-            'Audit IAM execution roles and LF-Tag policies in staging before enabling TBAC in production.'
+          scope: [
+            'Automated Lake Formation LF-Tag taxonomy (`common`, `indirect_pii`, `pii`, `confidential`) and persona IAM roles.',
+            'MWAA/Airflow DAG orchestration (`max_active_runs: 1`) with SNS and CloudWatch job-limit alerts.'
           ]
         }
       },
@@ -995,51 +643,48 @@
         cats: ['core', 'governance'],
         tests: 8,
         testFile: 'tests/test_governance.py',
-        cmd: 'make test-02',
-        stack: ['Redshift Serverless', 'dbt', 'Glue DQDL', 'RLS & DDM', 'MCP Server'],
-        keyFiles: [
-          'src/governance/rls_ddm_compiler.py',
-          'src/governance/dqdl_compiler.py',
-          'src/governance/mcp_metrics_server.py',
-          'scripts/generate_governance_sql.py',
-          'scripts/run_mcp_stdio.py'
-        ],
-        snippet: `# Run governance SQL, DQDL & MCP RBAC tests\nmake test-02\n# Generate repeatable Redshift RLS/DDM DDL\nPYTHONPATH=projects/02-governed-analytics-and-mcp/src \\\n  python3 projects/02-governed-analytics-and-mcp/scripts/generate_governance_sql.py`,
-        flow: ['Persona Matrix', 'RLS / DDM SQL Compiler', 'Redshift Serverless', 'Glue DQDL Rules', 'Identity-Aware MCP Server', 'AI / BI Consumer'],
+        stack: ['Redshift Serverless', 'dbt (4 Layers)', 'Glue DQDL', 'RLS & DDM', 'MCP stdio'],
+        diagram: {
+          cols: [
+            { top: 'DBT 4-LAYER', title: 'Transform Models', sub1: 'raw → curated → refined', sub2: '→ production + schema macro', accent: '#a78bfa' },
+            { top: 'POLICY COMPILER', title: 'RLS / DDM & DQDL', sub1: 'rls_ddm_compiler.py', sub2: 'dqdl_compiler.py', accent: '#38bdf8' },
+            { top: 'WAREHOUSE', title: 'Redshift Gov', sub1: 'Row-Level Security', sub2: 'Consent + Masking', accent: '#38bdf8' },
+            { top: 'AI INTERFACE', title: 'MCP Server', sub1: 'JSON-RPC 2.0 stdio', sub2: 'Persona RBAC (fail-closed)', accent: '#34d399' }
+          ],
+          footer: 'Exposes search_business_glossary & query_certified_metric · blocks unauthorized personas with AccessDeniedError'
+        },
         th: {
           cat: 'Governance & AI',
-          title: 'Governed Analytics & Identity-Aware MCP Platform',
-          subtitle: 'คอมไพล์นโยบาย Redshift RLS/DDM, กฎ Glue DQDL, และ MCP server ที่คุมสิทธิ์แบบ fail-closed',
-          summary: 'ทำให้ทีม Analytics และ AI Assistant ดึง metric ที่รับรองแล้วได้อย่างปลอดภัย โดยไม่หลุดข้อมูลส่วนบุคคล (PDPA/GDPR) หรือข้ามสิทธิ์ warehouse',
-          whenToUse: 'เวลาต้องทำ Row-Level Security, Dynamic Data Masking, DQDL ruleset, หรือเปิด MCP Server ให้ AI คุยกับ metric องค์กร',
-          problem: 'การเปิดให้ AI/LLM ดึงข้อมูลตรงจาก Warehouse มักเสี่ยงข้ามสิทธิ์ RBAC ส่วนการเขียนนโยบาย RLS และ masking ด้วยมือก็ผิดพลาดง่ายและ audit ยาก',
+          title: 'Governed Analytics, 4-Layer dbt & MCP Server',
+          subtitle: 'Redshift RLS/DDM compiler, Glue DQDL, dbt 4-layer conventions, และ identity-aware MCP',
+          summary: 'ทำให้ทั้ง BI และ AI Assistant ดึง metric ที่รับรองแล้วได้อย่างปลอดภัย บังคับสิทธิ์ตามตำแหน่ง (RBAC), PDPA consent filtering และ masking อัตโนมัติ',
+          problem: 'การต่อ LLM เข้ากับ Warehouse ตรงๆ เสี่ยงข้ามสิทธิ์ RBAC ส่วนการเขียนนโยบาย RLS/masking และกฎ DQDL ด้วยมือทำให้ config คลาดเคลื่อนง่ายระหว่าง environment',
           decisions: [
-            'สร้าง RLS & DDM SQL Compiler จาก persona matrix เพื่อสร้าง `CREATE RLS POLICY` / `CREATE MASKING POLICY` แบบ idempotent และรองรับ consent-flag filtering (PDPA/GDPR)',
-            'คอมไพล์ rule คุณภาพข้อมูล (`IsComplete`, `IsUnique`, `ColumnValues`, `RowCount`) ออกเป็น Glue DQDL ruleset จากสเปกเดียว',
-            'วาง Identity-Aware MCP Server (`search_business_glossary`, `query_certified_metric`) แบบ fail-closed ให้ AI เห็นเฉพาะ metric ที่ตำแหน่งนั้นมีสิทธิ์'
+            'วางโครง dbt ให้ตรงกับ Lakehouse 4 ชั้น (`raw → curated → refined → production`) พร้อม custom schema-name macro และ row-count existence tests',
+            'สร้าง `rls_ddm_compiler.py` แปลง persona matrix เป็น Redshift `CREATE RLS POLICY` / `CREATE MASKING POLICY` แบบ idempotent พร้อม validation กัน SQL injection',
+            'คอมไพล์ quality assertions (`IsComplete`, `IsUnique`, `ColumnValues`, `RowCount`) ออกเป็น Glue DQDL ruleset จาก spec เดียว',
+            'พัฒนา JSON-RPC 2.0 MCP server (`run_mcp_stdio.py`) คุมสิทธิ์ `DEFAULT_METRICS` แบบ fail-closed คืน `AccessDeniedError` ทันทีถ้า persona ไม่มีสิทธิ์'
           ],
-          checklist: [
-            'ทบทวน persona-to-column matrix ร่วมกับทีม Security/Data Governance ก่อน deploy DDL',
-            'บังคับ authentication identity จาก gateway/session จริง ห้ามเชื่อ role ที่ LLM ส่งมาเอง',
-            'ตั้งค่า DQDL alert เมื่อ ruleset fail ก่อน publish metric เข้า semantic layer'
+          scope: [
+            'รองรับ PDPA/GDPR consent-flag filtering บนระดับแถว และ Dynamic Data Masking บนคอลัมน์ PII',
+            'Caller identity ต้องมาจาก auth context ที่เชื่อถือได้ ไม่เชื่อ role ที่ LLM ส่งมาเอง'
           ]
         },
         en: {
           cat: 'Governance & AI',
-          title: 'Governed Analytics & Identity-Aware MCP Platform',
-          subtitle: 'Redshift RLS/DDM compiler, Glue DQDL generator, and fail-closed MCP server',
-          summary: 'Enables AI assistants and BI teams to query certified metrics safely without bypassing warehouse access controls or exposing unmasked PII.',
-          whenToUse: 'Implementing repeatable Redshift RLS/DDM, compiling Glue DQDL rules, or exposing certified metrics via MCP.',
-          problem: 'Connecting LLMs directly to warehouses risks privilege bypass, while hand-maintained RLS/masking DDL drifts quickly across roles and fails PDPA/GDPR audits.',
+          title: 'Governed Analytics, 4-Layer dbt & MCP Server',
+          subtitle: 'Redshift RLS/DDM compiler, Glue DQDL, 4-layer dbt conventions & identity-aware MCP',
+          summary: 'Lets BI and AI assistants query certified metrics safely under persona RBAC, PDPA consent filtering, and dynamic data masking.',
+          problem: 'Direct LLM-to-warehouse access risks privilege bypass, while hand-written RLS/masking DDL and DQDL rules drift quickly across environments.',
           decisions: [
-            'Built a declarative RLS & DDM SQL compiler emitting repeatable policies (including consent-flag filtering for PDPA/GDPR).',
+            'Aligned dbt layers with the lakehouse (`raw → curated → refined → production`) using custom schema-name macros and row-count existence tests.',
+            'Built `rls_ddm_compiler.py` with strict identifier/expression validation to emit repeatable Redshift RLS & DDM policies.',
             'Compiled column quality assertions (`IsComplete`, `IsUnique`, `ColumnValues`, `RowCount`) into AWS Glue DQDL rulesets.',
-            'Exposed certified metric and glossary tools through a fail-closed, identity-aware MCP server enforcing persona RBAC.'
+            'Exposed governed metrics via a zero-dependency JSON-RPC 2.0 MCP stdio server enforcing fail-closed persona RBAC (`AccessDeniedError`).'
           ],
-          checklist: [
-            'Review persona-to-column mappings with Security & Governance owners.',
-            'Bind caller identity from trusted auth context — never trust role parameters generated by an LLM.',
-            'Gate semantic-layer refreshes on DQDL pass status.'
+          scope: [
+            'Supports PDPA/GDPR consent-flag row filtering and dynamic masking on PII columns.',
+            'Binds caller identity from trusted gateway/session context rather than LLM-supplied role strings.'
           ]
         }
       },
@@ -1050,49 +695,48 @@
         cats: ['core', 'lakehouse'],
         tests: 6,
         testFile: 'tests/test_encoding_repair.py',
-        cmd: 'make test-03',
-        stack: ['Python 3.11+ CLI', 'UTF-16LE / CP874', 'Zero-Dependency', 'SHA-256 Ledger'],
-        keyFiles: [
-          'src/encoding_repair/repair.py',
-          'src/encoding_repair/cli.py',
-          'tests/test_encoding_repair.py'
-        ],
-        snippet: `# Dry-run scan before touching files\nPYTHONPATH=projects/03-parquet-encoding-repair-kit/src \\\n  python3 -m encoding_repair.cli scan sample.csv\n# Run unit tests\nmake test-03`,
-        flow: ['Legacy ODBC Output', 'Dry-Run Scan', 'Round-Trip Validation', 'Lossless Decode', 'SHA-256 Ledger', 'Safe Rollback'],
+        stack: ['Python CLI', 'UTF-16LE / CP874', 'CSV Injection Guard', 'SHA-256 Ledger'],
+        diagram: {
+          cols: [
+            { top: 'INPUT', title: 'Legacy Export', sub1: 'UTF-16LE / CP874', sub2: '_validate_path guard', accent: '#f59e0b' },
+            { top: 'DRY-RUN', title: 'scan_csv()', sub1: 'Signature Detection', sub2: '\\x0e marker & CP874', accent: '#38bdf8' },
+            { top: 'REPAIR', title: 'repair_text_value()', sub1: 'Round-Trip Check', sub2: 'sanitize_csv_cell()', accent: '#38bdf8' },
+            { top: 'AUDIT', title: 'SHA-256 Ledger', sub1: 'ledger.json', sub2: 'No in-place overwrite', accent: '#34d399' }
+          ],
+          footer: 'Zero-dependency CLI · blocks symlinks & path traversal · neutralizes spreadsheet formula injection (=, +, -, @)'
+        },
         th: {
           cat: 'Data Quality CLI',
           title: 'Parquet & Text Encoding Repair Kit',
-          subtitle: 'กู้คืนภาษาไทยเพี้ยน UTF-16LE / CP874 จาก ODBC Legacy แบบ zero-loss พร้อม SHA-256 rollback ledger',
-          summary: 'ซ่อมข้อมูลประวัติภาษาไทยที่พังเป็นภาษาต่างดาวจากไดรเวอร์ฐานข้อมูลเก่าโดยไม่ต้อง re-extract ข้อมูลหลักสิบล้านแถวจาก Production DB',
-          whenToUse: 'เมื่อเจอข้อมูลภาษาไทย/Unicode เพี้ยน (`<low_byte>\\x0e`, mojibake) จาก export/ODBC เก่า และต้องการซ่อมอย่างตรวจสอบย้อนกลับได้',
-          problem: 'ODBC/JDBC driver บางรุ่นส่ง raw UTF-16LE bytes สำหรับอักษรไทย (`U+0E00..U+0E7F`) ออกมา ทำให้ decoder ปลายทางตีความเป็น control characters และการดึงข้อมูลประวัติใหม่จาก DB จริงช้าและเสี่ยงกระทบระบบหลัก',
+          subtitle: 'กู้คืนข้อความภาษาไทยเพี้ยนจาก ODBC Legacy แบบ zero-loss พร้อม SHA-256 rollback ledger',
+          summary: 'ซ่อมข้อมูลประวัติภาษาไทยที่พังเป็นภาษาต่างดาว (`<low_byte>\\x0e`, CP874) โดยไม่ต้อง re-extract ข้อมูลหลักสิบล้านแถวจากฐานข้อมูลหลัก',
+          problem: 'ไดรเวอร์ ODBC/JDBC เก่าบางตัวส่ง raw UTF-16LE bytes ของอักษรไทย (`U+0E00..U+0E7F`) ออกมา ทำให้ไฟล์ export พังเป็น control characters และการดึงประวัติใหม่ทั้งหมดจาก Production DB ช้าและเสี่ยง',
           decisions: [
-            'บังคับโหมด dry-run `scan` ก่อนแก้ไขจริง เพื่อรายงานจำนวนค่าที่ได้รับผลกระทบได้อย่างแม่นยำ',
-            'ใช้ deterministic round-trip validation — เขียนทับเฉพาะค่าที่ถอดรหัสกลับมาเป็น Unicode ที่ถูกต้องได้จริง 100%',
-            'บันทึก SHA-256 audit & rollback ledger (`ledger.json`) ทุกไฟล์ที่ถูกแก้เพื่อให้ตรวจสอบย้อนกลับได้'
+            'ตรวจหา signature สองชั้น: UTF-16LE-as-Latin1 (`\\x0e` marker, ความยาวคู่) แล้วค่อย fallback เป็น CP874-as-Latin1',
+            'ใช้ round-trip validation ตรวจสอบช่วง Unicode ไทยและไม่มี NUL byte ก่อนแก้ไข เพื่อให้มั่นใจว่า zero-loss',
+            'ใส่ security guard ครบ: ห้าม symlink/path traversal (`_validate_path`), ห้ามเขียนทับ input (`out != in`), และกัน CSV formula injection (`sanitize_csv_cell`)',
+            'ออก `ledger.json` บันทึก SHA-256 hash ของทุกไฟล์เพื่อ audit และ rollback ได้'
           ],
-          checklist: [
-            'สำรองไฟล์ต้นฉบับ (หรือใช้ S3 versioning) และรัน `scan` เก็บ baseline count เสมอ',
-            'ตรวจสอบ sample ค่าที่ซ่อมแล้วก่อนรัน batch ใหญ่ข้ามหลาย partition',
-            'เก็บ `ledger.json` คู่กับ job log เพื่อใช้ audit และ rollback'
+          scope: [
+            'บังคับ dry-run `scan_csv()` เก็บ baseline counts ก่อนสั่ง repair batch ใหญ่',
+            'เก็บ `ledger.json` คู่กับ pipeline log บน object storage ที่มี versioning'
           ]
         },
         en: {
           cat: 'Data Quality CLI',
           title: 'Parquet & Text Encoding Repair Kit',
-          subtitle: 'Zero-dependency CLI for lossless UTF-16LE / CP874 mojibake repair with SHA-256 ledger',
-          summary: 'Recovers corrupted multilingual (Thai) text produced by legacy ODBC/JDBC drivers without risky full re-extractions from production databases.',
-          whenToUse: 'Fixing UTF-16LE-as-Latin1 or CP874-as-Latin1 mojibake in exported CSV/JSONL/Parquet datasets with full auditability.',
-          problem: 'Legacy database drivers can emit raw UTF-16LE bytes for Thai characters (`U+0E00..U+0E7F`), turning downstream text unreadable while re-extracting tens of millions of rows is slow and risky.',
+          subtitle: 'Zero-loss UTF-16LE / CP874 Thai mojibake repair CLI with SHA-256 audit ledger',
+          summary: 'Recovers corrupted Thai strings exported by legacy ODBC/JDBC drivers without re-extracting tens of millions of rows from production databases.',
+          problem: 'Legacy database drivers can emit raw UTF-16LE bytes for Thai Unicode (`U+0E00..U+0E7F`), corrupting historical exports while full re-extraction is slow and risky.',
           decisions: [
-            'Defaulted to a dry-run `scan` workflow reporting exact affected counts before modifying any data.',
-            'Required deterministic round-trip validation so only values that cleanly decode back to valid Unicode are rewritten.',
-            'Emitted a SHA-256 audit & rollback ledger (`ledger.json`) tracking every modified artifact.'
+            'Applied two-stage signature detection: UTF-16LE-as-Latin1 (`\\x0e` marker, even length) with safe fallback to CP874-as-Latin1.',
+            'Enforced round-trip Thai Unicode validation (no NUL bytes) so non-matching strings remain untouched.',
+            'Hardened CLI with symlink/path-traversal protection (`_validate_path`), non-destructive output guards, and CSV formula neutralization (`sanitize_csv_cell`).',
+            'Generated SHA-256 `ledger.json` audit records for traceability and rollback.'
           ],
-          checklist: [
-            'Enable backups or S3 object versioning and capture dry-run scan counts first.',
-            'Spot-check repaired samples before launching large multi-partition runs.',
-            'Archive `ledger.json` alongside pipeline execution logs for traceability.'
+          scope: [
+            'Always runs dry-run `scan_csv()` first to establish exact affected counts.',
+            'Archives `ledger.json` alongside versioned object-storage backups.'
           ]
         }
       },
@@ -1103,48 +747,46 @@
         cats: ['core', 'governance'],
         tests: 6,
         testFile: 'tests/test_genai_forecast.py',
-        cmd: 'make test-04',
-        stack: ['Amazon Bedrock', 'SageMaker Pattern', 'SQL Guardrail', 'OLS Forecast', 'TH/EN'],
-        keyFiles: [
-          'src/genai_forecast/bot.py',
-          'tests/test_genai_forecast.py'
-        ],
-        snippet: `# Run SQL guardrail, OLS forecast & bilingual report tests\nmake test-04`,
-        flow: ['User Question (TH/EN)', 'LLM / Text-to-SQL', 'Read-Only SQL Guardrail', 'Linear Forecast (OLS)', 'Executive Summary'],
+        stack: ['Bedrock Pattern', 'Read-Only SQL Guard', 'OLS Forecast', 'SageMaker Contract', 'TH/EN'],
+        diagram: {
+          cols: [
+            { top: 'INPUT', title: 'NL Question', sub1: 'Thai / English', sub2: 'Max 10k SQL chars', accent: '#a78bfa' },
+            { top: 'FIREWALL', title: 'validate_read_only_sql', sub1: 'SELECT / WITH only', sub2: '32 blocked keywords', accent: '#f59e0b' },
+            { top: 'FORECAST', title: 'forecast_linear_trend', sub1: 'Deterministic OLS', sub2: 'horizon 1–365', accent: '#38bdf8' },
+            { top: 'OUTPUT', title: 'Bilingual Summary', sub1: 'TH / EN Executive', sub2: 'UnsafeSqlError block', accent: '#34d399' }
+          ],
+          footer: 'Blocks NUL bytes, -- / /* */ comments, stacked semicolons, and DDL/DML before reaching any warehouse'
+        },
         th: {
           cat: 'GenAI & ML',
           title: 'GenAI Text-to-SQL Guardrail & Forecast Bot',
-          subtitle: 'ไฟร์วอลล์กัน prompt-injected SQL, พยากรณ์รายได้ด้วย baseline OLS, และสรุปรายงาน 2 ภาษา',
-          summary: 'เปิดให้ผู้บริหารแชทถามยอดและพยากรณ์แนวโน้มได้อย่างปลอดภัย ด้วย guardrails บล็อก DDL/DML/comment/stacked query ก่อนถึงฐานข้อมูล',
-          whenToUse: 'เวลาสร้างผู้ช่วย AI ที่แปลงคำถามเป็น SQL (Text-to-SQL) และต้องการ defense-in-depth ก่อนรันจริงกับ warehouse',
-          problem: 'การเอา output จาก LLM ไปรันบนฐานข้อมูลตรงๆ เสี่ยงทั้ง prompt injection, คำสั่งแก้ไขข้อมูลโดยไม่ตั้งใจ, และคำสั่งซ้อน (stacked queries)',
+          subtitle: 'ไฟร์วอลล์กัน prompt-injected SQL, พยากรณ์ OLS แยกจาก LLM และรายงาน 2 ภาษา',
+          summary: 'ป้องกันการหลอก AI ให้รันคำสั่งลบ/แก้ฐานข้อมูล พร้อมแยกส่วนคำนวณตัวเลขพยากรณ์ออกจาก LLM เพื่อลด hallucination',
+          problem: 'การนำ SQL ที่ LLM สร้างไปรันบน Warehouse โดยตรงมีความเสี่ยงจาก prompt injection, SQL comments, stacked statements และตัวเลขคาดการณ์ที่โมเดลแต่งขึ้นเอง',
           decisions: [
-            'วาง Read-Only SQL Guardrail ตรวจสอบ allowlist (`SELECT`/`WITH`) และบล็อก DDL/DML, SQL comments, `INTO`, `PRAGMA`, และ stacked `;`',
-            'แยก baseline forecaster (OLS linear trend) ออกจาก LLM เพื่อไม่ให้โมเดลเดาตัวเลขเอง (สอดคล้อง payload contract แบบ SageMaker endpoint)',
-            'สร้าง formatter สรุปผลผู้บริหารได้ทั้งภาษาไทยและอังกฤษ'
+            'สร้าง `validate_read_only_sql()` บังคับ allowlist เฉพาะ `SELECT`/`WITH`, บล็อก 32 forbidden DDL/DML keywords (`DROP`, `INTO`, `PRAGMA`, `ATTACH`, `COPY` ฯลฯ), comments, NUL bytes และ stacked `;`',
+            'แยกการพยากรณ์แนวโน้มเป็น deterministic OLS (`forecast_linear_trend`, ตรวจ finite numbers และ horizon 1–365) สอดคล้อง payload contract แบบ SageMaker',
+            'จัดรูปแบบคำตอบผู้บริหารได้ทั้ง TH และ EN'
           ],
-          checklist: [
-            'ใช้ database user แบบ read-only จริงควบคู่กับ SQL guardrail เสมอ (defense-in-depth)',
-            'ตั้ง query timeout และ row limit ป้องกัน LLM สร้าง query กวาดข้อมูลเกินจำเป็น',
-            'เก็บ log prompt + SQL ที่ผ่าน/ถูกบล็อกเพื่อใช้ทำ red-team test'
+          scope: [
+            'ต้องใช้คู่กับ database role แบบ read-only จริงและ query timeout/row limit (defense-in-depth)',
+            'เก็บ log SQL ที่ถูกบล็อกไว้ขยายชุด red-team regression tests'
           ]
         },
         en: {
           cat: 'GenAI & ML',
           title: 'GenAI Text-to-SQL Guardrail & Forecast Bot',
-          subtitle: 'Read-only SQL firewall, OLS baseline forecasting, and bilingual executive summaries',
-          summary: 'Lets stakeholders ask natural-language revenue and forecast questions while blocking prompt-injected DDL/DML attacks before execution.',
-          whenToUse: 'Adding defense-in-depth guardrails to LLM Text-to-SQL pipelines and decoupling numeric forecasting from generation.',
-          problem: 'Executing raw LLM-generated SQL exposes warehouses to prompt injection, accidental writes, comment smuggling, and stacked queries.',
+          subtitle: 'Read-only SQL firewall, deterministic OLS forecasting & bilingual summaries',
+          summary: 'Blocks prompt-injected DDL/DML before database execution and separates numeric forecasting from LLM text generation.',
+          problem: 'Executing raw LLM-generated SQL exposes warehouses to prompt injection, comment smuggling, stacked queries, and hallucinated forecast numbers.',
           decisions: [
-            'Implemented a strict Read-Only SQL Guardrail blocking DDL/DML, comments, `INTO`/`PRAGMA`, and stacked statements.',
-            'Decoupled revenue projections into a deterministic OLS baseline forecaster (matching a SageMaker inference contract) so the LLM never hallucinates math.',
-            'Built a bilingual (TH/EN) executive summary formatter for chat delivery.'
+            'Built `validate_read_only_sql()` enforcing `SELECT`/`WITH` allowlisting while blocking 32 DDL/DML keywords, comments, NUL bytes, and stacked `;`.',
+            'Decoupled projections into deterministic OLS (`forecast_linear_trend`, horizon 1–365, finite-value checks) aligned with a SageMaker inference contract.',
+            'Formatted executive summaries natively in both Thai and English.'
           ],
-          checklist: [
-            'Pair application-level SQL validation with truly read-only database credentials.',
-            'Enforce statement timeouts and row limits on analytical queries.',
-            'Log blocked/allowed queries for ongoing prompt-injection regression testing.'
+          scope: [
+            'Always paired with read-only database credentials, timeouts, and row limits.',
+            'Logs blocked queries to continuously strengthen prompt-injection tests.'
           ]
         }
       },
@@ -1155,36 +797,39 @@
         cats: ['ops'],
         tests: 3,
         testFile: 'tests/test_chatops_bi.py',
-        cmd: 'make test-05',
         stack: ['QuickSight / Athena', 'LINE Flex', 'Slack Block Kit', 'Python'],
-        keyFiles: ['src/chatops_bi/kpi_bot.py', 'tests/test_chatops_bi.py'],
-        snippet: `make test-05`,
-        flow: ['Chat Command', 'Intent Parser', 'KPI Aggregator', 'Flex / Block Card'],
+        diagram: {
+          cols: [
+            { top: 'CHANNEL', title: 'Chat Command', sub1: 'LINE / Slack', sub2: 'Region filter', accent: '#34d399' },
+            { top: 'MODEL', title: 'SalesRecord', sub1: 'Typed validation', sub2: '__post_init__', accent: '#38bdf8' },
+            { top: 'COMPUTE', title: 'KPI Aggregator', sub1: 'Revenue & Orders', sub2: 'Target attainment', accent: '#38bdf8' },
+            { top: 'RENDER', title: 'render_kpi_card()', sub1: 'Channel-agnostic', sub2: 'Flex / Block JSON', accent: '#a78bfa' }
+          ],
+          footer: 'Standalone module — decouples KPI aggregation from chat platform card formatting'
+        },
         th: {
           cat: 'Conversational BI',
           title: 'ChatOps BI Bot (QuickSight / Athena)',
-          subtitle: 'แปลงคำสั่งแชทเป็น KPI drill-down และสร้างการ์ด LINE Flex / Slack',
-          summary: 'ดึงยอดขายและ % target attainment รายภูมิภาคส่งเข้าห้องแชทสำหรับทีมขายและผู้บริหารบนมือถือ',
-          whenToUse: 'ต้องการส่ง KPI summary แบบ on-demand ผ่าน LINE, Slack หรือ Teams โดยแยก presentation ออกจาก data adapter',
-          problem: 'ทีมภาคสนามและผู้บริหารไม่สะดวกเปิด laptop ล็อกอินเข้า BI dashboard เพื่อเช็กยอดขายรายวันหรือรายภาค',
+          subtitle: 'สรุป KPI รายภูมิภาคและ render การ์ด LINE Flex / Slack',
+          summary: 'ส่งยอดขายและ % target attainment รายภูมิภาคเข้าห้องแชทสำหรับทีมภาคสนามและผู้บริหารบนมือถือ',
+          problem: 'ผู้บริหารและทีมขายต้องการเช็กตัวเลขยอดขายเทียบเป้าอย่างรวดเร็วบนมือถือโดยไม่ต้องเปิด BI dashboard เต็มรูปแบบ',
           decisions: [
-            'แยก intent/region parser ให้กลายเป็น typed query object ก่อนเรียกข้อมูล',
-            'สร้าง card renderer แบบ channel-agnostic เพื่อส่งออกได้ทั้ง LINE Flex และ Slack Block Kit'
+            'ใช้ `SalesRecord` + `aggregate_sales_by_region()` แยกการคำนวณออกจาก channel adapter',
+            'สร้าง `render_kpi_card()` แบบ channel-agnostic เพื่อส่งออกได้ทั้ง LINE Flex และ Slack Block Kit'
           ],
-          checklist: ['ผูก webhook signature verification ของ LINE/Slack ก่อนรับคำสั่ง', 'เพิ่ม caching/TTL เพื่อลดต้นทุน Athena scan ซ้ำๆ']
+          scope: ['ในระบบจริงต้องเพิ่ม webhook signature verification และ caching/TTL เพื่อลด Athena scan']
         },
         en: {
           cat: 'Conversational BI',
           title: 'ChatOps BI Bot (QuickSight / Athena)',
-          subtitle: 'Typed command parser, regional KPI aggregator, and LINE/Slack card renderer',
-          summary: 'Brings on-demand regional sales KPIs and target attainment directly into messaging apps.',
-          whenToUse: 'Delivering lightweight KPI summaries in LINE, Slack, or Teams with decoupled channel renderers.',
-          problem: 'Field teams and executives often need quick KPI checks on mobile without logging into full BI dashboards.',
+          subtitle: 'Regional KPI aggregator and channel-agnostic LINE/Slack card renderer',
+          summary: 'Delivers regional sales and target attainment snapshots straight into team messaging apps.',
+          problem: 'Field teams and executives need quick mobile KPI checks without logging into full BI dashboards.',
           decisions: [
-            'Parsed free-text commands into typed KPI query requests before querying backends.',
-            'Kept card rendering channel-agnostic for LINE Flex JSON and Slack Block Kit reuse.'
+            'Separated typed aggregation (`SalesRecord`, `aggregate_sales_by_region()`) from messaging transport.',
+            'Built a channel-agnostic `render_kpi_card()` payload ready for LINE Flex or Slack Block Kit.'
           ],
-          checklist: ['Verify platform webhook signatures before dispatching queries.', 'Cache hot KPI rollups to control Athena query costs.']
+          scope: ['Production deployments should verify webhook signatures and cache hot KPI queries.']
         }
       },
       {
@@ -1194,36 +839,39 @@
         cats: ['ops'],
         tests: 3,
         testFile: 'tests/test_finops.py',
-        cmd: 'make test-06',
-        stack: ['AWS FinOps', 'Cost-Center Tags', 'Anomaly Detection', 'Markdown Report'],
-        keyFiles: ['src/finops_reporter/reporter.py', 'tests/test_finops.py'],
-        snippet: `make test-06`,
-        flow: ['Billing Line Items', 'Tag Rollup', 'Unallocated Flag', 'MoM Spike Alert', 'Executive Report'],
+        stack: ['AWS FinOps', 'Cost-Center Tags', 'Anomaly Detection', 'Python'],
+        diagram: {
+          cols: [
+            { top: 'INPUT', title: 'CostLineItem', sub1: 'cost_center & service', sub2: 'Billing rows', accent: '#64748b' },
+            { top: 'ROLLUP', title: 'rollup_by_cost_center', sub1: 'Tag aggregation', sub2: 'unallocated bucket', accent: '#38bdf8' },
+            { top: 'DETECT', title: 'detect_cost_anomalies', sub1: 'MoM % delta check', sub2: 'CostAnomaly alerts', accent: '#f59e0b' },
+            { top: 'REPORT', title: 'Summary Output', sub1: 'Markdown / JSON', sub2: 'FinOps review', accent: '#34d399' }
+          ],
+          footer: 'Standalone FinOps module — isolates untagged spend and surfaces period-over-period cost spikes early'
+        },
         th: {
           cat: 'Cloud FinOps',
           title: 'AWS FinOps Cost Reporter & Spike Detector',
-          subtitle: 'สรุปค่าคลาวด์แยกตาม cost center จับ untagged spend และแจ้งเตือน MoM spike',
-          summary: 'ป้องกันบิล AWS บานปลายด้วยการจัดกลุ่มค่าใช้จ่าย แยกยอดที่ไม่มี Tag (`unallocated`) และแจ้งเตือนทันทีที่พุ่งเกิน threshold',
-          whenToUse: 'ต้องการสรุปค่า AWS รายเดือนแบบอัตโนมัติและจับความผิดปกติของทีมต่างๆ เพื่อทำ FinOps review',
-          problem: 'ค่าใช้จ่ายคลาวด์ที่ไม่มี tag หรือ spike จาก job ที่ลืมปิดมักถูกพบตอนสิ้นเดือนหลังจากงบทะลุไปแล้ว',
+          subtitle: 'สรุปค่าคลาวด์แยกตาม cost center จับ untagged spend และแจ้งเตือน spike',
+          summary: 'ช่วยเห็นค่าใช้จ่ายที่ไม่มี tag (`unallocated`) และแจ้งเตือนทันทีเมื่อทีมไหนงบพุ่งผิดปกติเทียบเดือนก่อน',
+          problem: 'ทรัพยากรที่ลืมติด tag หรือ job ที่กิน compute พุ่งผิดปกติมักถูกเห็นอีกทีตอนบิลสิ้นเดือนออกแล้ว',
           decisions: [
-            'แยก untagged spend เข้าหมวด `unallocated` ชัดเจนเพื่อสร้างวินัยการติด tag',
-            'คำนวณ period-over-period % spike แบบ configurable เพื่อสร้างรายงาน Markdown/JSON พร้อมแชร์ทันที'
+            'รวมค่าใช้จ่ายที่ไม่มี tag เข้า `unallocated` ชัดเจนเพื่อสร้าง tagging discipline',
+            'คำนวณ % spike เทียบ baseline แบบ configurable ผ่าน `detect_cost_anomalies()`'
           ],
-          checklist: ['เชื่อมข้อมูลจริงจาก Cost Explorer หรือ CUR (Athena)', 'ส่ง alert เข้าช่องทีมเจ้าของ cost center โดยอัตโนมัติ']
+          scope: ['เชื่อมกับ Cost Explorer API หรือ CUR บน Athena เพื่อใช้งานจริงรายวัน/รายสัปดาห์']
         },
         en: {
           cat: 'Cloud FinOps',
           title: 'AWS FinOps Cost Reporter & Spike Detector',
-          subtitle: 'Cost-center rollup, untagged spend flagging, and MoM anomaly alerts',
-          summary: 'Prevents cloud bill shock by isolating untagged spend and flagging period-over-period spikes early.',
-          whenToUse: 'Automating recurring FinOps reviews and surfacing cost-center anomalies before month-end.',
-          problem: 'Untagged resources and runaway workloads typically go unnoticed until monthly billing closes.',
+          subtitle: 'Cost-center tag rollup, untagged spend isolation & MoM anomaly alerts',
+          summary: 'Flags untagged cloud spend (`unallocated`) and catches period-over-period spikes before month-end.',
+          problem: 'Untagged resources and runaway jobs often go undetected until monthly cloud billing closes.',
           decisions: [
-            'Routed untagged line items into an explicit `unallocated` bucket to drive tagging hygiene.',
-            'Flagged configurable MoM percentage jumps and emitted ready-to-share Markdown/JSON summaries.'
+            'Isolated untagged line items into an explicit `unallocated` bucket for visibility.',
+            'Flagged configurable MoM cost jumps via `detect_cost_anomalies()`.'
           ],
-          checklist: ['Connect to real AWS Cost Explorer API or CUR on Athena.', 'Route spike notifications directly to the owning team channel.']
+          scope: ['Connects to AWS Cost Explorer or CUR on Athena for scheduled FinOps reporting.']
         }
       },
       {
@@ -1233,41 +881,39 @@
         cats: ['ops'],
         tests: 4,
         testFile: 'tests/test_dataset_factory.py',
-        cmd: 'make test-07',
-        stack: ['dbt', 'DuckDB CI', 'GitHub Actions', 'Scaffolder CLI'],
-        keyFiles: [
-          'src/dataset_factory/scaffolder.py',
-          'scripts/create_dataset.py',
-          'github_templates/dbt-pr-check.yml',
-          'github_templates/dbt-deploy.yml'
-        ],
-        snippet: `make test-07`,
-        flow: ['Dataset Spec', 'Prefix Guard', 'SQL + schema.yml', 'DuckDB PR CI', 'Manual Prod Deploy'],
+        stack: ['dbt', 'DuckDB PR CI', 'GitHub Actions', 'Scaffolder'],
+        diagram: {
+          cols: [
+            { top: 'SPEC', title: 'DatasetRequest', sub1: 'layer + model name', sub2: 'primary key cols', accent: '#a78bfa' },
+            { top: 'GUARD', title: 'scaffolder.py', sub1: 'stg_ / int_ / mart_', sub2: 'Safe SQL checks', accent: '#38bdf8' },
+            { top: 'ARTIFACTS', title: 'SQL + schema.yml', sub1: 'not_null & unique', sub2: 'Consistent layout', accent: '#38bdf8' },
+            { top: 'CI / CD', title: 'GitHub Actions', sub1: 'dbt-pr-check (DuckDB)', sub2: 'dbt-deploy (manual)', accent: '#34d399' }
+          ],
+          footer: 'Decouples fast local DuckDB PR validation from manual-dispatch production dbt deployments'
+        },
         th: {
           cat: 'DataOps & CI/CD',
           title: 'Self-Service dbt Dataset Factory',
-          subtitle: 'Scaffold ไฟล์ dbt `.sql` + `schema.yml` อัตโนมัติ พร้อม PR CI บน DuckDB',
-          summary: 'ช่วยให้ทีม Analyst สร้าง dataset ใหม่ได้เร็วขึ้นภายใต้มาตรฐานเดียวกัน (`stg_`, `int_`, `mart_`) และทดสอบก่อน deploy จริง',
-          whenToUse: 'ต้องการเปิด self-service ให้ทีม analytics สร้างโมเดล dbt โดยไม่เสียมาตรฐาน naming และ data tests',
-          problem: 'การให้ทีมสร้างไฟล์ dbt เองมักเกิดชื่อไม่ตรงมาตรฐาน ลืมใส่ test `unique`/`not_null` และต้องรอ review คอขวดที่ทีม Data Engineering',
+          subtitle: 'สร้าง dbt `.sql` + `schema.yml` ตามมาตรฐาน พร้อม PR CI บน DuckDB',
+          summary: 'ลดคอขวดการสร้างโมเดล dbt โดยบังคับ prefix (`stg_`, `int_`, `mart_`) และทดสอบ on-PR ด้วย DuckDB ก่อน deploy จริง',
+          problem: 'การสร้างโมเดลด้วยมือมักเกิดชื่อไม่ตรงมาตรฐาน ลืมใส่ test `unique`/`not_null` และรอนานที่คอขวดทีม Data Engineering',
           decisions: [
-            'บังคับ naming prefix ตาม layer (`stg_`/`int_`/`mart_`) และตรวจสอบ unsafe SQL ก่อน generate',
-            'แยก PR verification (DuckDB seed+run+test เร็วและฟรี) ออกจาก manual-dispatch production deploy'
+            'validate naming convention และ SQL safety ใน `scaffold_dbt_artifacts()` ก่อนเขียนไฟล์',
+            'แยก `dbt-pr-check.yml` (รันเร็ว/ฟรีด้วย DuckDB) ออกจาก `dbt-deploy.yml` (manual dispatch)'
           ],
-          checklist: ['ปรับ GitHub Actions template ให้ตรงกับ warehouse profile และ secret manager ของทีม', 'บังคับ branch protection ให้ PR check ผ่านก่อน merge']
+          scope: ['รองรับการขยายให้ตรงกับ 4-layer dbt (`raw → curated → refined → production`) และ branch protection']
         },
         en: {
           cat: 'DataOps & CI/CD',
           title: 'Self-Service dbt Dataset Factory',
-          subtitle: 'Declarative dbt model + schema.yml scaffolder with PR-first DuckDB CI',
-          summary: 'Accelerates self-service analytics delivery while enforcing layer naming prefixes and primary-key tests.',
-          whenToUse: 'Standardizing how analysts request and scaffold new dbt models with automated PR validation.',
-          problem: 'Manual model creation leads to inconsistent naming, missing tests, and review bottlenecks.',
+          subtitle: 'Declarative dbt .sql + schema.yml scaffolder with DuckDB PR CI',
+          summary: 'Removes bottlenecks by enforcing layer prefixes (`stg_`, `int_`, `mart_`) and validating PRs on DuckDB before deploy.',
+          problem: 'Manual dbt model creation leads to naming drift, missing key tests, and slow review queues.',
           decisions: [
-            'Enforced `stg_`, `int_`, and `mart_` prefixes and blocked unsafe SQL during scaffolding.',
-            'Decoupled fast local DuckDB PR checks from manual-dispatch production deployments.'
+            'Enforced prefix and SQL safety rules inside `scaffold_dbt_artifacts()`.',
+            'Split fast DuckDB PR checks (`dbt-pr-check.yml`) from manual-dispatch production deploys (`dbt-deploy.yml`).'
           ],
-          checklist: ['Adapt workflow templates to your target warehouse and secrets.', 'Require green PR checks via GitHub branch protection.']
+          scope: ['Extensible to 4-layer dbt conventions (`raw → curated → refined → production`) with protected branches.']
         }
       },
       {
@@ -1277,36 +923,41 @@
         cats: ['api'],
         tests: 4,
         testFile: 'tests/test_api_gateway.py',
-        cmd: 'make test-08',
-        stack: ['API Gateway Pattern', 'OAuth2 Scope', 'HTTP 422', 'Carrier Fallback'],
-        keyFiles: ['src/api_gateway/otp_router.py', 'tests/test_api_gateway.py'],
-        snippet: `make test-08`,
-        flow: ['Request', 'OAuth2 Guard (403)', 'E.164 Check (422)', 'Sender ID Route', 'Fallback Retry'],
+        stack: ['CDK + Chalice Pattern', 'Cognito Multi-Client', 'OAuth2 Scope', 'HTTP 422', 'OTP Fallback'],
+        diagram: {
+          cols: [
+            { top: 'AUTH', title: 'Cognito / OAuth2', sub1: 'Multi app-client ID', sub2: 'ForbiddenScopeError 403', accent: '#a78bfa' },
+            { top: 'VALIDATE', title: 'E.164 Check', sub1: 'api-conf.yaml paths', sub2: 'ValidationError422', accent: '#f59e0b' },
+            { top: 'ROUTE', title: 'resolve_sender_id()', sub1: '+66 / +65 / +1 rules', sub2: 'Alphanumeric ID', accent: '#38bdf8' },
+            { top: 'RESILIENCE', title: 'Fallback Retry', sub1: 'dispatch_otp_with_fallback', sub2: 'Default pool retry', accent: '#34d399' }
+          ],
+          footer: 'Informed by real CDK + Chalice API Gateway work: multi-client login, social federation, path scopes & logout'
+        },
         th: {
           cat: 'Backend & API',
-          title: 'Resilient API Gateway & OTP Router',
-          subtitle: 'ส่ง SMS/OTP ข้ามประเทศ พร้อม OAuth2 guard, validation 422 และ auto-fallback',
-          summary: 'แก้ปัญหา OTP ส่งไม่ถึงลูกค้าต่างประเทศเพราะค่ายมือถือปฏิเสธ Sender ID ด้วยการตรวจสิทธิ์ เบอร์โทร และ retry อัตโนมัติ',
-          whenToUse: 'สร้าง notification/OTP gateway ที่รองรับหลายประเทศและต้องไม่พังเงียบเมื่อ provider ปฏิเสธ sender ID',
-          problem: 'หลายประเทศมีข้อจำกัด alphanumeric sender ID ต่างกัน และ payload ที่ขาด field มักทำให้ handler พังเป็น 500 แทนที่จะคืน 422 ชัดเจน',
+          title: 'Serverless API Gateway & OTP Router',
+          subtitle: 'โครง CDK + Chalice, multi-client Cognito auth, path-level OAuth2 scopes และ OTP fallback',
+          summary: 'ถอดแบบจากงาน Serverless API Gateway จริง: แยก app-client/scope ตามเส้นทาง ตรวจ payload เข้มงวด (422) และสลับเส้นทางส่ง OTP ซ้ำเมื่อถูก carrier ปฏิเสธ',
+          problem: 'ระบบที่มีหลายพอร์ทัล (เช่น ผู้ใช้ทั่วไป vs ทีมงาน) ต้องแยก app-client และ scope ให้ชัด รวมถึงปัญหา OTP ส่งไม่ถึงในต่างประเทศเพราะข้อจำกัด Sender ID และ payload ผิดรูปที่กลายเป็น 500',
           decisions: [
-            'resolve sender ID ตาม country code (`+66`, `+65`, `+1`) และ auto-retry แบบไม่มี custom sender หากถูก carrier ปฏิเสธ',
-            'แยก HTTP 403 (scope guard) และ HTTP 422 (strict E.164 validation) ชัดเจน'
+            'แยก login/logout ตาม `app_client` และบังคับ path-level OAuth2 scope (`ForbiddenScopeError` 403) พร้อม config-driven routes (`api-conf.yaml`)',
+            'บังคับ strict E.164 validation คืน `ValidationError422` ชัดเจนแทน exception 500',
+            'resolve sender ID ตาม country code (`+66`, `+65`, `+1`) และ auto-retry ผ่าน default pool หาก carrier ปฏิเสธ'
           ],
-          checklist: ['ตั้ง rate limit / throttling ต่อเบอร์และต่อ client ID กัน SMS bombing', 'เก็บ delivery metric แยกตาม country code เพื่อเฝ้า carrier rejection rate']
+          scope: ['ในระบบจริงต้องเพิ่ม throttling / rate limit ต่อเบอร์โทรและ client เพื่อป้องกัน SMS pumping']
         },
         en: {
           cat: 'Backend & API',
-          title: 'Resilient API Gateway & OTP Router',
-          subtitle: 'Country-aware sender IDs, OAuth2 scope guard, HTTP 422 validation, and auto-fallback',
-          summary: 'Prevents cross-border OTP delivery failures with strict input validation and rejected-sender fallback retries.',
-          whenToUse: 'Building multi-country SMS/OTP gateways that must stay resilient against carrier sender restrictions.',
-          problem: 'Alphanumeric sender rules vary by country, and missing payload fields often throw unhandled 500s instead of clean 422 errors.',
+          title: 'Serverless API Gateway & OTP Router',
+          subtitle: 'CDK + Chalice pattern, multi-client Cognito auth, path scopes & OTP fallback',
+          summary: 'Modeled on real serverless API Gateway work: multi-client auth, strict 422 validation, path-level OAuth2 scopes, and carrier-rejection fallback retries.',
+          problem: 'Multi-portal systems require isolated app clients and path scopes, while cross-border SMS faces alphanumeric sender rejections and unhandled 500s on bad input.',
           decisions: [
-            'Resolved sender IDs by destination prefix (`+66`, `+65`, `+1`) with automatic fallback retry on rejection.',
-            'Enforced explicit OAuth2 scope checks (403) and E.164 validation (422) before upstream calls.'
+            'Isolated app-client login/logout flows with path-level OAuth2 scope guards (`ForbiddenScopeError` 403) and config-driven routes.',
+            'Enforced strict E.164 validation returning structured `ValidationError422` responses.',
+            'Resolved destination sender IDs (`+66`, `+65`, `+1`) and automatically retried without custom sender on carrier rejection.'
           ],
-          checklist: ['Add per-number and per-client rate limits to mitigate SMS pumping.', 'Track rejection and fallback rates by country code.']
+          scope: ['Add per-number and per-client rate limiting in production to prevent SMS pumping.']
         }
       },
       {
@@ -1316,76 +967,44 @@
         cats: ['api'],
         tests: 4,
         testFile: 'tests/test_data_portal.py',
-        cmd: 'make test-09',
-        stack: ['RBAC', 'State Machine', 'Paginated Search', 'Audit Trail'],
-        keyFiles: ['src/data_portal/cms_service.py', 'tests/test_data_portal.py'],
-        snippet: `make test-09`,
-        flow: ['Editor: Draft', 'Review Gate', 'Admin: Publish', 'Viewer Catalog', 'Immutable Audit'],
+        stack: ['Django / Chalice Pattern', 'RBAC', 'State Machine', 'Audit Trail', 'Reporting'],
+        diagram: {
+          cols: [
+            { top: 'ACTOR', title: 'RBAC Guard', sub1: 'viewer / editor / admin', sub2: 'UnauthorizedRoleError', accent: '#a78bfa' },
+            { top: 'LIFECYCLE', title: 'State Machine', sub1: 'draft → published', sub2: '→ archived', accent: '#38bdf8' },
+            { top: 'CATALOG', title: 'list_items()', sub1: 'Filter & Pagination', sub2: 'Hides drafts (viewer)', accent: '#38bdf8' },
+            { top: 'AUDIT', title: 'audit_log', sub1: 'Immutable trail', sub2: 'Export dedup pattern', accent: '#34d399' }
+          ],
+          footer: 'Modeled on enterprise data portal & reporting backends: RBAC, approval workflow, filtering & export reliability'
+        },
         th: {
           cat: 'Fullstack & Portal',
-          title: 'Data Portal & CMS API',
-          subtitle: 'RBAC (`viewer`/`editor`/`admin`), workflow draft→published, search และ audit log',
-          summary: 'ป้องกันข้อมูลหรือบทความที่ยังไม่ผ่านการตรวจหลุดไปให้คนทั่วไปเห็น พร้อมบันทึกประวัติการเปลี่ยนสถานะทุกครั้ง',
-          whenToUse: 'สร้าง internal data catalog, documentation portal หรือ CMS ที่มีขั้นตอนอนุมัติก่อนเผยแพร่',
-          problem: 'ถ้าไม่มี state machine และ RBAC ที่ชัดเจน editor อาจเผลอ publish เอกสารที่ยังไม่พร้อม หรือหาประวัติย้อนหลังไม่ได้ว่าใครเปลี่ยนอะไร',
+          title: 'Data Portal, CMS & Reporting API',
+          subtitle: 'RBAC (`viewer`/`editor`/`admin`), approval state machine, paginated catalog และ audit log',
+          summary: 'ถอดแบบจากงาน Backend Data Portal & Reporting จริง: คุมสิทธิ์การสร้าง/เผยแพร่ ซ่อน draft จากผู้ชมทั่วไป กรองรายงาน และป้องกันข้อมูลซ้ำตอน export',
+          problem: 'ระบบจัดการชุดข้อมูลและรายงานองค์กรที่มีผู้ใช้งานหลายระดับ ถ้าไม่มี state machine และ audit trail ที่ชัดเจนจะเกิดปัญหา draft หลุด ข้อมูลซ้ำ และตรวจสอบประวัติการแก้ไม่ได้',
           decisions: [
-            'บังคับ lifecycle transition `draft -> published -> archived` ผ่าน RBAC guard',
-            'ซ่อน draft จาก viewer อัตโนมัติ รองรับ paginated search และบันทึก immutable audit log ทุกการเปลี่ยนสถานะ'
+            'คุม lifecycle `draft → published → archived` ผ่าน `DataPortalCmsService` พร้อม `UnauthorizedRoleError` และ `InvalidTransitionError`',
+            'ซ่อน draft จาก `viewer` อัตโนมัติ รองรับ filter/pagination (`list_items()`) และบันทึก `audit_log` ทุกการเปลี่ยนแปลง',
+            'นำประสบการณ์จริงด้าน query optimization และ Excel/PDF export deduplication มาวางเป็น guideline'
           ],
-          checklist: ['ต่อ database transaction สำหรับอัปเดตสถานะคู่กับ audit record ให้เป็น atomic', 'ผูก identity provider (SSO/OIDC) จริงแทน mock role']
+          scope: ['ในระบบจริงต้องครอบ transaction ของ state update คู่กับการเขียน audit record และผูก SSO/OIDC']
         },
         en: {
           cat: 'Fullstack & Portal',
-          title: 'Data Portal & CMS API',
-          subtitle: 'RBAC guards, draft→published state machine, paginated search, and audit trail',
-          summary: 'Stops unverified drafts from leaking to viewers while recording every state transition in an immutable audit log.',
-          whenToUse: 'Building internal data portals, catalogs, or CMS backends requiring approval workflows.',
-          problem: 'Without strict RBAC and lifecycle guards, editors can accidentally expose drafts with no traceable history.',
+          title: 'Data Portal, CMS & Reporting API',
+          subtitle: 'RBAC (viewer/editor/admin), approval state machine, search & audit log',
+          summary: 'Modeled on enterprise data portal & reporting backends: role-gated publishing, draft isolation, filtered catalogs, and export deduplication.',
+          problem: 'Multi-role data catalogs without strict lifecycle guards risk leaking drafts, duplicating exported records, and losing change history.',
           decisions: [
-            'Enforced `draft -> published -> archived` transitions behind `viewer`/`editor`/`admin` RBAC guards.',
-            'Automatically hid drafts from viewers and added deterministic pagination plus audit logging.'
+            'Enforced `draft → published → archived` transitions inside `DataPortalCmsService` with explicit `UnauthorizedRoleError` and `InvalidTransitionError`.',
+            'Hid drafts from viewers automatically, added deterministic paginated search (`list_items()`), and recorded immutable `audit_log` entries.',
+            'Incorporated lessons from real-world Excel/PDF reporting deduplication and query performance fixes.'
           ],
-          checklist: ['Wrap state mutations and audit inserts in a single DB transaction.', 'Bind caller roles from SSO/OIDC tokens in production.']
+          scope: ['Wrap state mutations with audit writes in atomic DB transactions backed by SSO/OIDC identity.']
         }
       }
     ];
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
-    }
-
-    function copyText(text) {
-      const u = I18N[lang];
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(`✓ ${u.copied}: ${text.slice(0, 48)}${text.length > 48 ? '…' : ''}`)).catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
-    }
-
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showToast(`✓ ${I18N[lang].copied}`); } catch {}
-      document.body.removeChild(ta);
-    }
 
     function setFilter(id) {
       activeFilter = id;
@@ -1402,7 +1021,6 @@
       renderStatic();
       renderFilters();
       renderProjects();
-      renderReferenceTable();
     }
 
     function renderStatic() {
@@ -1414,30 +1032,22 @@
       document.getElementById('hero-eyebrow').textContent = u.eyebrow;
       document.getElementById('hero-title').textContent = u.hero_title;
       document.getElementById('hero-sub').textContent = u.hero_sub;
+      document.getElementById('cta-arch').textContent = u.cta_arch;
       document.getElementById('cta-cases').textContent = u.cta_cases;
       document.getElementById('cta-lab').textContent = u.cta_lab;
-      document.getElementById('cta-ref').textContent = u.cta_ref;
       document.getElementById('stats-grid').innerHTML = u.stats.map(s =>
         `<div class="stat-card"><div class="stat-val ${s.cls}">${escapeHtml(s.val)}</div><div class="stat-lbl">${escapeHtml(s.lbl)}</div></div>`
       ).join('');
-      document.getElementById('cs-kicker').textContent = u.cs_kicker;
-      document.getElementById('cs-title').textContent = u.cs_title;
-      document.getElementById('cs-desc').textContent = u.cs_desc;
-      document.getElementById('search-box').placeholder = u.search_ph;
       document.getElementById('arch-kicker').textContent = u.arch_kicker;
       document.getElementById('arch-title').textContent = u.arch_title;
       document.getElementById('arch-desc').textContent = u.arch_desc;
       document.getElementById('arch-open').textContent = u.arch_open;
       document.getElementById('arch-note').textContent = u.arch_note;
       document.getElementById('arch-lab-btn').textContent = u.arch_lab_btn;
-      document.getElementById('ref-kicker').textContent = u.ref_kicker;
-      document.getElementById('ref-title').textContent = u.ref_title;
-      document.getElementById('ref-desc').textContent = u.ref_desc;
-      document.getElementById('ref-copy-all').textContent = u.ref_copy_all;
-      document.getElementById('th-pattern').textContent = u.th_pattern;
-      document.getElementById('th-use').textContent = u.th_use;
-      document.getElementById('th-files').textContent = u.th_files;
-      document.getElementById('th-cmd').textContent = u.th_cmd;
+      document.getElementById('cs-kicker').textContent = u.cs_kicker;
+      document.getElementById('cs-title').textContent = u.cs_title;
+      document.getElementById('cs-desc').textContent = u.cs_desc;
+      document.getElementById('search-box').placeholder = u.search_ph;
     }
 
     function renderFilters() {
@@ -1458,13 +1068,11 @@
             <span class="card-cat">${escapeHtml(t.cat)}</span>
           </div>
           <h3>${escapeHtml(t.title)}</h3>
-          <p class="card-problem">${escapeHtml(t.summary)}</p>
-          <div class="tags">
-            ${p.stack.map(s => `<span class="tag">${escapeHtml(s)}</span>`).join('')}
-          </div>
+          <p class="card-summary">${escapeHtml(t.summary)}</p>
+          <div class="tags">${p.stack.map(s => `<span class="tag">${escapeHtml(s)}</span>`).join('')}</div>
           <div class="card-meta">
             <span class="badge-ok">✓ ${p.tests} ${escapeHtml(u.tests_suffix)}</span>
-            <button class="cmd-inline" onclick="copyText('${escapeHtml(p.cmd)}')" title="Copy test command">${escapeHtml(p.cmd)}</button>
+            <span>${escapeHtml(p.tier === 'core' ? 'Core' : 'Module')}</span>
           </div>
           <div class="card-actions">
             <button class="btn btn-sm btn-primary" onclick="openModal('${escapeHtml(p.num)}')">${escapeHtml(u.btn_detail)}</button>
@@ -1482,7 +1090,7 @@
         if (!matchCat) return false;
         if (!q) return true;
         const hay = [
-          p.num, p.slug, p.stack.join(' '), p.keyFiles.join(' '),
+          p.num, p.slug, p.stack.join(' '),
           p.th.title, p.th.summary, p.th.cat, p.en.title, p.en.summary, p.en.cat
         ].join(' ').toLowerCase();
         return hay.includes(q);
@@ -1506,54 +1114,19 @@
       container.innerHTML = html;
     }
 
-    function renderReferenceTable() {
-      document.getElementById('ref-tbody').innerHTML = PROJECTS.map(p => {
-        const t = p[lang];
-        const primaryFile = p.keyFiles[0];
-        const extraCount = p.keyFiles.length - 1;
-        return `
-          <tr>
-            <td><span class="card-num">${escapeHtml(p.num)}</span></td>
-            <td>
-              <strong style="color:var(--text); cursor:pointer;" onclick="openModal('${escapeHtml(p.num)}')">${escapeHtml(t.title)}</strong>
-              <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${escapeHtml(t.cat)}</div>
-            </td>
-            <td style="color:var(--text-secondary);">${escapeHtml(t.whenToUse)}</td>
-            <td>
-              <a href="${REPO_URL}/blob/main/projects/${escapeHtml(p.slug)}/${escapeHtml(primaryFile)}" target="_blank" rel="noopener noreferrer" style="color:#bae6fd; font-size:11.5px; text-decoration:none;">
-                <code>${escapeHtml(primaryFile)}</code>
-              </a>
-              ${extraCount > 0 ? `<div style="font-size:11px; color:var(--muted);">+${extraCount} more files</div>` : ''}
-            </td>
-            <td>
-              <button class="cmd-inline" onclick="copyText('${escapeHtml(p.cmd)}')">${escapeHtml(p.cmd)}</button>
-            </td>
-          </tr>`;
-      }).join('');
-    }
-
     function openModal(num) {
       const p = PROJECTS.find(x => x.num === num);
       if (!p) return;
       const u = I18N[lang];
       const t = p[lang];
       const folderUrl = `${TREE_URL}/${p.slug}`;
-      const testUrl = `${REPO_URL}/blob/main/projects/${p.slug}/${p.testFile}`;
       const readmeUrl = `${REPO_URL}/blob/main/projects/${p.slug}/README.md`;
+      const testUrl = `${REPO_URL}/blob/main/projects/${p.slug}/${p.testFile}`;
 
       document.getElementById('m-num').textContent = `BP-${p.num} · ${t.cat}`;
       document.getElementById('m-title').textContent = t.title;
       document.getElementById('m-subtitle').textContent = t.subtitle;
 
-      const flowHtml = p.flow.map((node, i) =>
-        `<span class="flow-node">${escapeHtml(node)}</span>${i < p.flow.length - 1 ? '<span class="flow-arrow">→</span>' : ''}`
-      ).join('');
-
-      const filesHtml = p.keyFiles.map(f =>
-        `<li><a href="${REPO_URL}/blob/main/projects/${escapeHtml(p.slug)}/${escapeHtml(f)}" target="_blank" rel="noopener noreferrer" style="color:#bae6fd; text-decoration:none;"><code>${escapeHtml(f)}</code> ↗</a></li>`
-      ).join('');
-
-      const snippetEncoded = escapeHtml(p.snippet);
       document.getElementById('m-body').innerHTML = `
         <div class="cs-block">
           <h4>${escapeHtml(u.m_problem)}</h4>
@@ -1561,7 +1134,7 @@
         </div>
         <div class="cs-block">
           <h4>${escapeHtml(u.m_arch)}</h4>
-          <div class="flow-strip">${flowHtml}</div>
+          <div class="diagram-wrap">${buildDiagramSvg(p.diagram)}</div>
           <div class="tags" style="margin-top:10px;">${p.stack.map(s => `<span class="tag">${escapeHtml(s)}</span>`).join('')}</div>
         </div>
         <div class="cs-block">
@@ -1569,23 +1142,9 @@
           <ul>${t.decisions.map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ul>
         </div>
         <div class="cs-block">
-          <h4>${escapeHtml(u.m_reuse)}</h4>
-          <ul style="margin-bottom:12px;">${filesHtml}</ul>
-          <div class="code-box">
-            <div class="code-box-head">
-              <span>QUICKSTART / VERIFY</span>
-              <button class="copy-btn" data-copy-snippet="${escapeHtml(p.num)}">${escapeHtml(u.copy)}</button>
-            </div>
-            <pre>${snippetEncoded}</pre>
-          </div>
-        </div>
-        <div class="cs-block">
-          <h4>${escapeHtml(u.m_checklist)}</h4>
-          <ul>${t.checklist.map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul>
+          <h4>${escapeHtml(u.m_scope)}</h4>
+          <ul>${t.scope.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
         </div>`;
-
-      const copyBtn = document.querySelector(`[data-copy-snippet="${p.num}"]`);
-      if (copyBtn) copyBtn.onclick = () => copyText(p.snippet);
 
       document.getElementById('m-footer').innerHTML = `
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
