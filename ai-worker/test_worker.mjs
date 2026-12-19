@@ -72,8 +72,8 @@ await test("L-1: EXTRA_ALLOWED_ORIGINS allows https and localhost only", () => {
 });
 
 await test("M-4: model list restricted to explicit approved set", () => {
-  const models = getAllowedModels({ GEMINI_MODELS: "gemini-2.5-pro,evil/../../x,gemini-2.5-flash" });
-  assert.deepEqual(models, ["gemini-2.5-flash"]);
+  const models = getAllowedModels({ GEMINI_MODELS: "gemini-2.5-pro,evil/../../x,gemini-3.5-flash-lite" });
+  assert.deepEqual(models, ["gemini-3.5-flash-lite"]);
 });
 
 await test("M-1: IPv6 /128 addresses in same /64 share one rate-limit bucket", () => {
@@ -144,6 +144,75 @@ await test("M-1: blocks request missing CF-Connecting-IP", async () => {
   });
   const res = await worker.fetch(req, { GEMINI_API_KEY: "test-key" });
   assert.equal(res.status, 400);
+});
+
+await test("R2-M2: invalid UTF-8 body returns 400 with CORS instead of uncaught 500", async () => {
+  const req = new Request("https://worker.example/", {
+    method: "POST",
+    headers: {
+      "Origin": "https://suphachai-sriwised.github.io",
+      "Content-Type": "application/json",
+      "CF-Connecting-IP": "1.2.3.5",
+    },
+    body: new Uint8Array([0xff, 0xfe, 0xfd]),
+  });
+  const res = await worker.fetch(req, { GEMINI_API_KEY: "test-key" });
+  assert.equal(res.status, 400);
+  assert.equal(res.headers.get("Access-Control-Allow-Origin"), "https://suphachai-sriwised.github.io");
+});
+
+await test("R2-L6: strips Unicode tag smuggling chars and soft hyphen", () => {
+  const smuggled = "hello\uDB40\uDC61\uDB40\uDC62\u00AD\u034F\u061C\u180Eworld";
+  assert.equal(sanitizeInputText(smuggled), "helloworld");
+  assert.equal(sanitizeModelOutput(smuggled), "helloworld");
+});
+
+await test("R2-L7: IPv4-mapped IPv6 maps to v4 bucket without colliding", () => {
+  assert.equal(normalizeIpKey("::ffff:192.0.2.1"), "v4:192.0.2.1");
+  assert.notEqual(normalizeIpKey("::ffff:192.0.2.1"), normalizeIpKey("::ffff:192.0.2.2"));
+});
+
+await test("R2-L8: rejects loose Content-Type like text/plain; application/json", async () => {
+  const req = new Request("https://worker.example/", {
+    method: "POST",
+    headers: {
+      "Origin": "https://suphachai-sriwised.github.io",
+      "Content-Type": "text/plain; charset=application/json",
+      "CF-Connecting-IP": "1.2.3.6",
+    },
+    body: JSON.stringify({ question: "hi" }),
+  });
+  const res = await worker.fetch(req, { GEMINI_API_KEY: "test-key" });
+  assert.equal(res.status, 415);
+});
+
+await test("R2-L9: ALLOW_MISSING_IP='false' does not bypass missing IP guard", async () => {
+  const req = new Request("https://worker.example/", {
+    method: "POST",
+    headers: {
+      "Origin": "https://suphachai-sriwised.github.io",
+      "Content-Type": "application/json",
+      "CF-Connecting-IP": "   ",
+    },
+    body: JSON.stringify({ question: "hi" }),
+  });
+  const res = await worker.fetch(req, { GEMINI_API_KEY: "test-key", ALLOW_MISSING_IP: "false" });
+  assert.equal(res.status, 400);
+});
+
+await test("R2-H1: APPROVED_MODELS excludes non-lite flash models", () => {
+  const models = getAllowedModels({ GEMINI_MODELS: "gemini-2.5-flash,gemini-3.8-flash" });
+  assert.deepEqual(models, ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite"]);
+});
+
+await test("R2-L10: OPTIONS 204 omits Content-Type header", async () => {
+  const req = new Request("https://worker.example/", {
+    method: "OPTIONS",
+    headers: { "Origin": "https://suphachai-sriwised.github.io" },
+  });
+  const res = await worker.fetch(req, { GEMINI_API_KEY: "test-key" });
+  assert.equal(res.status, 204);
+  assert.equal(res.headers.get("Content-Type"), null);
 });
 
 console.log(`\nAll ${passed} security regression tests passed!`);

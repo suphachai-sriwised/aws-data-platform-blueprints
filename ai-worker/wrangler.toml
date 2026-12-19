@@ -3,7 +3,7 @@ main = "worker.js"
 compatibility_date = "2026-01-01"
 
 [vars]
-GEMINI_MODELS = "gemini-2.5-flash-lite"
+GEMINI_MODELS = "gemini-3.5-flash-lite"
 
 # Recommended for edge-wide rate limiting across all Cloudflare PoPs:
 # [[unsafe.bindings]]
