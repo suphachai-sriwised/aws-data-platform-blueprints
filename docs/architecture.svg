@@ -1,5 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 700" width="1140" height="700" font-family="'Inter', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
   <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F9FD"/>
+      <stop offset="52%" stop-color="#EEF3F9"/>
+      <stop offset="100%" stop-color="#E7EFF8"/>
+    </linearGradient>
+    <radialGradient id="caustic-1" cx="14%" cy="8%" r="48%">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#93C5FD" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="caustic-2" cx="88%" cy="85%" r="46%">
+      <stop offset="0%" stop-color="#A5F3FC" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#A5F3FC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass-track" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.58"/>
+    </linearGradient>
+    <linearGradient id="glass-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.84"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
     <marker id="arr-cobalt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#2563EB"/>
     </marker>
@@ -11,24 +35,26 @@
     </marker>
   </defs>
 
-  <!-- Outer Crisp White Plate -->
-  <rect width="1140" height="700" rx="8" fill="#FFFFFF"/>
-  <rect x="0.75" y="0.75" width="1138.5" height="698.5" rx="7.5" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+  <!-- Crystalline Atmospheric Backdrop -->
+  <rect width="1140" height="700" rx="14" fill="url(#bg-grad)"/>
+  <rect width="1140" height="700" rx="14" fill="url(#caustic-1)"/>
+  <rect width="1140" height="700" rx="14" fill="url(#caustic-2)"/>
+  <rect x="0.75" y="0.75" width="1138.5" height="698.5" rx="13.5" fill="none" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/>
 
   <!-- Header -->
   <text x="36" y="38" fill="#0F172A" font-size="18" font-weight="700" letter-spacing="-0.3">Production Architecture Overview</text>
   <text x="36" y="58" fill="#475569" font-size="11.5">Three independent engineering tracks: Data Engineering · Full-Stack Platform · Serverless Backend APIs</text>
   <text x="1104" y="42" text-anchor="end" fill="#64748B" font-size="10" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.5">AWS · ap-southeast-1</text>
-  <line x1="36" y1="70" x2="1104" y2="70" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="36" y1="70" x2="1104" y2="70" stroke="#CBD5E1" stroke-opacity="0.7" stroke-width="1"/>
 
   <!-- ==================== TRACK 1: DATA ENGINEERING (CASES 01, 04, 07) ==================== -->
-  <rect x="28" y="84" width="1084" height="204" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
-  <rect x="28" y="84" width="1084" height="3" rx="1.5" fill="#2563EB"/>
+  <rect x="28" y="84" width="1084" height="204" rx="12" fill="url(#glass-track)" stroke="#FFFFFF" stroke-width="1.4" filter="url(#soft-shadow)"/>
+  <rect x="28" y="84" width="1084" height="204" rx="12" fill="none" stroke="#0F172A" stroke-opacity="0.08" stroke-width="1"/>
   <text x="46" y="106" fill="#2563EB" font-size="10.2" font-weight="600" letter-spacing="0.7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">TRACK 01 · DATA ENGINEERING — 4-LAYER AWS LAKEHOUSE, DBT &amp; OPENLINEAGE (CASES 01 · 04 · 07)</text>
   <text x="1094" y="106" text-anchor="end" fill="#64748B" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">CDK Multi-Env: network → dev / uat / pro</text>
 
   <!-- Source -->
-  <rect x="46" y="122" width="154" height="106" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="46" y="122" width="154" height="106" rx="8" fill="url(#glass-card)" stroke="#CBD5E1" stroke-width="1"/>
   <text x="123" y="143" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="600">Enterprise Sources</text>
   <text x="123" y="164" text-anchor="middle" fill="#334155" font-size="10">Relational DB / ERP</text>
   <text x="123" y="181" text-anchor="middle" fill="#2563EB" font-size="9.5">JDBC (migrated from ODBC</text>
@@ -38,7 +64,7 @@
   <line x1="200" y1="175" x2="229" y2="175" stroke="#2563EB" stroke-width="1.3" marker-end="url(#arr-cobalt)"/>
 
   <!-- 4 Layers -->
-  <rect x="234" y="122" width="164" height="106" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="234" y="122" width="164" height="106" rx="8" fill="url(#glass-card)" stroke="#2563EB" stroke-opacity="0.38" stroke-width="1"/>
   <text x="248" y="142" fill="#2563EB" font-size="9.5" font-weight="600" letter-spacing="0.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">RAW</text>
   <text x="248" y="161" fill="#0F172A" font-size="11.5" font-weight="600">raw_etl_job</text>
   <text x="248" y="178" fill="#334155" font-size="9.8">S3 Bucket + Glue DB</text>
@@ -47,7 +73,7 @@
 
   <line x1="398" y1="175" x2="425" y2="175" stroke="#2563EB" stroke-width="1.3" marker-end="url(#arr-cobalt)"/>
 
-  <rect x="430" y="122" width="184" height="106" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-opacity="0.65" stroke-width="1.2"/>
+  <rect x="430" y="122" width="184" height="106" rx="8" fill="url(#glass-card)" stroke="#2563EB" stroke-opacity="0.55" stroke-width="1.2"/>
   <text x="444" y="142" fill="#2563EB" font-size="9.5" font-weight="600" letter-spacing="0.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">CURATED</text>
   <text x="444" y="161" fill="#0F172A" font-size="11.5" font-weight="600">curator_etl_job</text>
   <text x="444" y="178" fill="#334155" font-size="9.8">Glue 4.0 PySpark · Hudi</text>
@@ -56,7 +82,7 @@
 
   <line x1="614" y1="175" x2="641" y2="175" stroke="#2563EB" stroke-width="1.3" marker-end="url(#arr-cobalt)"/>
 
-  <rect x="646" y="122" width="164" height="106" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="646" y="122" width="164" height="106" rx="8" fill="url(#glass-card)" stroke="#2563EB" stroke-opacity="0.38" stroke-width="1"/>
   <text x="660" y="142" fill="#2563EB" font-size="9.5" font-weight="600" letter-spacing="0.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">REFINED</text>
   <text x="660" y="161" fill="#0F172A" font-size="11.5" font-weight="600">refiner_etl_job</text>
   <text x="660" y="178" fill="#334155" font-size="9.8">Domain modeling</text>
@@ -65,7 +91,7 @@
 
   <line x1="810" y1="175" x2="837" y2="175" stroke="#2563EB" stroke-width="1.3" marker-end="url(#arr-cobalt)"/>
 
-  <rect x="842" y="122" width="120" height="106" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <rect x="842" y="122" width="120" height="106" rx="8" fill="#EFF6FF" fill-opacity="0.88" stroke="#2563EB" stroke-width="1.2"/>
   <text x="854" y="142" fill="#2563EB" font-size="9.5" font-weight="600" letter-spacing="0.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">PRODUCTION</text>
   <text x="854" y="161" fill="#0F172A" font-size="11.5" font-weight="600">Serving Zone</text>
   <text x="854" y="178" fill="#334155" font-size="9.5">Views &amp; BI tables</text>
@@ -74,7 +100,7 @@
 
   <!-- Lineage POC box -->
   <line x1="962" y1="175" x2="983" y2="175" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2.5" marker-end="url(#arr-slate)"/>
-  <rect x="988" y="122" width="106" height="106" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,2.5"/>
+  <rect x="988" y="122" width="106" height="106" rx="8" fill="url(#glass-card)" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,2.5"/>
   <text x="1041" y="142" text-anchor="middle" fill="#475569" font-size="9" font-weight="600" letter-spacing="0.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">LINEAGE POC</text>
   <text x="1041" y="161" text-anchor="middle" fill="#0F172A" font-size="10.8" font-weight="600">OpenLineage</text>
   <text x="1041" y="177" text-anchor="middle" fill="#334155" font-size="9">API GW → SQS</text>
@@ -82,21 +108,21 @@
   <text x="1041" y="212" text-anchor="middle" fill="#334155" font-size="8.8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">DataZone / SMUS</text>
 
   <!-- Cross-cutting strip -->
-  <rect x="46" y="242" width="1048" height="30" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="46" y="242" width="1048" height="30" rx="7" fill="#FFFFFF" fill-opacity="0.72" stroke="#CBD5E1" stroke-opacity="0.8" stroke-width="1"/>
   <text x="570" y="261" text-anchor="middle" fill="#334155" font-size="9.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">
     Cross-Cutting CDK: infra (S3/DB/View libs)  ·  persona (LF-Tags &amp; Permissions)  ·  mwaa (Airflow DAGs + JSON map)  ·  monitoring (CloudWatch alerts)
   </text>
 
   <!-- ==================== TRACK 2: FULL-STACK PLATFORMS (CASES 02, 05) ==================== -->
-  <rect x="28" y="306" width="1084" height="184" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
-  <rect x="28" y="306" width="1084" height="3" rx="1.5" fill="#047857"/>
+  <rect x="28" y="306" width="1084" height="184" rx="12" fill="url(#glass-track)" stroke="#FFFFFF" stroke-width="1.4" filter="url(#soft-shadow)"/>
+  <rect x="28" y="306" width="1084" height="184" rx="12" fill="none" stroke="#0F172A" stroke-opacity="0.08" stroke-width="1"/>
   <text x="46" y="328" fill="#047857" font-size="10.2" font-weight="600" letter-spacing="0.7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">TRACK 02 · FULL-STACK WEB PLATFORMS — FINOPS BILLING &amp; DATA PORTAL (CASES 02 · 05)</text>
 
   <!-- Case 02 Billing Full-Stack -->
-  <rect x="46" y="344" width="600" height="128" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="46" y="344" width="600" height="128" rx="9" fill="#FFFFFF" fill-opacity="0.74" stroke="#CBD5E1" stroke-opacity="0.85" stroke-width="1"/>
   <text x="62" y="365" fill="#047857" font-size="9.8" font-weight="600" letter-spacing="0.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">CASE 02 · SERVERLESS AWS FINOPS &amp; MULTI-TENANT BILLING</text>
 
-  <rect x="62" y="378" width="166" height="78" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="62" y="378" width="166" height="78" rx="7" fill="url(#glass-card)" stroke="#CBD5E1" stroke-width="1"/>
   <text x="145" y="397" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="600">React + TS + Vite</text>
   <text x="145" y="413" text-anchor="middle" fill="#334155" font-size="9.5">AWS Amplify · Org Switcher</text>
   <text x="145" y="427" text-anchor="middle" fill="#334155" font-size="9.2">Dashboard · Explorer · Invoice</text>
@@ -104,7 +130,7 @@
 
   <line x1="228" y1="417" x2="257" y2="417" stroke="#047857" stroke-width="1.3" marker-end="url(#arr-forest)"/>
 
-  <rect x="262" y="378" width="188" height="78" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="262" y="378" width="188" height="78" rx="7" fill="url(#glass-card)" stroke="#CBD5E1" stroke-width="1"/>
   <text x="356" y="397" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="600">Django REST + Zappa</text>
   <text x="356" y="413" text-anchor="middle" fill="#334155" font-size="9.5">Lambda + API GW · Cognito</text>
   <text x="356" y="427" text-anchor="middle" fill="#334155" font-size="9.2">Parallel billing calc · uv CI</text>
@@ -112,17 +138,17 @@
 
   <line x1="450" y1="417" x2="479" y2="417" stroke="#047857" stroke-width="1.3" marker-end="url(#arr-forest)"/>
 
-  <rect x="484" y="378" width="146" height="78" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="484" y="378" width="146" height="78" rx="7" fill="url(#glass-card)" stroke="#CBD5E1" stroke-width="1"/>
   <text x="557" y="397" text-anchor="middle" fill="#0F172A" font-size="10.8" font-weight="600">AWS Integrations</text>
   <text x="557" y="413" text-anchor="middle" fill="#334155" font-size="9.3">S3 CUR · Cost Explorer</text>
   <text x="557" y="427" text-anchor="middle" fill="#334155" font-size="9.3">DynamoDB (sort-key opt)</text>
   <text x="557" y="442" text-anchor="middle" fill="#64748B" font-size="9">SES/SMTP · LINE Notify</text>
 
   <!-- Case 05 Data Portal -->
-  <rect x="664" y="344" width="430" height="128" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="664" y="344" width="430" height="128" rx="9" fill="#FFFFFF" fill-opacity="0.74" stroke="#CBD5E1" stroke-opacity="0.85" stroke-width="1"/>
   <text x="680" y="365" fill="#047857" font-size="9.8" font-weight="600" letter-spacing="0.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">CASE 05 · MULTI-DOMAIN DATA PORTAL &amp; REPORTING CMS</text>
 
-  <rect x="680" y="378" width="180" height="78" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="680" y="378" width="180" height="78" rx="7" fill="url(#glass-card)" stroke="#CBD5E1" stroke-width="1"/>
   <text x="770" y="397" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="600">React + Tailwind CMS</text>
   <text x="770" y="413" text-anchor="middle" fill="#334155" font-size="9.5">CRACO · Admin Forms</text>
   <text x="770" y="427" text-anchor="middle" fill="#334155" font-size="9.2">Fiscal-year &amp; region views</text>
@@ -130,26 +156,26 @@
 
   <line x1="860" y1="417" x2="887" y2="417" stroke="#047857" stroke-width="1.3" marker-end="url(#arr-forest)"/>
 
-  <rect x="892" y="378" width="186" height="78" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="892" y="378" width="186" height="78" rx="7" fill="url(#glass-card)" stroke="#CBD5E1" stroke-width="1"/>
   <text x="985" y="397" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="600">Django + Docker / uWSGI</text>
   <text x="985" y="413" text-anchor="middle" fill="#334155" font-size="9.5">20+ domain dataset apps</text>
   <text x="985" y="427" text-anchor="middle" fill="#334155" font-size="9.2">RBAC · Notification module</text>
   <text x="985" y="443" text-anchor="middle" fill="#047857" font-size="8.8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">Excel/PDF dedup &amp; tuning</text>
 
   <!-- ==================== TRACK 3: SERVERLESS BACKEND APIS (CASES 03, 06) ==================== -->
-  <rect x="28" y="508" width="1084" height="152" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
-  <rect x="28" y="508" width="1084" height="3" rx="1.5" fill="#334155"/>
+  <rect x="28" y="508" width="1084" height="152" rx="12" fill="url(#glass-track)" stroke="#FFFFFF" stroke-width="1.4" filter="url(#soft-shadow)"/>
+  <rect x="28" y="508" width="1084" height="152" rx="12" fill="none" stroke="#0F172A" stroke-opacity="0.08" stroke-width="1"/>
   <text x="46" y="530" fill="#334155" font-size="10.2" font-weight="600" letter-spacing="0.7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">TRACK 03 · SERVERLESS BACKEND &amp; IDENTITY APIS (CASES 03 · 06)</text>
 
   <!-- Case 03 API GW -->
-  <rect x="46" y="546" width="580" height="96" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="46" y="546" width="580" height="96" rx="8" fill="url(#glass-card)" stroke="#CBD5E1" stroke-width="1"/>
   <text x="62" y="567" fill="#334155" font-size="9.8" font-weight="600" letter-spacing="0.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">CASE 03 · MULTI-CLIENT API GATEWAY &amp; COGNITO IDENTITY (CDK + CHALICE)</text>
   <text x="62" y="589" fill="#0F172A" font-size="10.5" font-weight="500">network + apigw stacks (restapi · userpool · license_sqs · iam_credentials) · api-conf.yaml</text>
   <text x="62" y="608" fill="#334155" font-size="9.8">Multi app-client login (portal / staff) · Social federation · Path-level OAuth2 scopes · Global logout</text>
   <text x="62" y="627" fill="#64748B" font-size="9.2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">Backed by: Cognito User Pools · DynamoDB · SQS · Secrets Manager</text>
 
   <!-- Case 06 Workflow Backend -->
-  <rect x="644" y="546" width="450" height="96" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="644" y="546" width="450" height="96" rx="8" fill="url(#glass-card)" stroke="#CBD5E1" stroke-width="1"/>
   <text x="660" y="567" fill="#334155" font-size="9.8" font-weight="600" letter-spacing="0.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">CASE 06 · SERVERLESS WORKFLOW API (CHALICE)</text>
   <text x="660" y="589" fill="#0F172A" font-size="10.5" font-weight="500">AWS Chalice REST API · SQLAlchemy + Alembic migrations</text>
   <text x="660" y="608" fill="#334155" font-size="9.8">Approval &amp; contract workflows · PDF generation (fpdf)</text>
