@@ -3572,6 +3572,11 @@
         : 'Ask about any of the **9 blueprints**, **Iceberg/Lakehouse**, **DataZone/LF-Tags/MCP**, **GenAI & Agentic AI**, **FinOps**, or **Full-Stack & Backend** systems.';
     }
 
+    function scrollAskBottom() {
+      const box = document.getElementById('ask-msgs');
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+
     async function sendAskMessage(raw) {
       if (askBusy) return;
       const text = String(raw || '').trim().slice(0, 500);
@@ -3582,6 +3587,7 @@
       const hasValidEndpoint = typeof AI_ENDPOINT === 'string' && AI_ENDPOINT.startsWith('https://');
       if (!hasValidEndpoint) {
         renderSafeTextInto(appendAskMsg('bot', ''), localFallbackReply(text));
+        scrollAskBottom();
         return;
       }
 
@@ -3602,6 +3608,7 @@
           renderSafeTextInto(pending, lang === 'th'
             ? 'มีการถามถี่เกินไปชั่วคราว กรุณารอสักครู่แล้วลองใหม่ครับ'
             : 'Rate limit reached temporarily — please wait a moment and try again.');
+          scrollAskBottom();
           return;
         }
         const data = await res.json().catch(() => ({}));
@@ -3609,12 +3616,14 @@
           throw new Error(data.error || `HTTP ${res.status}`);
         }
         renderSafeTextInto(pending, data.reply);
+        scrollAskBottom();
       } catch {
         clearTimeout(timer);
         const note = lang === 'th'
           ? '*(เชื่อมต่อ AI ชั่วคราวไม่ได้ — แสดงสรุปจากข้อมูลบนเว็บแทน)*\n'
           : '*(Live AI temporarily unavailable — showing summary from portfolio data)*\n';
         renderSafeTextInto(pending, note + localFallbackReply(text));
+        scrollAskBottom();
       } finally {
         askBusy = false;
         document.getElementById('ask-send').disabled = false;

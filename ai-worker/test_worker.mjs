@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import worker, {
+  buildSystemInstruction,
   buildAllowedOrigins,
   normalizeIpKey,
   sanitizeInputText,
@@ -213,6 +214,24 @@ await test("R2-L10: OPTIONS 204 omits Content-Type header", async () => {
   const res = await worker.fetch(req, { GEMINI_API_KEY: "test-key" });
   assert.equal(res.status, 204);
   assert.equal(res.headers.get("Content-Type"), null);
+});
+
+await test("Portfolio facts include all 9 blueprints, 6 case studies, AWS certs & MCP", () => {
+  const prompt = buildSystemInstruction("TEST_CANARY");
+  for (const id of ["BP 01", "BP 02", "BP 03", "BP 04", "BP 05", "BP 06", "BP 07", "BP 08", "BP 09"]) {
+    assert.ok(prompt.includes(id), `Missing ${id}`);
+  }
+  for (const cs of ["CS-01", "CS-02", "CS-03", "CS-04", "CS-05", "CS-06"]) {
+    assert.ok(prompt.includes(cs), `Missing ${cs}`);
+  }
+  assert.ok(prompt.includes("AWS Certified Data Engineer"));
+  assert.ok(prompt.includes("Model Context Protocol"));
+  assert.ok(prompt.includes("TEST_CANARY"));
+});
+
+await test("Fallback Flash-Lite model pair is preserved by getAllowedModels", () => {
+  const models = getAllowedModels({ GEMINI_MODELS: "gemini-3.5-flash-lite,gemini-2.5-flash-lite" });
+  assert.deepEqual(models, ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite"]);
 });
 
 console.log(`\nAll ${passed} security regression tests passed!`);
